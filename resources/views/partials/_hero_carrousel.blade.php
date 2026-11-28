@@ -54,7 +54,9 @@
                 </div>
             </div>
         </div>
-        {{-- ═══ Diapositive 2 : Projets ═════════════════════════ --}}
+
+
+        {{-- ═══ Diapositive 2 : Projets ═════════════════════════ 
         <div class="absolute inset-0 opacity-0 transition-opacity duration-1000">
             @php $h1 = $heroUrl(1); @endphp
             <img @if($h1) src="{{ $h1 }}" @else data-ph="Hero 2|165" @endif alt=""
@@ -84,7 +86,7 @@
             </div>
         </div>
 
-        {{-- ═══ Diapositive 3 : Domaines ════════════════════════ --}}
+        {{-- ═══ Diapositive 3 : Domaines ════════════════════════ }}
         <div class="absolute inset-0 opacity-0 transition-opacity duration-1000">
             @php $h2 = $heroUrl(2); @endphp
             <img @if($h2) src="{{ $h2 }}" @else data-ph="Hero 3|40" @endif alt=""
@@ -133,7 +135,7 @@
               d="M-20 550C200 470 360 640 620 550S1040 420 1460 510"/>
     </!--svg-->
 
-    {{-- ─── Barre de contrôle (compteur, dots, prev/next) ───── --}}
+    {{-- ─── Barre de contrôle (compteur, dots, prev/next) ───── }}
     <div class="absolute inset-x-0 bottom-0 z-20 pb-24 md:pb-28">
         <div class="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 lg:px-8">
             <div class="flex items-center gap-5">
@@ -170,4 +172,5 @@
             </div>
         </div>
     </div>
+    --}}
 </section>
