@@ -2,8 +2,10 @@
 
 namespace App\Filament\Resources\Actualities\Schemas;
 
+use App\Enums\ActualityCategory;
 use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\RichEditor;
+use Filament\Forms\Components\Select;
 use Filament\Forms\Components\SpatieMediaLibraryFileUpload;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
@@ -81,6 +83,13 @@ class ActualityForm
                             ->seconds(false)
                             ->displayFormat('d/m/Y H:i')
                             ->helperText("Laisser vide = brouillon (invisible sur le site). Une date future = actualité programmée, qui s'affichera d'elle-même le moment venu."),
+
+                        Select::make('category')
+                            ->label('Catégorie')
+                            ->options(ActualityCategory::class)
+                            ->native(false)
+                            ->placeholder('—')
+                            ->helperText('Permet aux visiteurs de filtrer les actualités par famille de contenu sur le site public.'),
 
                         // « À la une » : les actualités ainsi marquées peuvent être mises
                         // en avant sur la page d'accueil du site public (les 3 plus récentes

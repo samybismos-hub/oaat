@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\ActualityCategory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -13,7 +14,7 @@ use Spatie\MediaLibrary\MediaCollections\Models\Media;
 use Spatie\Translatable\Attributes\Translatable;
 use Spatie\Translatable\HasTranslations;
 
-#[Fillable(['title', 'slug', 'body', 'published_at', 'is_featured'])]
+#[Fillable(['title', 'slug', 'body', 'category', 'published_at', 'is_featured'])]
 #[Translatable('title', 'body')]
 class Actuality extends Model implements HasMedia
 {
@@ -24,6 +25,7 @@ class Actuality extends Model implements HasMedia
         return [
             'published_at' => 'datetime',
             'is_featured' => 'boolean',
+            'category' => ActualityCategory::class,
         ];
     }
 
@@ -74,5 +76,28 @@ class Actuality extends Model implements HasMedia
     public function getRouteKeyName(): string
     {
         return 'slug';
+    }
+
+    /**
+     * Chaîne normalisée pour la recherche plein texte (JS section 26).
+     *
+     * Retourne le titre + extrait, sans accents, en minuscules, sans HTML
+     * et sans caractères spéciaux. Utilisé dans l'attribut HTML `data-q`
+     * de chaque article <article> pour permettre la recherche par le
+     * navigateur sans appel AJAX.
+     */
+    public function normalizedQuery(string $locale = 'fr'): string
+    {
+        $text = mb_strtolower(trim(strip_tags(
+            ($this->getTranslation('title', $locale) ?? '') . ' ' .
+            ($this->excerpt($locale) ?? '')
+        )));
+
+        $search  = ['é', 'è', 'ê', 'ë', 'à', 'â', 'ä', 'ù', 'û', 'ü', 'ô', 'ö', 'î', 'ï', 'ç', 'œ'];
+        $replace = ['e', 'e', 'e', 'e', 'a', 'a', 'a', 'u', 'u', 'u', 'o', 'o', 'i', 'i', 'c', 'oe'];
+
+        $text = str_replace($search, $replace, $text);
+
+        return preg_replace('/[^a-z0-9\s]/', '', $text);
     }
 }

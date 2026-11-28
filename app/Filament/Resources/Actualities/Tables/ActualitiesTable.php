@@ -40,6 +40,12 @@ class ActualitiesTable
                     ->limit(60)
                     ->toggleable(),
 
+                TextColumn::make('category')
+                    ->label('Catégorie')
+                    ->badge()
+                    ->sortable()
+                    ->toggleable(),
+
                 TextColumn::make('etat')
                     ->label('État')
                     ->badge()

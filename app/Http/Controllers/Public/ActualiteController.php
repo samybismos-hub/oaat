@@ -2,21 +2,39 @@
 
 namespace App\Http\Controllers\Public;
 
+use App\Enums\ActualityCategory;
 use App\Models\Actuality;
+use App\Models\Setting;
 
 class ActualiteController
 {
     public function index(string $locale): mixed
     {
+        $settings = Setting::current();
+
         $actualites = Actuality::query()
             ->published()
             ->latest('published_at')
             ->get();
 
-        return view('pages.actualites-index', [
-            'actualites' => $actualites,
-            'locale'     => $locale,
-        ]);
+        $categories = ActualityCategory::cases();
+
+        $years = $actualites
+            ->pluck('published_at')
+            ->map(fn ($d) => $d?->year)
+            ->filter(fn ($y) => $y !== null)
+            ->unique()
+            ->sort();
+
+        $compteurs = [
+            'articles'    => $actualites->count(),
+            'years'       => $years->count(),
+            'annee_debut' => $years->first() ?? null,
+        ];
+
+        return view('pages.actualites-index', compact(
+            'actualites', 'categories', 'years', 'compteurs', 'settings', 'locale'
+        ));
     }
 
     public function show(string $locale, string $slug): mixed

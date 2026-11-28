@@ -10,15 +10,17 @@
 ## 1. Résumé de l'existant
 
 ### 1.1 Backend — ce qui est déjà en place ✅
+### 1.1 Backend — ce qui est déjà en place ✅
+| **Modèle** `Actuality` | ✅ | Traductions (`title`, `body`), médias (`cover`), scopes (`published`, `featured`), helper `excerpt()`, `casts()` pour `published_at`, `is_featured`, **`category`** (enum `ActualityCategory`) |
 
 | Composant | Statut | Notes |
 |---|---|---|
 | **Modèle** `Actuality` | ✅ | Traductions (`title`, `body`), médias (`cover`), scopes (`published`, `featured`), helper `excerpt()`, `casts()` pour `published_at`, `is_featured` |
-| **Controller** `ActualiteController` | ✅ | `index()` → vue `pages.actualites-index` ; `show()` → `pages.actualites-show` |
+| **Controller** `ActualiteController` | ✅ | `index()` (prépare `$categories`, `$years`, `$compteurs`) → vue `pages.actualites-index` ; `show()` → vue `pages.actualites-show` |
 | **Routes** `web.php` | ✅ | `GET /actualites` → `actualites.index` ; `GET /actualites/{slug}` → `actualites.show` |
-| **Migration table** | ✅ | `2026_09_24_203025_create_actualities_table.php` + `2026_10_03_231034_add_is_featured_to_actualities_table.php` |
-| **Seeder** `ActualitySeeder` | ✅ | 2 actualités en brouillon (`published_at = null`). Idempotent (`updateOrCreate`). |
-| **Filament resource** | ✅ | CRUD complet : formulaire bilingue (titre + corps), image `cover`, date publication, toggle `is_featured`, slug auto-généré |
+| **Migration table** | ✅ | `2026_09_24_203025_create_actualities_table.php` + `2026_10_03_231034_add_is_featured_to_actualities_table.php` + **`2026_11_28_000001_add_category_to_actualities_table.php`** |
+| **Seeder** `ActualitySeeder` | ✅ | 2 actualités en brouillon avec `category` (`publication`, `projet`). Idempotent (`updateOrCreate`). |
+| **Filament resource** | ✅ | CRUD complet : formulaire bilingue (titre + corps), Select **catégorie** (enum), image `cover`, date publication, toggle `is_featured`, slug auto-généré ; colonne `category` dans la table |
 | **Tests admin** `ActualityResourceTest` | ✅ | Scope published, état brouillon/programmée/en ligne, recherche bilingue, formulaire, seeder |
 | **Partial accueil** `_actualites.blade.php` | ✅ | Grille des 3 dernières actualités sur la page d'accueil |
 
@@ -128,13 +130,28 @@ requis pour la soumission réelle (voir §6).
 
 ---
 
-## 4. Évolution du modèle — Catégorie
 
-### 4.1 Nouveau champ `category`
+## 4. Champ `category` — implémenté ✅
 
-Ajouter une colonne `category` (string, nullable, indexée) au modèle :
+### 4.1 Enum `ActualityCategory` (NEUF)
 
-**Migration** : `2026_11_28_000001_add_category_to_actualities_table.php`
+**Fichier** : `app/Enums/ActualityCategory.php`
+
+Pattern `DocumentType` : implémente `HasLabel` et `HasColor`.
+
+| Valeur enum | Libellé | Couleur Filament |
+|---|---|---|
+| `communique` | Communiqué | `info` |
+| `evenement` | Événement | `warning` |
+| `projet` | Projet | `primary` |
+| `rapport` | Rapport | `gray` |
+| `publication` | Publication | `success` |
+| `document` | Document officiel | `danger` |
+| `divers` | Divers | `gray` |
+
+### 4.2 Migration (NEUVE)
+
+`database/migrations/2026_11_28_000001_add_category_to_actualities_table.php`
 
 ```php
 Schema::table('actualities', function (Blueprint $table) {
@@ -142,34 +159,49 @@ Schema::table('actualities', function (Blueprint $table) {
 });
 ```
 
-**Modèle** `Actuality.php` — mettre à jour `#[Fillable]` et `casts()` :
+### 4.3 Modèle `Actuality` (MODIFIÉ)
+
+- `#[Fillable(['title', 'slug', 'body', 'category', 'published_at', 'is_featured'])]`
+- `casts()` : `'category' => ActualityCategory::class`
+- Méthode `normalizedQuery(string $locale = 'fr'): string` (NEUVE)
+
+### 4.4 Filament (MODIFIÉ)
+
+**Form** `ActualityForm.php` — Select dans section `Publication` :
 
 ```php
-#[Fillable(['title', 'slug', 'body', 'category', 'published_at', 'is_featured'])]
-// casts :
-'category' => 'string',
+Select::make('category')
+    ->label('Catégorie')
+    ->options(ActualityCategory::class)
+    ->native(false)
+    ->placeholder('—')
+    ->helperText('Permet aux visiteurs de filtrer les actualités par famille de contenu sur le site public.'),
 ```
 
-### 4.2 Config des catégories
-
-Ajouter dans `config/oaat.php` :
+**Table** `ActualitiesTable.php` — colonne badge :
 
 ```php
-'actualites' => [
-    'categories' => [
-        'communique'  => ['fr' => 'Communiqué',       'en' => 'Press release'],
-        'evenement'   => ['fr' => 'Événement',        'en' => 'Event'],
-        'projet'      => ['fr' => 'Projet',            'en' => 'Project'],
-        'rapport'     => ['fr' => 'Rapport',           'en' => 'Report'],
-        'publication' => ['fr' => 'Publication',       'en' => 'Publication'],
-        'document'    => ['fr' => 'Document officiel', 'en' => 'Official document'],
-        'divers'      => ['fr' => 'Divers',            'en' => 'Other'],
-    ],
-],
+TextColumn::make('category')
+    ->label('Catégorie')
+    ->badge()->sortable()->toggleable(),
 ```
----
 
-## 5. Évolution du contrôleur
+### 4.5 Seeder (MODIFIÉ)
+
+```php
+'category' => 'publication',
+'category' => 'projet',
+```
+
+### 4.6 Controller (MODIFIÉ)
+
+`ActualiteController@index` prépare désormais :
+
+```php
+$categories = ActualityCategory::cases();
+$years = $actualites->pluck('published_at')->map(fn ($d) => $d?->year)->filter()->unique()->sort();
+$compteurs = ['articles' => ..., 'years' => ..., 'annee_debut' => ...];
+```## 5. Évolution du contrôleur
 
 ### 5.1 `ActualiteController@index`
 
@@ -271,10 +303,10 @@ class ActualitesPageTest extends TestCase
 ### Phase 1 — Page liste (MVP)
 
 - [✓] JS migré (sections 24-26 de `oaat.js`)
-- [ ] Ajouter le champ `category` au modèle + migration
-- [ ] Mettre à jour `ActualitySeeder` avec des catégories
-- [ ] Mettre à jour `ActualityForm` (Filament) avec le select catégorie
-- [ ] Ajouter les catégories dans `config/oaat.php`
+- [✓] Ajouter le champ `category` au modèle + migration
+- [✓] Mettre à jour `ActualitySeeder` avec des catégories
+- [✓] Mettre à jour `ActualityForm` (Filament) avec le select catégorie
+- [✓] Ajouter l'enum `ActualityCategory` (pattern DocumentType)
 - [ ] Créer `_actualites_hero.blade.php`
 - [ ] Créer `_actualites_filters.blade.php`
 - [ ] Créer `_actualites_feed.blade.php`
