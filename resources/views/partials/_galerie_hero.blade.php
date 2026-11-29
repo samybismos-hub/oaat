@@ -26,7 +26,7 @@
     <div class="relative z-10 mx-auto max-w-7xl px-5 pb-12 pt-8 lg:px-8 lg:pb-16">
 
         {{-- Fil d'Ariane --}}
-        <nav aria-label="{{ $t('Fil d'Ariane', 'Breadcrumb') }}" class="flex flex-wrap items-center gap-2 text-sm text-ink/60">
+        <nav aria-label="{{ $t('Fil d\'Ariane', 'Breadcrumb') }}" class="flex flex-wrap items-center gap-2 text-sm text-ink/60">
             <a href="{{ route('accueil', ['locale' => $locale]) }}" class="transition hover:text-lake">{{ $t('Accueil', 'Home') }}</a>
             <span aria-hidden="true">›</span>
             <span class="text-ink">{{ $t('Galerie', 'Gallery') }}</span>

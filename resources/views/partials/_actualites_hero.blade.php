@@ -79,11 +79,11 @@
                     $mf = 'mailto:oaatrdc2000@gmail.com?subject=Demande%20de%20kit%20m%C3%A9dia%20%E2%80%94%20OAAT&body=Bonjour%2C%0A%0APourriez-vous%20nous%20transmettre%20le%20kit%20m%C3%A9dia%20de%20l%E2%80%99OAAT%20%28pr%C3%A9sentation%2C%20logo%2C%20photographies%29%20%3F%0A%0AM%C3%A9dia%20%3A%0AContact%20%3A%0A%0AMerci%20d%E2%80%99avance%2C';
                     $me = 'mailto:oaatrdc2000@gmail.com?subject=Press%20kit%20request%20%E2%80%94%20OAAT&body=Hello%2C%0A%0ACould%20you%20please%20send%20us%20OAAT%E2%80%99s%20press%20kit%20%28presentation%2C%20logo%2C%20photographs%29%3F%0A%0AMedia%20outlet%3A%0AContact%3A%0A%0AThank%20you%2C';
                     @endphp
-                    <a class="mt-2 inline-block text-sm font-semibold text-lake underline-offset-4 hover:underline"
+                    <!--a class="mt-2 inline-block text-sm font-semibold text-lake underline-offset-4 hover:underline"
                        href="{{ $locale === 'en' ? $me : $mf }}"
                        data-href-fr="{{ $mf }}" data-href-en="{{ $me }}">
                         {{ $t('Demander le kit média →', 'Request the press kit →') }}
-                    </a>
+                    </a-->
                 </div>
             </div>
 
