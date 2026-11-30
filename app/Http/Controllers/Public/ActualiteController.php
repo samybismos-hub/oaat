@@ -30,6 +30,7 @@ class ActualiteController
             'articles'    => $actualites->count(),
             'years'       => $years->count(),
             'annee_debut' => $years->first() ?? null,
+            'annee_fin'   => $years->last() ?? null
         ];
 
         return view('pages.actualites-index', compact(

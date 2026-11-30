@@ -1,7 +1,7 @@
 {{--
     pages/actualites-index.blade.php — Page « Actualités » (liste complète).
     ───────────────────────────────────────────────────────────────────────────
-    Assemble 3 partials : _actualites_hero, _actualites_filters, _actualites_feed.
+    Assemble 4 partials : _actualites_hero, _actualites_filters, _actualites_feed, _actualites_callTo.
     La newsletter (JS §25) n'est pas intégrée (l'utilisateur a choisi de ne pas
     l'inclure). Le champ #cpi pour la copie de lien est présent (JS §18).
 
@@ -55,6 +55,10 @@
     @include('partials._actualites_feed', [
         'actualites' => $actualites,
         'locale'     => $locale,
+    ])
+    @include('partials._actualites_callTo', [
+        'locale'   => $locale,
+        'settings' => $settings,
     ])
 
     {{-- Champ invisible pour la copie de lien (JS §18) --}}
