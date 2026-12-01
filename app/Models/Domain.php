@@ -35,6 +35,24 @@ class Domain extends Model
         return $this->hasMany(Project::class);
     }
 
+    /**
+     * Résumé du domaine saisi par l'administrateur (colonne `intro`).
+     *
+     * Retourne la phrase d'accroche (`intro`) si renseignée, sinon
+     * les activités principales (`activities`) en fallback.
+     * Ne renvoie jamais null — toujours une chaîne (vide en dernier recours).
+     */
+    public function summary(string $locale = 'fr'): string
+    {
+        $intro = $this->getTranslation('intro', $locale) ?? '';
+
+        if (trim($intro) !== '') {
+            return $intro;
+        }
+
+        return trim($this->getTranslation('activities', $locale) ?? '');
+    }
+
     public function getRouteKeyName(): string
     {
         return 'slug';

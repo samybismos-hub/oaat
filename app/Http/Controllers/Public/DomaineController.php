@@ -68,6 +68,7 @@ class DomaineController
             return (object) [
                 'domaine'            => $d,
                 'nom'                => $d->getTranslation('name', $locale) ?: $d->slug,
+                'summary'            => $d->summary($locale),
                 'intro'              => $d->getTranslation('intro', $locale)?: '',
                 'objectives'         => $d->getTranslation('objectives', $locale)?: '',
                 'interventions'      => (array) $d->getTranslation('interventions', $locale) ?? [],

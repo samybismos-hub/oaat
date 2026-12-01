@@ -48,6 +48,7 @@ class ActualityForm
 
                                 \Filament\Forms\Components\Textarea::make('summary.fr')
                                     ->label('Résumé (FR)')
+                                    ->required()
                                     ->helperText('Un résumé de 1 à 3 phrases, saisi volontairement — pas un extrait automatique du corps. Il s\'affiche sur la page d\'accueil et dans le flux d\'actualités (liste).')
                                     ->rows(3)
                                     ->maxLength(500),
@@ -66,8 +67,10 @@ class ActualityForm
 
                                 \Filament\Forms\Components\Textarea::make('summary.en')
                                     ->label('Summary (EN)')
+                                    ->required()
                                     ->helperText('A 1 to 3 sentence summary, voluntarily entered — not an automatic excerpt from the body. It is displayed on the homepage and in the news feed (list view).')
                                     ->rows(3)
+
                                     ->maxLength(500),
                             ]),
                     ])

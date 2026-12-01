@@ -39,6 +39,12 @@ class DomainsTable
                     ->searchable(query: fn (Builder $query, string $search) => $query->where('name->en', 'like', "%{$search}%"))
                     ->color('gray'),
 
+                TextColumn::make('intro_fr')
+                    ->label('Résumé (FR)')
+                    ->state(fn ($record) => $record->summary('fr'))
+                    ->limit(80)
+                    ->toggleable(isToggledHiddenByDefault: true),
+
                 TextColumn::make('slug')
                     ->label('Identifiant URL (Slug)')
                     ->color('gray'),

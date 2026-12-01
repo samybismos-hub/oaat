@@ -35,6 +35,12 @@ class DomainForm
                                         }
                                     }),
 
+                                Textarea::make('intro.fr')
+                                    ->label('Résumé (FR)')
+                                    ->rows(3)
+                                    ->maxLength(500)
+                                    ->helperText('Phrase d\'accroche courte (1-2 lignes) affichée sur la carte d\'accueil. Si vide, les activités principales sont utilisées en fallback.'),
+
                                 Textarea::make('objectives.fr')
                                     ->label('Objectifs (FR)')
                                     ->rows(4)
@@ -52,6 +58,12 @@ class DomainForm
                                 TextInput::make('name.en')
                                     ->label('Domain Name (EN)')
                                     ->maxLength(255),
+
+                                Textarea::make('intro.en')
+                                    ->label('Summary (EN)')
+                                    ->rows(3)
+                                    ->maxLength(500)
+                                    ->helperText('Short 1-2 line description displayed on the homepage card. If empty, the key activities are used as fallback.'),
 
                                 Textarea::make('objectives.en')
                                     ->label('Objectives (EN)')

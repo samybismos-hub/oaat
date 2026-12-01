@@ -81,6 +81,11 @@
 
                         <h2 class="mt-6 font-serif text-3xl font-semibold text-lake md:text-4xl">{{ $sec->nom }}</h2>
 
+                        @php $summary = $sec->summary; @endphp
+                        @if ($summary !== '')
+                            <p class="mt-3 text-sm text-ink/70 leading-relaxed">{{ $summary }}</p>
+                        @endif
+
                         <dl class="mt-6 grid grid-cols-2 gap-px border border-line bg-line">
                             <div class="bg-white p-4">
                                 <dt class="text-xs text-ink/60">{{ $t('Projets réalisés', 'Completed projects') }}</dt>

@@ -43,7 +43,7 @@
                 @php
                     // Traductions déjà appliquées par le middleware SetLocale
                     $nom   = $domaine->getTranslation('name', $locale) ?? $domaine->name;
-                    $act   = $domaine->getTranslation('activities', $locale) ?? $domaine->activities;
+                    $act   = $domaine->summary($locale);
                 @endphp
                 <a href="{{ route('domaines.show', [$locale, $domaine->slug]) }}"
                    data-r
