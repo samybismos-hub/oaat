@@ -3,7 +3,7 @@
 > Fichier mémoire de la migration de la maquette statique `actualites.html` vers
 > l'application Laravel OAAT.
 >
-> Dernière mise à jour : 28 novembre 2026
+> Dernière mise à jour : 1 décembre 2026
 
 ---
 
@@ -11,16 +11,16 @@
 
 ### 1.1 Backend — ce qui est déjà en place ✅
 ### 1.1 Backend — ce qui est déjà en place ✅
-| **Modèle** `Actuality` | ✅ | Traductions (`title`, `body`), médias (`cover`), scopes (`published`, `featured`), helper `excerpt()`, `casts()` pour `published_at`, `is_featured`, **`category`** (enum `ActualityCategory`) |
+| **Modèle** `Actuality` | ✅ | Traductions (`title`, `summary`, `body`), médias (`cover`), scopes (`published`, `featured`), helper `summary()` remplace l'ancien `excerpt()`, `casts()` pour `published_at`, `is_featured`, **`category`** (enum `ActualityCategory`) |
 
 | Composant | Statut | Notes |
 |---|---|---|
-| **Modèle** `Actuality` | ✅ | Traductions (`title`, `body`), médias (`cover`), scopes (`published`, `featured`), helper `excerpt()`, `casts()` pour `published_at`, `is_featured` |
+| **Modèle** `Actuality` | ✅ | Traductions (`title`, `summary`, `body`), médias (`cover`), scopes (`published`, `featured`), helper `summary()` (saisi, pas extrait auto), `casts()` pour `published_at`, `is_featured` |
 | **Controller** `ActualiteController` | ✅ | `index()` (prépare `$categories`, `$years`, `$compteurs`) → vue `pages.actualites-index` ; `show()` → vue `pages.actualites-show` |
 | **Routes** `web.php` | ✅ | `GET /actualites` → `actualites.index` ; `GET /actualites/{slug}` → `actualites.show` |
-| **Migration table** | ✅ | `2026_09_24_203025_create_actualities_table.php` + `2026_10_03_231034_add_is_featured_to_actualities_table.php` + **`2026_11_28_000001_add_category_to_actualities_table.php`** |
+| **Migration table** | ✅ | `2026_09_24_203025_create_actualities_table.php` + `2026_10_03_231034_add_is_featured_to_actualities_table.php` + **`2026_11_28_000001_add_category_to_actualities_table.php`** + **`2026_12_01_001738_add_summary_to_actualities_table.php`** |
 | **Seeder** `ActualitySeeder` | ✅ | 2 actualités en brouillon avec `category` (`publication`, `projet`). Idempotent (`updateOrCreate`). |
-| **Filament resource** | ✅ | CRUD complet : formulaire bilingue (titre + corps), Select **catégorie** (enum), image `cover`, date publication, toggle `is_featured`, slug auto-généré ; colonne `category` dans la table |
+| **Filament resource** | ✅ | CRUD complet : formulaire bilingue (titre + résumé + corps), Select **catégorie** (enum), image `cover`, date publication, toggle `is_featured`, slug auto-généré ; colonnes `summary` et `category` dans la table |
 | **Tests admin** `ActualityResourceTest` | ✅ | Scope published, état brouillon/programmée/en ligne, recherche bilingue, formulaire, seeder |
 | **Partial accueil** `_actualites.blade.php` | ✅ | Grille des 3 dernières actualités sur la page d'accueil |
 
@@ -449,3 +449,59 @@ $years         → array<int>              // années de publication distinctes,
 ### 2.2 `pages/actualites-show.blade.php`
 
 Page détail d'un article (à implémenter en phase 2).
+
+---
+
+## 11. Champ `summary` — Résumé saisi
+
+> Implémenté le 1er décembre 2026. Remplace l'ancien helper `excerpt()` qui
+> découpait automatiquement les 100 premiers caractères du corps (non professionnel).
+
+### Problème
+
+L'ancien `excerpt()` prenait 100 caractères du `body` (HTML retiré) avec
+`Str::limit()`. Résultat : un texte tronqué qui commence n'importe où, pas de
+contrôle éditorial. Inadapté pour une organisation qui communique.
+
+### Solution
+
+Un champ `summary` (text, nullable, stocké en JSON pour les traductions) que
+l'administrateur remplit volontairement dans le formulaire Filament :
+
+- Migration : `2026_12_01_001738_add_summary_to_actualities_table.php`
+- Colonne placée **après `title`** (cohérence logique : titre → résumé → corps)
+- Modèle : `Fillable` + `Translatable` (`'summary'`) + méthode `summary()`
+- Helper `excerpt()` supprimé, `summary()` le remplace partout
+
+### Fichiers modifiés
+
+| Fichier | Changement |
+|---|---|
+| `app/Models/Actuality.php` | `#[Fillable(…, 'summary', …)]`, `#[Translatable('title', 'summary', 'body')]`, méthode `summary()` remplace `excerpt()`, `normalizedQuery()` utilise `summary()` |
+| `app/Filament/Resources/Actualities/Schemas/ActualityForm.php` | `Textarea::make('summary.fr')` + `summary.en` (rows=3, maxLength=500) dans chaque onglet de langue |
+| `app/Filament/Resources/Actualities/Tables/ActualitiesTable.php` | Colonne `summary_fr` (limit=80) masquée par défaut, toggleable |
+| `resources/views/partials/_actualites.blade.php` | `$actu->excerpt($locale)` → `$actu->summary($locale)` |
+| `resources/views/partials/_actualites_feed.blade.php` | Idem (2 occurrences : une + flux) |
+| `database/seeders/ActualitySeeder.php` | `'summary' => ['fr' => …, 'en' => …]` sur les 2 actualités |
+| `database/migrations/2026_12_01_001738_add_summary_to_actualities_table.php` | NEUF — `$table->text('summary')->nullable()->after('title')` |
+
+### Comportement
+
+- `$actu->summary('fr')` retourne la chaîne saisie, ou `''` si vide
+- Les vues reçoivent une chaîne vide plutôt qu'une découpe automatique
+- Si vide, le conteneur `<p>` s'affiche vide (élément sans texte : 0px de hauteur, pas de rendu visible gênant côté front)
+
+### Si l'administrateur ne remplit pas le résumé
+
+Le champ `summary` est nullable → chaîne vide en PHP → la vue affiche un
+`<p></p>` vide (élément sans contenu, pris en charge par le flow sans impact
+visuel). Le rédacteur voit le champ dans le formulaire et comprend qu'il doit
+le remplir via les helperText. À terme, on pourra rendre le champ `required`
+sur le formulaire.
+
+### Amélioration future possible
+
+- Rendre `summary` required sur le formulaire (pas de perte de données)
+- Ajouter un fallback : si `summary` est vide, afficher un extrait du `body`
+  (dans la vue, pas dans le modèle) — mais le comportement actuel est meilleur
+  : ça pousse l'admin à remplir le champ.

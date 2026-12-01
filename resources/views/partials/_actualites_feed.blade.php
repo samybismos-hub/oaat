@@ -46,7 +46,7 @@
             <h2 class="mt-4 font-serif text-3xl font-semibold leading-[1.1] text-ink md:text-[2.6rem]">
                 {{ $first->getTranslation('title', $locale) ?: $first->getTranslation('title', 'fr') }}
             </h2>
-            <p class="mt-5 leading-relaxed text-ink/75" >{{ $first->excerpt($locale) }}</p>
+            <p class="mt-5 leading-relaxed text-ink/75" >{{ $first->summary($locale) }}</p>
             <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
                 <a href="{{ route('projets.index', ['locale' => $locale]) }}" class="relative overflow-hidden before:absolute before:inset-y-0 before:-left-full before:w-1/2 before:-skew-x-12 before:bg-white/40 before:transition-all before:duration-700 hover:before:left-[150%] bg-lake px-7 py-3.5 font-semibold text-white transition hover:bg-deep">{{ $t('Voir les projets à financer', 'View projects to fund') }}</a>
                 <a href="{{ route('contact', ['locale' => $locale]) }}" class="font-semibold text-lake underline-offset-4 hover:underline">{{ $t('Nous contacter', 'Contact us') }}</a>
@@ -106,7 +106,7 @@
                             <h3 class="mt-3 font-serif text-2xl font-semibold leading-snug text-ink transition group-hover/a:text-lake md:text-[1.75rem]" >
                                 {{ $actu->getTranslation('title', $locale) ?: $actu->getTranslation('title', 'fr') }}
                             </h3>
-                            <p class="mt-4 leading-relaxed text-ink/75">{{ $actu->excerpt($locale) }}</p>
+                            <p class="mt-4 leading-relaxed text-ink/75">{{ $actu->summary($locale) }}</p>
                             
                             <div class="mt-6 flex flex-wrap items-center gap-6">
                                 <a href="{{ route('actualites.show', [$locale, $actu->slug]) }}" class="inline-flex items-center gap-2 font-semibold text-lake underline-offset-4 hover:underline">

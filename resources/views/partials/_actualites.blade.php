@@ -27,7 +27,7 @@
             @php
                 $coverUrl = $actu->getFirstMediaUrl('cover', 'card');
                 $hasCover = filled($coverUrl);
-                $excerpt  = $actu->excerpt($locale);
+                $excerpt  = $actu->summary($locale);
                 $date     = $actu->published_at
                     ? ucfirst($actu->published_at->isoFormat($locale === 'fr' ? 'D MMMM YYYY' : 'MMMM D, YYYY'))
                     : null;

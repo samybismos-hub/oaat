@@ -45,6 +45,12 @@ class ActualityForm
                                 RichEditor::make('body.fr')
                                     ->label('Contenu de l\'actualité (FR)')
                                     ->helperText('Mettez le texte en forme avec la barre d’outils (titres, gras, listes, liens). Le contenu est enregistré au format HTML, comme le texte déjà en place.'),
+
+                                \Filament\Forms\Components\Textarea::make('summary.fr')
+                                    ->label('Résumé (FR)')
+                                    ->helperText('Un résumé de 1 à 3 phrases, saisi volontairement — pas un extrait automatique du corps. Il s\'affiche sur la page d\'accueil et dans le flux d\'actualités (liste).')
+                                    ->rows(3)
+                                    ->maxLength(500),
                             ]),
 
                         Tab::make('English')
@@ -56,7 +62,13 @@ class ActualityForm
 
                                 RichEditor::make('body.en')
                                     ->label('Content (EN)')
-                                    ->helperText('Si vous laissez ce champ vide, le contenu français sert de solution de repli.'),
+                                    ->helperText('If you leave this field empty, the French content will be used as a fallback.'),
+
+                                \Filament\Forms\Components\Textarea::make('summary.en')
+                                    ->label('Summary (EN)')
+                                    ->helperText('A 1 to 3 sentence summary, voluntarily entered — not an automatic excerpt from the body. It is displayed on the homepage and in the news feed (list view).')
+                                    ->rows(3)
+                                    ->maxLength(500),
                             ]),
                     ])
                     ->columnSpanFull(),

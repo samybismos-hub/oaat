@@ -40,6 +40,12 @@ class ActualitiesTable
                     ->limit(60)
                     ->toggleable(),
 
+                TextColumn::make('summary_fr')
+                    ->label('Résumé (FR)')
+                    ->state(fn (Actuality $record): string => $record->summary('fr'))
+                    ->limit(80)
+                    ->toggleable(isToggledHiddenByDefault: true),
+
                 TextColumn::make('category')
                     ->label('Catégorie')
                     ->badge()

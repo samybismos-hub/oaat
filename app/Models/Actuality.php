@@ -14,8 +14,8 @@ use Spatie\MediaLibrary\MediaCollections\Models\Media;
 use Spatie\Translatable\Attributes\Translatable;
 use Spatie\Translatable\HasTranslations;
 
-#[Fillable(['title', 'slug', 'body', 'category', 'published_at', 'is_featured'])]
-#[Translatable('title', 'body')]
+#[Fillable(['title', 'slug', 'summary', 'body', 'category', 'published_at', 'is_featured'])]
+#[Translatable('title', 'summary', 'body')]
 class Actuality extends Model implements HasMedia
 {
     use HasFactory, HasTranslations, InteractsWithMedia;
@@ -50,17 +50,19 @@ class Actuality extends Model implements HasMedia
     }
 
     /**
-     * Extrait le résumé d'une actualité dans la langue demandée.
+     * Résumé saisi par l'administrateur dans la langue demandée.
      *
-     * Prend les 200 premiers caractères du corps de l'actualité (HTML retiré)
-     * et tronque proprement sur un mot pour éviter de couper en milieu de mot.
-     * Utilisé sur la page d'accueil et les listes d'actualités.
+     * Contrairement à l'ancien `excerpt()` qui découpait le corps de manière
+     * automatique (peu professionnel), ce champ est rempli volontairement par
+     * le rédacteur dans le formulaire Filament. Il sert sur la page d'accueil,
+     * le flux d'actualités et les balises meta.
+     *
+     * Retourne une chaîne vide si aucun résumé n'a été saisi (fallback :
+     * les vues peuvent afficher un extrait du body ou rien).
      */
-    public function excerpt(string $locale = 'fr'): string
+    public function summary(string $locale = 'fr'): string
     {
-        $body = $this->getTranslation('body', $locale) ?? '';
-
-        return Str::limit(trim(strip_tags($body)), 100);
+        return trim($this->getTranslation('summary', $locale) ?? '');
     }
 
     public function scopePublished(Builder $query): Builder
@@ -90,7 +92,7 @@ class Actuality extends Model implements HasMedia
     {
         $text = mb_strtolower(trim(strip_tags(
             ($this->getTranslation('title', $locale) ?? '') . ' ' .
-            ($this->excerpt($locale) ?? '')
+            ($this->summary($locale) ?? '')
         )));
 
         $search  = ['é', 'è', 'ê', 'ë', 'à', 'â', 'ä', 'ù', 'û', 'ü', 'ô', 'ö', 'î', 'ï', 'ç', 'œ'];
