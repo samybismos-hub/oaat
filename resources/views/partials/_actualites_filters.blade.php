@@ -24,7 +24,7 @@
             @foreach ($categories as $cat)
                 <button data-c="{{ $cat->value }}" role="tab"
                         class="shrink-0 whitespace-nowrap border-b-2 border-transparent px-3.5 py-2.5 text-sm font-medium text-ink/70 transition hover:text-lake">
-                    {{ $cat->getLabel() }}
+                    {{ $cat->getLabelFor($locale) }}
                 </button>
             @endforeach
         </div>

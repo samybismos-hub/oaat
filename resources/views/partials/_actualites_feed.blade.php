@@ -32,7 +32,7 @@
                 @if ($first->category)
                     <span class="inline-flex items-center gap-2 text-ink/70">
                         <i class="h-2 w-2 bg-current"></i>
-                        <span>{{ $first->category->getLabel() }}</span>
+                        <span>{{ $first->category->getLabelFor($locale) }}</span>
                     </span>
                 @endif
                 @php $d1 = $first->published_at; @endphp
@@ -96,7 +96,7 @@
                                 @if ($actu->category)
                                     <span class="inline-flex items-center gap-2 text-lake">
                                         <i class="h-2 w-2 bg-current"></i>
-                                        <span>{{ $actu->category->getLabel() }}</span>
+                                        <span>{{ $actu->category->getLabelFor($locale) }}</span>
                                     </span>
                                 @endif
                                 @if ($d)

@@ -25,6 +25,10 @@ enum ActualityCategory: string implements HasColor, HasLabel
     case Document = 'document';
     case Divers = 'divers';
 
+    /**
+     * Libellé en français pour l'administration Filament (contrat HasLabel).
+     * Ne pas supprimer — utilisé par les Select et les badges Filament.
+     */
     public function getLabel(): string
     {
         return match ($this) {
@@ -35,6 +39,26 @@ enum ActualityCategory: string implements HasColor, HasLabel
             self::Publication => 'Publication',
             self::Document => 'Document officiel',
             self::Divers => 'Divers',
+        };
+    }
+
+    /**
+     * Libellé localisé pour le site public.
+     *
+     * Utilisé dans les vues _actualites_filters et _actualites_feed pour
+     * afficher le nom de la catégorie dans la langue de navigation.
+     * @param string $locale 'fr' ou 'en'.
+     */
+    public function getLabelFor(string $locale = 'fr'): string
+    {
+        return match ($this) {
+            self::Communique => $locale === 'en' ? 'Press release' : 'Communiqué',
+            self::Evenement  => $locale === 'en' ? 'Event' : 'Événement',
+            self::Projet     => $locale === 'en' ? 'Project' : 'Projet',
+            self::Rapport    => $locale === 'en' ? 'Report' : 'Rapport',
+            self::Publication => $locale === 'en' ? 'Publication' : 'Publication',
+            self::Document   => $locale === 'en' ? 'Official document' : 'Document officiel',
+            self::Divers     => $locale === 'en' ? 'Miscellaneous' : 'Divers',
         };
     }
 
