@@ -380,4 +380,41 @@ if(ctEl&&feed){
   const ahh=()=>{const mm=location.hash.match(/^#a(\d+)$/);if(!mm||!$('#a'+mm[1]))return;ct='all';qs='';if(qEl)qEl.value='';apply();setTimeout(()=>{const e=$('#a'+mm[1]);if(e){e.scrollIntoView({block:'center',behavior:'smooth'});e.classList.add('ring-4','ring-ochre/50');setTimeout(()=>e.classList.remove('ring-4','ring-ochre/50'),2800)}},450)};
   ahh();addEventListener('hashchange',ahh)
 }
+
+/* 27 Partenaires — Filtres, pagination, recherche (#pt/#q/#pgn/#em) */
+const pt=$('#pt'),CARDS=$$('.pc');
+if(pt&&CARDS.length){
+  const TBS=$$('.tb',pt),PNS=$$('#pgn .pn'),PS=4,gr=$('#gr'),em2=$('#em'),q2=$('#q'),pp=$('#pp'),pnx=$('#pnx'),rc2=$('#rc'),rr=$('#rr');
+  let ct='',qs='',pg=1;
+  const ok2=(e,k)=>ct==k||!k&&(!qs||(e.dataset.q||'').includes(qs));
+  const apply2=()=>{
+    const M=CARDS.filter(c=>ok2(c,ct)),pages=Math.max(1,Math.ceil(M.length/PS));
+    if(pg>pages)pg=pages;
+    CARDS.forEach(c=>{const i=M.indexOf(c);c.classList.toggle('hidden',i<(pg-1)*PS||i>=pg*PS)});
+    const n=M.length,f=n?(pg-1)*PS+1:0,l=Math.min(n,pg*PS);
+    if(rc2)rc2.textContent=n+' '+(n>1?L('partenaires','partners'):L('partenaire','partner'));
+    if(rr)rr.textContent=n?L('Affichage de ','Showing ')+f+'–'+l+L(' sur ',' of ')+n:'';
+    if(em2)em2.classList.toggle('hidden',n>0);
+    TBS.forEach(t=>{const k=t.dataset.c,c=CARDS.filter(x=>ok2(x,k)).length,off=!!k&&!c;const cn=$('.cnt',t);if(cn)cn.textContent=c;t.disabled=off;sw(t,k==ct,'border-lake text-lake','border-transparent text-ink/70');t.classList.toggle('opacity-40',off);t.classList.toggle('pointer-events-none',off)});
+    const pgn=$('#pgn');if(pgn)pgn.classList.toggle('hidden',pages<2);
+    PNS.forEach((p,i)=>{p.classList.toggle('hidden',i>=pages);const on=i+1==pg;sw(p,on,'border-lake bg-lake text-white','border-line text-ink hover:border-lake hover:text-lake');p.setAttribute('aria-current',on?'page':'false')});
+    if(pp){pp.disabled=pg<=1;pp.classList.toggle('opacity-40',pg<=1)};if(pnx){pnx.disabled=pg>=pages;pnx.classList.toggle('opacity-40',pg>=pages)}};
+  const go=p=>{pg=p;apply2();if(gr)gr.scrollIntoView({behavior:'smooth',block:'start'})};
+  pt.onclick=e=>{const t=e.target.closest('.tb');if(t&&!t.disabled){ct=t.dataset.c;pg=1;apply2()}};
+  if(q2)q2.oninput=e=>{qs=nz(e.target.value.trim());pg=1;apply2()};
+  const pgnEl=$('#pgn');if(pgnEl)pgnEl.onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;if(b.id=='pp')go(pg-1);else if(b.id=='pnx')go(pg+1);else if(b.dataset.p)go(+b.dataset.p)};
+  const emBtn=em2?$('#em button'):null;if(emBtn)emBtn.onclick=()=>{ct='';qs='';pg=1;if(q2)q2.value='';apply2()};
+  const phh=()=>{const mm=location.hash.match(/^#r-[\w-]+$/);if(!mm)return;const e=$(mm[0]);if(!e||!e.classList.contains('pc'))return;ct='';qs='';if(q2)q2.value='';pg=Math.floor(CARDS.indexOf(e)/PS)+1;apply2();setTimeout(()=>{e.scrollIntoView({block:'center',behavior:'smooth'});e.classList.add('ring-4','ring-ochre/50');setTimeout(()=>e.classList.remove('ring-4','ring-ochre/50'),2800)},450)};
+  phh();addEventListener('hashchange',phh)
+}
+
+/* 28 Partenaires — Traduction inline [data-en] + gestion langue #lng */
+const lngEl=$('#lng');
+if(lngEl){
+  const TT={fr:'Partenaires — OAAT',en:'Partners — OAAT'};
+  const tr2=()=>{$$('[data-en]').forEach(e=>{e._f??=e.textContent;e.textContent=document.documentElement.lang=='en'?e.dataset.en:e._f});$$('[data-en-ph]').forEach(e=>{e._fph=e._fph??(e.dataset.frPh||e.placeholder);e.placeholder=document.documentElement.lang=='en'?e.dataset.enPh:e._fph})};
+  const setL=(l,say,fade)=>{try{localStorage.setItem('oaat-lang',l)}catch(e){}document.documentElement.lang=l;document.title=TT[l]||document.title;$$('#lng button').forEach(b=>{const on=b.dataset.l==l;b.classList.toggle('text-ochre',on);b.classList.toggle('font-bold',on);b.setAttribute('aria-pressed',on)});const m=$('main'),go=()=>{tr2();apply2();if(m)m.classList.remove('opacity-0')};if(fade&&m){m.classList.add('opacity-0');setTimeout(go,150)}else go();if(say)toast(l=='en'?'Language: English':'Langue : Français')};
+  $$('#lng button').forEach(b=>b.onclick=()=>b.dataset.l!=document.documentElement.lang&&setL(b.dataset.l,1));
+  setL(document.documentElement.lang||'fr',0,false)
+}
 });
