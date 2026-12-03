@@ -459,7 +459,74 @@ class XxxController
 
 ---
 
-## 16. Dettes & pièges connus
+## 17. Règles absolues de développement
+
+### §17.1 — Mettre à jour le fichier mémoire à la fin de chaque implémentation
+Tout fichier `*_Implementation_*.md` ou `PATTERNS.md` qui décrit l'état d'une
+fonctionnalité doit être mis à jour immédiatement après chaque implémentation
+qui le concerne. Cela évite les dérives entre le code et sa documentation.
+
+### §17.2 — Pas de traductions JS (pas de `data-en`)
+Le rendu est **100 % serveur**. Les attributs `data-en` (traduction inline
+JavaScript) sont interdits sur le nouveau code. La traduction se fait
+exclusivement via `$t('fr', 'en')` dans le Blade.
+
+### §17.3 — Se limiter strictement à ce qui est demandé
+Ne pas anticiper ni étendre le périmètre. Si la tâche dit « ajouter le champ
+category », on n'ajoute pas la relation, le scope, le test, le seeder, etc.,
+sauf si explicitement demandé.
+
+### §17.4 — Lire PATTERNS avant chaque implémentation d'envergure
+Avant de toucher à une vue, un modèle ou un contrôleur publics, **relire
+§2, §4, §6, §9, §15** pour s'assurer de la conformité.
+
+### §17.5 — Documenter chaque découverte majeure dans PATTERNS
+Tout contournement technique, toute astuce PowerShell, tout changement
+d'architecture doit être consigné ici dans la section découvertes (§19).
+
+### §17.6 — Implémenter étape par étape avec précision chirurgicale
+Une tâche est découpée en phases exécutées séquentiellement. Chaque phase est
+vérifiée (syntaxe PHP, Blade, migration) avant de passer à la suivante.
+
+### §17.7 — Aucune valeur en dur dans les vues
+Les `data-n`, textes, compteurs, périodes, etc. doivent être fournis par le
+contrôleur sous forme de variables. Les vues ne contiennent que des
+`{{ $variable ?? valeur_par_defaut }}`.
+
+---
+
+## 18. Découvertes & contournements
+
+### 18.1 — Lecture de fichiers longs via `node -e`
+Quand `read_files` échoue (timeout sur fichiers > 10 s), utiliser un one-liner
+PowerShell encapsulé dans `node -e` :
+
+```powershell
+node -e "const fs=require('fs'); console.log(fs.readFileSync('chemin','utf8'));"
+```
+
+Pour tronquer : `.substring(0, 2000)` ou `.substring(debut, fin)`.
+
+### 18.2 — Échappement PowerShell dans les commandes `node -e`
+PowerShell interprète `$` et les backticks. Pour les éviter :
+- Utiliser `const` en JS, pas de `$var` dans la chaîne PowerShell.
+- Les guillemets doubles PowerShell `"` sont OK pour le `node -e "..."`.
+- Les backticks PowerShell `` ` `` échappent les guillemets à l'intérieur.
+- Ne pas utiliser `||` en PowerShell ; préférer `;` pour séquencer.
+
+### 18.3 — Édition de fichiers volumineux
+Si `editor` time out, découper en remplacement de plus petits blocs de texte
+(une section à la fois) et utiliser `old_text` / `new_text` plutôt que
+`insert_line` pour les fichiers existants.
+
+### 18.4 — Nom des enum de catégorie
+Les enums de catégorie pour les entités publiques suivent la convention
+`{Entite}Category` et implémentent **trois** contrats aux lieu de deux :
+- `HasLabel` (Filament — libellé admin FR)
+- `HasColor` (Filament — couleur du badge)
+- `getLabelFor(string $locale): string` (site public — libellé bilingue)
+
+Pattern calqué sur `ActualityCategory` (cf. `app/Enums/ActualityCategory.php`).
 
 - **`pages/domaines-show` n'existe pas — saut volontaire** (décision du
   03/11/2026, la galerie passe devant). La page `domaines-index` y pointe
@@ -476,3 +543,48 @@ class XxxController
   `$gradHsl` (supprimé avec la zone image) → à nettoyer.
 - L'ordre de lecture : **toujours lire ce fichier + le commentaire d'en-tête
   du partial ciblé + le contrôleur qui le nourrit** avant d'écrire du code.
+---
+
+## 17. Règles absolues de développement
+
+### §17.1 — Mettre à jour le fichier mémoire à la fin de chaque implémentation
+Tout fichier `*_Implementation_*.md` ou `PATTERNS.md` qui décrit l'état d'une fonctionnalité doit être mis à jour immédiatement après chaque implémentation qui le concerne.
+
+### §17.2 — Pas de traductions JS (pas de `data-en`)
+Le rendu est **100 % serveur**. Les attributs `data-en` (traduction inline JavaScript) sont interdits sur le nouveau code. La traduction se fait exclusivement via `$t('fr', 'en')`.
+
+### §17.3 — Se limiter strictement à ce qui est demandé
+Ne pas anticiper ni étendre le périmètre. Si la tâche dit « ajouter le champ category », on n'ajoute pas la relation, le scope, le test, le seeder, etc., sauf si explicitement demandé.
+
+### §17.4 — Lire PATTERNS avant chaque implémentation d'envergure
+Avant de toucher à une vue, un modèle ou un contrôleur publics, **relire §2, §4, §6, §9, §15** pour s'assurer de la conformité.
+
+### §17.5 — Documenter chaque découverte majeure dans PATTERNS
+Tout contournement technique, toute astuce, tout changement d'architecture doit être consigné ici (section §19).
+
+### §17.6 — Implémenter étape par étape avec précision chirurgicale
+Une tâche est découpée en phases exécutées séquentiellement. Chaque phase est vérifiée avant de passer à la suivante.
+
+### §17.7 — Aucune valeur en dur dans les vues
+Les `data-n`, textes, compteurs, périodes, etc. doivent être fournis par le contrôleur sous forme de variables. Les vues ne contiennent que des `{{ $variable ?? valeur_par_defaut }}`.
+
+---
+
+## 18. Découvertes & contournements
+
+### 18.1 — Lecture de fichiers longs via `node -e`
+Quand `read_files` échoue (timeout), utiliser un one-liner PowerShell encapsulé dans `node -e` :
+```powershell
+node -e "const fs=require('fs'); console.log(fs.readFileSync('chemin','utf8'));"
+```
+
+### 18.2 — Échappement PowerShell
+- Utiliser `const` en JS, pas de `$var` dans la chaîne PowerShell
+- Les guillemets doubles `"` sont OK pour `node -e "..."`
+- Ne pas utiliser `||` en PowerShell ; préférer `;` pour séquencer
+
+### 18.3 — Édition de fichiers volumineux
+Si `editor` time out, découper en remplacement de plus petits blocs de texte avec `old_text` / `new_text`.
+
+### 18.4 — Nom des enum de catégorie
+Les enums de catégorie suivent la convention `{Entite}Category` et implémentent **trois** contrats : `HasLabel`, `HasColor` et `getLabelFor(string $locale): string` (pattern calqué sur `ActualityCategory`).

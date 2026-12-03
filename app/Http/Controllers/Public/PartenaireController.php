@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Public;
 
+use App\Enums\PartnerCategory;
 use App\Enums\PartnerRole;
 use App\Models\Partner;
 use App\Models\Project;
@@ -24,6 +25,14 @@ class PartenaireController
             'types'   => count(PartnerRole::cases()),
         ];
 
+        // Détail par catégorie pour les onglets de filtre du partial profils
+        $categoriesCompteurs = Partner::query()
+            ->selectRaw("category, count(*) as cnt")
+            ->whereNotNull('category')
+            ->groupBy('category')
+            ->get()
+            ->keyBy(fn ($item) => $item->category, fn ($item) => (int) $item->cnt);
+
         // Période d'activité — Implementation_Partenaires.md §7.1
         $dates = Project::query()->published()
             ->whereHas('partners')
@@ -35,7 +44,7 @@ class PartenaireController
             : '1995–' . now()->format('Y');
 
         return view('pages.partenaires', compact(
-            'partenaires', 'locale', 'settings', 'compteurs', 'periode'
+            'partenaires', 'locale', 'settings', 'compteurs', 'periode', 'categoriesCompteurs'
         ));
     }
 }

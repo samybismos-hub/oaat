@@ -2,6 +2,8 @@
 
 namespace App\Filament\Resources\Partners\Schemas;
 
+use App\Enums\PartnerCategory;
+use Filament\Forms\Components\Select;
 use Filament\Forms\Components\SpatieMediaLibraryFileUpload;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
@@ -32,6 +34,11 @@ class PartnerForm
                             // d'un partenaire qui garde son propre nom.
                             ->unique(ignoreRecord: true)
                             ->helperText('Ex. : PNUD, UNICEF, Louvain Développement.'),
+
+                        Select::make('category')
+                            ->label('Catégorie')
+                            ->options(PartnerCategory::class)
+                            ->helperText('UN — Nations Unies / Coop — Coopération / Fonds / Org — ONG / Pub — Institution publique.'),
 
                         // Le logo va dans la collection « logo » (singleFile : un seul à la fois,
                         // un nouvel envoi remplace le précédent).

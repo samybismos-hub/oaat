@@ -6,17 +6,30 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use App\Enums\PartnerCategory;
 use Spatie\MediaLibrary\HasMedia;
 use Spatie\MediaLibrary\InteractsWithMedia;
 use Spatie\MediaLibrary\MediaCollections\Models\Media;
 use Spatie\Translatable\Attributes\Translatable;
 use Spatie\Translatable\HasTranslations;
 
-#[Fillable(['name', 'description'])]
+#[Fillable(['name', 'description', 'category'])]
 #[Translatable('description')]
 class Partner extends Model implements HasMedia
 {
     use HasFactory, HasTranslations, InteractsWithMedia;
+
+    /**
+     * Les attributs à convertir automatiquement en type PHP.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'category' => PartnerCategory::class,
+        ];
+    }
 
     /**
      * Les collections de fichiers attachées à un partenaire.

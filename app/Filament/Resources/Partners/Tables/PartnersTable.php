@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Partners\Tables;
 
+use App\Enums\PartnerCategory;
 use App\Enums\PartnerRole;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
@@ -31,6 +32,13 @@ class PartnersTable
                     ->searchable()
                     ->sortable()
                     ->weight('bold'),
+
+                TextColumn::make('category')
+                    ->label('Catégorie')
+                    ->badge()
+                    ->color(fn ($record) => $record->category?->getColor())
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true),
 
                 TextColumn::make('description_fr')
                     ->label('Présentation (FR)')
@@ -69,6 +77,10 @@ class PartnersTable
                             ? $query->whereHas('projects', fn (Builder $projects) => $projects->where('project_partner.role', $data['value']))
                             : $query;
                     }),
+
+                SelectFilter::make('category')
+                    ->label('Catégorie')
+                    ->options(PartnerCategory::class),
             ])
             ->recordActions([
                 EditAction::make(),
