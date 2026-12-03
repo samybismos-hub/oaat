@@ -11,11 +11,11 @@
 <section id="top" class="bg-white">
     <div class="mx-auto max-w-7xl px-5 lg:px-8 pb-12 pt-10 lg:pt-14">
         <p class="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-semibold uppercase tracking-wider">
-            <span class="text-lake" data-en="Partnerships">{{ $t('Partenariats', 'Partnerships') }}</span>
-            <span class="text-ink/25" aria-hidden="true">|</span>
-            <span class="text-ink/70">6 <span data-en="partners">{{ $t('partenaires', 'partners') }}</span></span>
-            <span class="text-ink/25" aria-hidden="true">|</span>
-            <span class="text-ink/70">1995–2024</span>
+            <span class="text-lake">{{ $t('Partenariats', 'Partnerships') }}</span>
+            <span class="text-ink/25" aria-hidden="true"></span>
+            <!--span class="text-ink/70">{{ $compteurs['total'] }} <span data-en="partners">{{ $t('partenaires', 'partners') }}</span></!span-->
+            <!--span class="text-ink/25" aria-hidden="true">|</!--span-->
+            <!--span class="text-ink/70">{{ $periode }}</!span-->
         </p>
         <h1 class="mt-5 font-serif text-4xl font-semibold leading-tight text-ink md:text-5xl" data-en="Our partners">{{ $t('Nos partenaires', 'Our partners') }}</h1>
         <p class="mt-6 max-w-3xl border-l-4 border-ochre pl-5 text-lg leading-relaxed text-ink/70"
