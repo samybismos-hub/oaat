@@ -38,12 +38,19 @@
     {{-- H?RO : fil d'Ariane, badge, titre, description --}}
     @include('partials._partenaires_hero', [
         'locale' => $locale, 
-        'compteurs' => $compteurs, 
+        'compteurs' => $compteurs,
         'periode' => $periode
         ])
 
     {{-- CHIFFRES CL?S --}}
-    @include('partials._partenaires_stats', ['locale' => $locale, 'compteurs' => $compteurs])
+    @include('partials._partenaires_stats', [
+        'stats'  => [
+            ['valeur' => $compteurs['total'] ?? 0,   'fr' => 'Partenaires présentés',          'en' => 'partners featured'],
+            ['valeur' => $compteurs['projets'] ?? 0, 'fr' => 'Projets réalisés ensemble',  'en' => 'Projects carried out together'],
+            ['valeur' => $compteurs['types'] ?? 0,      'fr' => 'Types de partenaires',           'en' => 'Types of partners'],
+        ], 
+        'locale' => $locale, 
+        ])
 
     {{-- PROFILS + FILTRES + CARTES + PAGINATION --}}
     @include('partials._partenaires_profils', ['locale' => $locale, 'partenaires' => $partenaires, 'compteurs' => $compteurs])
