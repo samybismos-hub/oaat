@@ -459,116 +459,6 @@ class XxxController
 
 ---
 
-## 17. Règles absolues de développement
-
-### §17.1 — Mettre à jour le fichier mémoire à la fin de chaque implémentation
-Tout fichier `*_Implementation_*.md` ou `PATTERNS.md` qui décrit l'état d'une
-fonctionnalité doit être mis à jour immédiatement après chaque implémentation
-qui le concerne. Cela évite les dérives entre le code et sa documentation.
-
-### §17.2 — Pas de traductions JS (pas de `data-en`)
-Le rendu est **100 % serveur**. Les attributs `data-en` (traduction inline
-JavaScript) sont interdits sur le nouveau code. La traduction se fait
-exclusivement via `$t('fr', 'en')` dans le Blade.
-
-### §17.3 — Se limiter strictement à ce qui est demandé
-Ne pas anticiper ni étendre le périmètre. Si la tâche dit « ajouter le champ
-category », on n'ajoute pas la relation, le scope, le test, le seeder, etc.,
-sauf si explicitement demandé.
-
-### §17.4 — Lire PATTERNS avant chaque implémentation d'envergure
-Avant de toucher à une vue, un modèle ou un contrôleur publics, **relire
-§2, §4, §6, §9, §15** pour s'assurer de la conformité.
-
-### §17.5 — Documenter chaque découverte majeure dans PATTERNS
-Tout contournement technique, toute astuce PowerShell, tout changement
-d'architecture doit être consigné ici dans la section découvertes (§19).
-
-### §17.6 — Implémenter étape par étape avec précision chirurgicale
-Une tâche est découpée en phases exécutées séquentiellement. Chaque phase est
-vérifiée (syntaxe PHP, Blade, migration) avant de passer à la suivante.
-
-### §17.7 — Aucune valeur en dur dans les vues
-Les `data-n`, textes, compteurs, périodes, etc. doivent être fournis par le
-contrôleur sous forme de variables. Les vues ne contiennent que des
-`{{ $variable ?? valeur_par_defaut }}`.
-
----
-
-## 18. Découvertes & contournements
-
-### 18.1 — Lecture de fichiers longs via `node -e`
-Quand `read_files` échoue (timeout sur fichiers > 10 s), utiliser un one-liner
-PowerShell encapsulé dans `node -e` :
-
-```powershell
-node -e "const fs=require('fs'); console.log(fs.readFileSync('chemin','utf8'));"
-```
-
-Pour tronquer : `.substring(0, 2000)` ou `.substring(debut, fin)`.
-
-### 18.2 — Échappement PowerShell dans les commandes `node -e`
-PowerShell interprète `$` et les backticks. Pour les éviter :
-- Utiliser `const` en JS, pas de `$var` dans la chaîne PowerShell.
-- Les guillemets doubles PowerShell `"` sont OK pour le `node -e "..."`.
-- Les backticks PowerShell `` ` `` échappent les guillemets à l'intérieur.
-- Ne pas utiliser `||` en PowerShell ; préférer `;` pour séquencer.
-
-### 18.3 — Édition de fichiers volumineux
-Si `editor` time out, découper en remplacement de plus petits blocs de texte
-(une section à la fois) et utiliser `old_text` / `new_text` plutôt que
-`insert_line` pour les fichiers existants.
-
-### 18.4 — Nom des enum de catégorie
-Les enums de catégorie pour les entités publiques suivent la convention
-`{Entite}Category` et implémentent **trois** contrats aux lieu de deux :
-- `HasLabel` (Filament — libellé admin FR)
-- `HasColor` (Filament — couleur du badge)
-- `getLabelFor(string $locale): string` (site public — libellé bilingue)
-
-Pattern calqué sur `ActualityCategory` (cf. `app/Enums/ActualityCategory.php`).
-
-- **`pages/domaines-show` n'existe pas — saut volontaire** (décision du
-  03/11/2026, la galerie passe devant). La page `domaines-index` y pointe
-  pourtant (9 CTA « Voir la page du domaine ») ainsi que les 9 cartes de
-  l'accueil (`_domaines.blade.php:48`) → **clic = 500**. Dette assumée : créer
-  la fiche ou neutraliser les liens.
-- `pages/partenaires` **n'existe pas** (route câblée, item du menu header) →
-  clic = **500**. À créer ou désactiver.
-- **Galerie : vues absentes.** Routes (`galerie.index`, `galerie.show`),
-  `GalerieController`, modèle `Album` (médias OK) et `AlbumResource` (Filament)
-  existent, mais `pages/galerie-index` / `pages/galerie-show` manquent →
-  clic = **500**. Prochaine étape d'implémentation.
-- Commentaire d'en-tête de `_carte_projet` obsolète : mentionne encore
-  `$gradHsl` (supprimé avec la zone image) → à nettoyer.
-- L'ordre de lecture : **toujours lire ce fichier + le commentaire d'en-tête
-  du partial ciblé + le contrôleur qui le nourrit** avant d'écrire du code.
----
-
-## 17. Règles absolues de développement
-
-### §17.1 — Mettre à jour le fichier mémoire à la fin de chaque implémentation
-Tout fichier `*_Implementation_*.md` ou `PATTERNS.md` qui décrit l'état d'une fonctionnalité doit être mis à jour immédiatement après chaque implémentation qui le concerne.
-
-### §17.2 — Pas de traductions JS (pas de `data-en`)
-Le rendu est **100 % serveur**. Les attributs `data-en` (traduction inline JavaScript) sont interdits sur le nouveau code. La traduction se fait exclusivement via `$t('fr', 'en')`.
-
-### §17.3 — Se limiter strictement à ce qui est demandé
-Ne pas anticiper ni étendre le périmètre. Si la tâche dit « ajouter le champ category », on n'ajoute pas la relation, le scope, le test, le seeder, etc., sauf si explicitement demandé.
-
-### §17.4 — Lire PATTERNS avant chaque implémentation d'envergure
-Avant de toucher à une vue, un modèle ou un contrôleur publics, **relire §2, §4, §6, §9, §15** pour s'assurer de la conformité.
-
-### §17.5 — Documenter chaque découverte majeure dans PATTERNS
-Tout contournement technique, toute astuce, tout changement d'architecture doit être consigné ici (section §19).
-
-### §17.6 — Implémenter étape par étape avec précision chirurgicale
-Une tâche est découpée en phases exécutées séquentiellement. Chaque phase est vérifiée avant de passer à la suivante.
-
-### §17.7 — Aucune valeur en dur dans les vues
-Les `data-n`, textes, compteurs, périodes, etc. doivent être fournis par le contrôleur sous forme de variables. Les vues ne contiennent que des `{{ $variable ?? valeur_par_defaut }}`.
-
----
 
 ## 18. Découvertes & contournements
 
@@ -588,3 +478,18 @@ Si `editor` time out, découper en remplacement de plus petits blocs de texte av
 
 ### 18.4 — Nom des enum de catégorie
 Les enums de catégorie suivent la convention `{Entite}Category` et implémentent **trois** contrats : `HasLabel`, `HasColor` et `getLabelFor(string $locale): string` (pattern calqué sur `ActualityCategory`).
+---
+
+## 19. Règles d'intégration dans les vues
+
+### §19.1 — Ne jamais toucher au design/front-end dans les vues
+Lors de l'implémentation de la logique dans les fichiers Blade (remplacement de valeurs en dur par des variables, introduction de boucles `@foreach`, etc.), **ne modifier aucune classe CSS, aucun style, aucun id, aucun attribut de données (`data-*`), aucune structure HTML existante**. Seule la logique PHP/Blade change. Le designer/front-end repassera plus tard sur l'apparence.
+
+### §19.2 — Le site doit être prêt pour la production
+Toute donnée affichée doit avoir un **fallback** (`?? 0`, `?? '—'`, `?? ''`) pour ne jamais planter en production. Les boucles sur des collections vides doivent être gérées (`@if(...)` ou `?? []`). Les traductions (`$t('fr', 'en')`) sont obligatoires pour tout texte visible.
+
+### §19.3 — Pagination : toujours dynamique
+Le nombre de pages et les boutons `.pn` sont calculés depuis le compteur total (`$compteurs['total']`) et le `per_page` défini en config (`config('oaat.partenaires.per_page', 2)`). Aucun nombre de pages en dur.
+
+### §19.4 — Attributs `data-en` : ne pas en ajouter
+Les attributs `data-en` (traduction inline JavaScript) sont interdits sur le nouveau code (§17.2). Les `data-en` existants dans le HTML d'origine sont conservés pour la compatibilité JS, mais toute nouvelle traduction utilise `$t('fr', 'en')`.

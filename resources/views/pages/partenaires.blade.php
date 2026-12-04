@@ -1,19 +1,33 @@
 {{--
-    pages/partenaires.blade.php ??? Page ?? Partenaires ?? (liste des partenaires OAAT).
-    ??????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????
-    Donn??es pr??par??es par PartenaireController@index :
-        $partenaires  Collection<Partner> ??? tri??s par name
-        $locale       string
+    pages/partenaires.blade.php — Page « Partenaires » (liste des partenaires OAAT).
+    ──────────────────────────────────────────────────────────────────────────────
+    Données préparées par PartenaireController@index :
+        $partenaires           Collection<Partner> — triés par name, avec projects eager-chargés
+        $compteurs             array — total, projets, types
+        $categoriesCompteurs   array<string, int> — compteur par catégorie
+        $statsPart             array<int, array> — stats (projets, années, budget) par partenaire
+        $perPage               int — nb partenaires par page
+        $totalPages            int — nb total de pages
+        $maxProjectsListed     int — nb max de projets listés par partenaire
+        $periode               string — période d'activité globale (ex. « 1995–2024 »)
+        $locale                string
 
-    Contrats DOM (JS ??27-28) :
+    Partials utilisés :
+        _partenaires_hero      (locale, compteurs, periode)
+        _partenaires_stats     (stats, locale)
+        _partenaires_profils   (locale, partenaires, compteurs, categoriesCompteurs, statsPart, perPage, totalPages, maxProjectsListed)
+        _partenaires_cta       (locale, t)
+        _partenaires_contact   (locale, t)
+
+    Contrats DOM (JS §27-28) :
         #gr         grille des cartes partenaires .pc
-        #pt         tablist (filtres cat??gorie)
+        #pt         tablist (filtres catégorie)
         #q          input recherche
-        #rc         compteur r??sultats
-        #rr         texte ?? Affichage de X???Y sur N ??
-        #em         ??tat vide
+        #rc         compteur résultats
+        #rr         texte « Affichage de X–Y sur N »
+        #em         état vide
         #pgn        pagination (#pp, .pn, #pnx)
-        #lng        s??lecteur de langue
+        #lng        sélecteur de langue
         [data-en]   traduction inline
         [data-en-ph] placeholder traduction
 --}}
@@ -53,7 +67,16 @@
         ])
 
     {{-- PROFILS + FILTRES + CARTES + PAGINATION --}}
-    @include('partials._partenaires_profils', ['locale' => $locale, 'partenaires' => $partenaires, 'compteurs' => $compteurs])
+    @include('partials._partenaires_profils', [
+        'locale'                => $locale,
+        'partenaires'           => $partenaires,
+        'compteurs'             => $compteurs,
+        'categoriesCompteurs'   => $categoriesCompteurs,
+        'statsPart'             => $statsPart,
+        'perPage'               => $perPage,
+        'totalPages'            => $totalPages,
+        'maxProjectsListed'     => $maxProjectsListed,
+    ])
 
     {{-- CTA : Devenir partenaire  --}}
     @include('partials._partenaires_cta', ['locale' => $locale, 't' => $t])

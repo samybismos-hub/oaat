@@ -18,6 +18,11 @@ return [
         'related_count'    => 3,
     ],
 
+    'partenaires' => [
+        'per_page'             => 2,
+        'max_projects_listed'  => 3,
+    ],
+
     'domaine_page' => [
         'tints' => [
             'sante'                     => 350,
