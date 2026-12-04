@@ -311,25 +311,126 @@ Voir section 7.2 pour le schema complet du blade.
 Les partenaires doivent etre lies a des projets via project_partner pour que les metriques aient du sens.
 
 
-## 10. Checklist finale pre-production
+## 10. Audit PATTERNS — Violations constatées dans `_partenaires_profils.blade.php`
 
-- [ ] Tous les data attributes JS sont presents (data-c, data-q, data-n)
-- [ ] Pagination : nombre de .pn adapte au nombre de partenaires
-- [ ] Recherche : data-q contient nom + description en lower NFD
-- [ ] Hash #r-nom : chaque carte a un id=r-{slug}
-- [ ] Evenement vides : #em s-affiche quand aucun partenaire ne correspond
-- [ ] Traduction : tous les textes ont data-en (sauf noms propres)
-- [ ] Images : fallback monogramme SVG quand pas de logo
-- [ ] Accessibilite : aria-label sur les liens externes, role=tab sur les filtres
-- [ ] Hash initial : hh() est appele au load (dans S27)
-- [ ] Settings : settings passe a la vue (topbar, footer)
-- [ ] Encodage : tous les fichiers _partenaires_*.blade.php en UTF8 sans BOM
-- [ ] Test : tests/Feature/PartenairePageTest.php
-- [ ] PATTERNS.md : mettre a jour S16 (dette resolue)
-- [ ] Header : lien actif partenaires highlighte
+### 10.1 — §2 : Logique métier dans la vue (8 infractions)
+
+| Variable calculée | Ligne | Doit être dans |
+|---|---|---|
+| `$catLabel` | `@php` block | Contrôleur → `$statsPart[$id]['catLabel']` |
+| `$catLabelEn` | `@php` block | Contrôleur → `$statsPart[$id]['catLabelEn']` |
+| `$catValue` | `@php` block | Contrôleur → `$statsPart[$id]['catValue']` |
+| `$desc` (strip_tags + getTranslation) | `@php` block | Contrôleur → `$statsPart[$id]['desc']` |
+| `$descEn` (strip_tags + getTranslation) | `@php` block | Contrôleur → `$statsPart[$id]['descEn']` |
+| `$slug` (Str::slug) | `@php` block | Contrôleur → `$statsPart[$id]['slug']` |
+| `$projetsList` (take + collect) | `@php` block | Contrôleur → `$statsPart[$id]['projetsTake']` |
+| `$projetsRestants` (count - max) | `@php` block | Contrôleur → `$statsPart[$id]['projetsRestants']` |
+
+**Règle violée** : §2 « La vue ne calcule rien. Toute la logique métier vit dans le contrôleur. »
+
+### 10.2 — §19.4 : Nouveaux attributs `data-en` (6 infractions)
+
+| Attribut | Usage | Correction |
+|---|---|---|
+| `data-en="{{ $cat->getLabelFor('en') }}"` | Libellé onglet | `{{ $t($cat->getLabelFor('fr'), $cat->getLabelFor('en')) }}` |
+| `data-en="{{ $catLabelEn }}"` | Label catégorie carte | `{{ $t($catLabelFr, $catLabelEn) }}` |
+| `data-en="{{ $descEn }}"` | Description carte | `{{ $t($descFr, $descEn) }}` |
+| `data-en="{{ $pr->getTranslation('title', 'en') }}"` | Titre projet | `{{ ... getTranslation(locale) ?: ...('fr') }}` |
+| `data-en="—"` | Budget fallback | `{{ $t('—', '—') }}` |
+| `data-en="and {{ $n }} more projects"` | Texte restants | `{{ $t('et '.$n.' autres projets', 'and '.$n.' more projects') }}` |
+
+**Règle violée** : §19.4 « Les attributs data-en (traduction inline JavaScript) sont interdits sur le nouveau code. »
+
+### 10.3 — §19.1 : Attribut `data-cat` au lieu de `data-c` (filtres cassés)
+
+```diff
+- <article ... data-cat="{{ $catValue }}">
++ <article ... data-c="{{ $catValue }}">
+```
+
+Le JS oaat.js §27 lit `t.dataset.c` (attribut `data-c`). Avec `data-cat`, `dataset.c` est `undefined` → **les filtres par catégorie ne fonctionnent pas**.
+
+### 10.4 — Lien externe hardcodé
+
+```html
+<a href="https://www.undp.org" target="_blank">…</a>
+```
+
+Ce lien pointe en dur vers UNDP. Le modèle `Partner` n'a pas de colonne `website_url`.
+
+### 10.5 — Pagination : flash initial de tous les partenaires
+
+Le contrôleur renvoie `Partner::query()->get()` (tous). Pagination **client-side** avec `PS=4` hardcodé dans oaat.js.
+Problèmes : (1) flash initial, (2) `PS=4` déconnecté de la config, (3) pas de `data-ps` sur `#gr`.
+
+### 10.6 — `$t` non transmis au partial
+
+Les partials CTA et Contact reçoivent `'t' => $t` mais `_partenaires_profils` non.
+
+### 10.7 — `$maxProj` inutile (`$maxProj = $maxProjectsListed` redondant)
+
+### 10.8 — `PartnerCategory::cases()` appelé dans la vue (non idéal §2)
 
 
-## 11. Annexes
+## 11. Plan de correction
+
+### 11.1 — Contrôleur : enrichir `$statsPart`
+
+```php
+use Illuminate\Support\Str;
+
+$statsPart[$p->id] = [
+    // ... existant (projets, annee_min, annee_max, periode, budget, budgetLabel)
+    'slug'            => Str::slug($p->name),
+    'catLabel'        => $p->category?->getLabelFor($locale) ?? '',
+    'catLabelEn'      => $p->category?->getLabelFor('en') ?? '',
+    'catValue'        => $p->category?->value ?? '',
+    'desc'            => strip_tags($p->getTranslation('description', $locale)
+                            ?: $p->getTranslation('description', 'fr') ?: ''),
+    'descEn'          => strip_tags($p->getTranslation('description', 'en')
+                            ?: $p->getTranslation('description', 'fr') ?: ''),
+    'searchableText'  => Str::lower(implode(' ', array_filter([
+                            $p->name,
+                            $p->category?->getLabelFor($locale),
+                            $p->category?->getLabelFor('en'),
+                            strip_tags($p->getTranslation('description', $locale) ?? ''),
+                            strip_tags($p->getTranslation('description', 'en') ?? ''),
+                        ]))),
+    'projetsTake'     => $p->projects?->take($maxProjectsListed) ?? collect(),
+    'projetsRestants' => $p->projects
+                            ? max(0, $p->projects->count() - $maxProjectsListed)
+                            : 0,
+];
+```
+
+### 11.2 — Vue : remplacer `@php` par données pré-calculées
+
+1. Supprimer le bloc `@php` dans `@forelse`
+2. Lire depuis `$statsPart[$partner->id]`
+3. `data-cat` → `data-c`
+4. 6 `data-en` → `$t('fr', 'en')`
+5. Lien externe : conditionnel (`@if($partner->website_url)`)
+6. `data-q` → `$s['searchableText']`
+7. Ajouter `data-ps="{{ $perPage }}"` sur `#gr`
+
+### 11.3 — `pages/partenaires.blade.php`
+
+Ajouter `'t' => $t` dans l'include de `_partenaires_profils`.
+
+
+## 12. Checklist correction
+
+- [ ] §2 : 8 calculs supprimés de la vue, déplacés dans le contrôleur
+- [ ] §19.4 : 0 nouveaux `data-en` — tous remplacés par `$t('fr', 'en')`
+- [ ] §19.1 : `data-cat` → `data-c` (filtres réparés)
+- [ ] Lien externe : dynamique ou conditionnel (plus de `undp.org` en dur)
+- [ ] `data-ps="{{ $perPage }}"` sur `#gr` (JS lit la config)
+- [ ] `$t` passé au partial
+- [ ] Pagination initiale : `apply2()` doit cacher cartes page > 1 au load
+- [ ] Aucune classe CSS, id, structure HTML modifiée
+
+
+## 13. Annexes
 
 ### Annexe A - Evolution JS oaat.js
 

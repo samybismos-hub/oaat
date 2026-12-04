@@ -10,6 +10,7 @@ use App\Models\Setting;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Str;
 
 /**
  * Contrôleur de la page publique Partenaires.
@@ -62,14 +63,61 @@ class PartenaireController
                 $categoriesCompteurs[$item->category->value] = (int) $item->cnt;
             }
 
-        // ── 3. Stats par partenaire (PATTERNS §2 : la vue ne calcule rien) ──
+        // ── 3a. Catégories : tableau prêt pour la vue (value, label, labelEn, count) ──
+        $categories = [];
+        foreach (PartnerCategory::cases() as $cat) {
+            $categories[] = [
+                'value'   => $cat->value,
+                'label'   => $cat->getLabelFor($locale),
+                'labelEn' => $cat->getLabelFor('en'),
+                'count'   => $categoriesCompteurs[$cat->value] ?? 0,
+            ];
+        }
+        // ── 3. Config pagination ────────────────────────────────────────
+        $perPage           = (int) config('oaat.partenaires.per_page', 2);
+        $totalPages        = max(1, (int) ceil(($compteurs['total'] ?? 0) / $perPage));
+        $maxProjectsListed = (int) config('oaat.partenaires.max_projects_listed', 3);
+
+        // ── 4. Stats + pré-calculs par partenaire (PATTERNS §2) ──
         $statsPart = [];
         foreach ($partenaires as $p) {
-            $projets = $p->projects ?? collect();
-            $cntProjets = count($projets);
+            $projets    = $p->projects ?? collect();
+            $cntProjets = $projets->count();
+            $cat        = $p->category;
+
+            // Slug + catégorie (pré-calculés depuis le modèle)
+            $slug       = Str::slug($p->name);
+            $catValue   = $cat?->value ?? '';
+            $catLabel   = $cat?->getLabelFor($locale) ?? '';
+            $catLabelEn = $cat?->getLabelFor('en') ?? '';
+
+            // Descriptions (repli FR si locale absente — PATTERNS §5)
+            $desc   = strip_tags(
+                $p->getTranslation('description', $locale)
+                ?: $p->getTranslation('description', 'fr') ?: ''
+            );
+            $descEn = strip_tags(
+                $p->getTranslation('description', 'en')
+                ?: $p->getTranslation('description', 'fr') ?: ''
+            );
+
+            // Texte recherchable pour data-q (JS §27)
+            $searchableText = Str::lower(implode(' ', array_filter([
+                $p->name, $catLabel, $catLabelEn, $desc, $descEn,
+            ])));
+
+            // Initiales pour fallback logo + URL site
+            $initials   = Str::upper(Str::substr($p->name, 0, 4));
+            $websiteUrl = $p->getAttribute('website_url');
+
+            // Projets listés (max configurable)
+            $projetsTake     = $projets->take($maxProjectsListed);
+            $projetsRestants = $cntProjets > 0
+                ? max(0, $cntProjets - $maxProjectsListed)
+                : 0;
 
             // Années des projets (Project::year())
-            $years = $projets->map(fn ($pr): ?int => $pr->year())->filter();
+            $years   = $projets->map(fn ($pr): ?int => $pr->year())->filter();
             $minYear = $years->isNotEmpty() ? $years->min() : null;
             $maxYear = $years->isNotEmpty() ? $years->max() : null;
 
@@ -87,6 +135,7 @@ class PartenaireController
                 : '—';
 
             $statsPart[$p->id] = [
+                // Stats d'origine (inchangé)
                 'projets'     => $cntProjets,
                 'annee_min'   => $minYear,
                 'annee_max'   => $maxYear,
@@ -95,13 +144,22 @@ class PartenaireController
                     : '—',
                 'budget'      => $budgetSum,
                 'budgetLabel' => $budgetLabel,
+                // Pré-calculs vue (§2 : la vue ne calcule rien)
+                'slug'            => $slug,
+                'catLabel'        => $catLabel,
+                'catLabelEn'      => $catLabelEn,
+                'catValue'        => $catValue,
+                'desc'            => $desc,
+                'descEn'          => $descEn,
+                'searchableText'  => $searchableText,
+                'projetsTake'     => $projetsTake,
+                'projetsRestants' => $projetsRestants,
+                'initials'        => $initials,
+                'websiteUrl'      => $websiteUrl,
             ];
         }
 
-        // ── 4. Config pagination ────────────────────────────────────────
-        $perPage           = (int) config('oaat.partenaires.per_page', 2);
-        $totalPages        = max(1, (int) ceil(($compteurs['total'] ?? 0) / $perPage));
-        $maxProjectsListed = (int) config('oaat.partenaires.max_projects_listed', 3);
+        
 
         // ── 5. Période d'activité globale ───────────────────────────────
         $dates = Project::query()->published()
@@ -121,6 +179,7 @@ class PartenaireController
         return view('pages.partenaires', compact(
             'locale', 'settings',
             'partenaires', 'compteurs', 'categoriesCompteurs',
+            'categories',
             'statsPart',
             'perPage', 'totalPages', 'maxProjectsListed',
             'periode',

@@ -69,8 +69,10 @@
     {{-- PROFILS + FILTRES + CARTES + PAGINATION --}}
     @include('partials._partenaires_profils', [
         'locale'                => $locale,
+        't'                     => $t,
         'partenaires'           => $partenaires,
         'compteurs'             => $compteurs,
+        'categories'            => $categories,
         'categoriesCompteurs'   => $categoriesCompteurs,
         'statsPart'             => $statsPart,
         'perPage'               => $perPage,
