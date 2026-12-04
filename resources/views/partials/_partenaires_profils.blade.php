@@ -39,7 +39,7 @@
 
 
           <!-- Onglets de filtrage -->
-          <div id="pt" role="tablist" class="flex flex-wrap">
+          <div id="pt" role="tablist" class="flex overflow-x-auto">
             <button type="button" role="tab" data-c="" class="tb whitespace-nowrap border-b-2 border-transparent px-4 py-3.5 text-sm font-semibold text-ink/70 transition hover:text-lake first:pl-0"><span>{{ $t('Tous', 'All') }}</span> <span class="cnt font-normal text-ink/45">{{ $compteurs['total'] ?? 0 }}</span></button>
             @foreach ($categories as $cat)
                 <button type="button" role="tab" data-c="{{ $cat['value'] }}"{{ $cat['count'] === 0 ? ' disabled' : '' }} class="tb whitespace-nowrap border-b-2 border-transparent px-4 py-3.5 text-sm font-semibold text-ink/70 transition hover:text-lake first:pl-0{{ $cat['count'] === 0 ? ' opacity-40 pointer-events-none' : '' }}"><span>{{ $cat['label'] }}</span> <span class="cnt font-normal text-ink/45">{{ $cat['count'] }}</span></button>
@@ -134,7 +134,7 @@
         </div>
 
         <!-- Message affiché lorsqu'aucun résultat ne correspond -->
-        <p id="em" class="mt-8 hidden border border-dashed border-line p-10 text-center text-ink/65"><span>{{ $t('Aucun partenaire ne correspond à votre recherche.','No partner matches your search.') }}</span> <button type="button" class="font-semibold text-lake underline" data-en="Reset">Réinitialiser</button></p>
+        <p id="em" class="mt-8 hidden border border-dashed border-line p-10 text-center text-ink/65"><span>{{ $t('Aucun partenaire ne correspond à votre recherche.','No partner matches your search.') }}</span> <button type="button" class="font-semibold text-lake underline">{{ $t('Réinitialiser', 'Reset') }}</button></p>
 
         <!-- Barre de pagination -->
         <nav id="pgn" aria-label="Pagination" class="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6 print:hidden">
