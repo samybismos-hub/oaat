@@ -107,7 +107,7 @@
                                 {{ $actu->getTranslation('title', $locale) ?: $actu->getTranslation('title', 'fr') }}
                             </h3>
                             <p class="mt-4 leading-relaxed text-ink/75">{{ $actu->summary($locale) }}</p>
-                            
+
                             <div class="mt-6 flex flex-wrap items-center gap-6">
                                 <a href="{{ route('actualites.show', [$locale, $actu->slug]) }}" class="inline-flex items-center gap-2 font-semibold text-lake underline-offset-4 hover:underline">
                                     <span>{{ $t("Lire l'article", 'Read the article') }}</span>
@@ -120,6 +120,9 @@
                 </div>
             </div>
         @empty
+            <div id="em" class="py-20 text-center">
+                <p class="font-serif text-2xl text-ink/40">{{ $t('Aucun article n\'a été publié pour le moment.', 'No articles have been published yet.') }}</p>
+            </div>
         @endforelse
     </section>
 </main>
@@ -134,3 +137,8 @@
         {{ $t('Réinitialiser les filtres', 'Reset filters') }}
     </button>
 </div>
+
+@if(!$arts)
+    <h1> Bonjour les grands amis</h1>
+@endif
+

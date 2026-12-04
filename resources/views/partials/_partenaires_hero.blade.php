@@ -1,9 +1,9 @@
 
 <div class="border-b border-line bg-mist print:hidden">
     <nav aria-label="{{ $t('Fil d\'Ariane', 'Breadcrumb') }}" class="mx-auto max-w-7xl px-5 lg:px-8 flex flex-wrap items-center gap-2 py-3 text-sm text-ink/60">
-        <a href="{{ route('accueil', ['locale' => $locale]) }}" class="transition hover:text-lake" data-en="Home">{{ $t('Accueil', 'Home') }}</a>
+        <a href="{{ route('accueil', ['locale' => $locale]) }}" class="transition hover:text-lake">{{ $t('Accueil', 'Home') }}</a>
         <span aria-hidden="true">›</span>
-        <span class="text-ink" data-en="Partners">{{ $t('Partenaires', 'Partners') }}</span>
+        <span class="text-ink">{{ $t('Partenaires', 'Partners') }}</span>
     </nav>
 </div>
 
@@ -18,8 +18,7 @@
             <!--span class="text-ink/70">{{ $periode }}</!span-->
         </p>
         <h1 class="mt-5 font-serif text-4xl font-semibold leading-tight text-ink md:text-5xl" data-en="Our partners">{{ $t('Nos partenaires', 'Our partners') }}</h1>
-        <p class="mt-6 max-w-3xl border-l-4 border-ochre pl-5 text-lg leading-relaxed text-ink/70"
-           data-en="OAAT carries out its projects with United Nations agencies, cooperation organisations and NGOs. Meet some of the partners who have delivered projects with us.">
+        <p class="mt-6 max-w-3xl border-l-4 border-ochre pl-5 text-lg leading-relaxed text-ink/70">
             {{ $t("L'OAAT conduit ses projets avec des agences des Nations Unies, des organisations de coopération et des ONG. Découvrez quelques-uns des partenaires qui ont réalisé des projets avec nous.", 'OAAT carries out its projects with United Nations agencies, cooperation organisations and NGOs. Meet some of the partners who have delivered projects with us.') }}
         </p>
     </div>

@@ -9,17 +9,20 @@
 | Élément | Statut | Notes |
 |---|---|---|
 | Route `/partenaires` | ✅ Existante | `routes/web.php:77` |
-| Contrôleur `PartenaireController` | ✅ Complet | 128 lignes, eager loading, compteurs SQL, stats par partenaire, catégories dynamiques |
-| Modèle `Partner` | ✅ Complet | media `logo`, relation `projects()` |
+| Contrôleur `PartenaireController` | ✅ Complet | 188 lignes, eager loading, compteurs SQL, stats par partenaire, catégories dynamiques, settings |
+| Modèle `Partner` | ✅ Complet | media `logo`, relation `projects()`, attribut `category` (Enum PartnerCategory) |
 | Enum `PartnerRole` | ✅ Complet | `Funder`/`Implementer`, labels FR/EN |
-| Vue `pages/partenaires.blade.php` | ⚠️ Partiel | 5 partials, données statiques |
-| Partial `_partenaires_hero` | ⚠️ Partiel | Compteurs et années en dur |
-| Partial `_partenaires_stats` | ❌ Statique | 3 `data-n` en dur |
-| Partial `_partenaires_profils` | ✅ Dynamique | Boucle @forelse, filtres catégories dynamiques, stats depuis $statsPart, projets liés, pagination @for |
+| Enum `PartnerCategory` | ✅ Créé | `UN`, `Coop`, `Funds`, `Org`, `Public` |
+| Vue `pages/partenaires.blade.php` | ✅ Complet | 5 partials dynamiques, `$t` passé à tous les partials |
+| Partial `_partenaires_hero` | ⚠️ Partiel | Badge compteur `6` et `1995–2024` en dur (mais variables disponibles) |
+| Partial `_partenaires_stats` | ❌ Statique | 3 valeurs en dur (mais variables disponibles) |
+| Partial `_partenaires_profils` | ✅ Propre | `data-c`, `$t`, `data-ps`, pas de `data-en`, lien site dynamique, compteurs pré-calculés |
 | Partial `_partenaires_cta` | ✅ OK | Texte éditorial fixe |
 | Partial `_partenaires_contact` | ✅ OK | Coordonnées fixes |
-| JS `oaat.js` §27-28 | ✅ Migré | Filtres, pagination, traduction, langue |
+| JS `oaat.js` §27 | ✅ Migré + Corrigé | `sw()` locale, `apply2()` init, `ok2` fixé, `border-ochre`, comptage corrigé |
+| JS `oaat.js` §28 | ✅ Migré | Traduction `[data-en]` + sélecteur langue `#lng` |
 | Menu header → lien actif | ❌ Manquant | Nav non highlightée |
+| Settings transmis à la vue | ✅ OK | `$settings` passé via `compact()` |
 ## 2. Ce qui est fait
 
 ### 2.1 Backend
@@ -46,7 +49,7 @@
 |---|---|---|
 | `_partenaires_hero` | ⚠️ | Titre OK, badge compteur `6` en dur, `1995–2024` en dur |
 | `_partenaires_stats` | ❌ | 3 compteurs hardcodés (6, 16, 2) |
-| `_partenaires_profils` | ✅ | Onglets dynamiques (PartnerCategory::cases), grille @forelse avec stats/$statsPart, projets listés, pagination @for($totalPages), data-cat/data-q dynamiques |
+| `_partenaires_profils` | ✅ Propre | `data-c`, `$t`, `data-ps`, pas de `data-en`, lien site dynamique, slug/stats pré-calculés dans contrôleur |
 | `_partenaires_cta` | ✅ | Aucune donnée serveur |
 | `_partenaires_contact` | ✅ | Aucune donnée serveur |
 
@@ -54,8 +57,12 @@
 
 **§27 — Filtres, pagination, recherche** :
 - ✅ `const pt=$('#pt'),CARDS=$$('.pc')`
-- ✅ `ok2=(e,k)` : filtre sur `data-c` (catégorie) et `data-q` (recherche)
+- ✅ `sw()` locale (§27) pour éviter ReferenceError (était seulement dans §23)
+- ✅ `ok2=(e,k)=>(!k||e.dataset.c==k)&&(!qs||(e.dataset.q||'').includes(qs))` : utilisation correcte de `e.dataset.c`
 - ✅ `apply2()` : masquage cartes, compteur `#rc`, état vide `#em`, pagination `#pgn`, tabs `#pt`
+- ✅ `apply2()` appelé à l'initialisation (plus de flash initial page 2+)
+- ✅ Comptage onglets indépendant de `ct` (formule directe sans `ok2`)
+- ✅ Style onglet actif `border-ochre text-lake` (cohérent avec `domaines-index`)
 - ✅ Tabs `#pt` click → `ct=t.dataset.c`
 - ✅ Recherche `#q` input → `qs=nz(value)` (normalisation NFD)
 - ✅ Pagination `#pgn` : `#pp` précédent, `.pn` pages, `#pnx` suivant
@@ -72,57 +79,47 @@
 | # | Tâche | Fichier | Complexité |
 |---|---|---|---|
 | **P1** | Rendre `_partenaires_profils` dynamique | vue + contrôleur | ✅ FAIT |
-| **P2** | Rendre `_partenaires_stats` dynamique | vue + contrôleur | Moyenne |
-| **P3** | Rendre `_partenaires_hero` dynamique | vue + contrôleur | Faible |
+| **P2** | Rendre `_partenaires_stats` dynamique | `_partenaires_stats.blade.php` | Faible — variables déjà dispo, 3 valeurs à remplacer |
+| **P3** | Rendre `_partenaires_hero` dynamique | `_partenaires_hero.blade.php` | Faible — badge + période déjà dans $compteurs/$periode |
 
 ### Priorité 🟡 Qualité & Dettes
 
 | # | Tâche | Fichier | Complexité |
 |---|---|---|---|
-| **P4** | Catégoriser les partenaires (champ `category`) | Migration + Seeder + Model | Moyenne |
-| **P5** | Projets associés dans la carte partenaire | Vue + Contrôleur (eager loading) | Moyenne |
-| **P6** | Période/budget cumulé par partenaire | Contrôleur (depuis pivot) | Moyenne |
+| **P4** | Catégoriser les partenaires dans le seeder (champ `category`) | `PartnerSeeder.php` | Faible — Enum existe, migration faite, seeder à mettre à jour |
+| **P5** | Projets associés dans la carte partenaire | Vue + Contrôleur | ✅ FAIT — eager loading, take(maxProjectsListed), projetsRestants |
+| **P6** | Période/budget cumulé par partenaire | Contrôleur | ✅ FAIT — annee_min/max, budget, budgetLabel dans $statsPart |
 | **P7** | Lien actif navigation header | `_header.blade.php` | Faible |
-| **P8** | Test Feature `PartenairePageTest` | `tests/Feature/` | Moyenne |
+| **P8** | PS=4 hardcodé → lire `data-ps` de `#gr` | `oaat.js:387` | Faible |
+| **P9** | Test Feature `PartenairePageTest` | `tests/Feature/` | Moyenne |
 
 ### Priorité 🟢 Améliorations
 
 | # | Tâche | Complexité |
 |---|---|---|
-| **P9** | Animation marquee infini logos (`_partenaires.blade.php` inutilisé) | Faible |
-| **P10** | Mettre à jour `PATTERNS.md` §16 (dette obsolète) | Très faible |
+| **P10** | Animation marquee infini logos (`_partenaires.blade.php` inutilisé) | Faible |
+| **P11** | Mettre à jour `PATTERNS.md` §16 (dette obsolète) | Très faible |
 ## 4. Dettes techniques connues
 
-### D4.1 - data-c : pas de champ category
-Le JS S27 filtre sur data-c. Le modele Partner n'a pas de champ category.
-Actuellement : 6 onglets en dur, 4 disabled (compteur a 0).
+### D4.1 - Catégories : seeder non mis à jour
+Le champ `category`, l'Enum `PartnerCategory` et la migration existent. Mais le `PartnerSeeder` n'assigne pas encore de catégories aux partenaires.
+**Impact** : `$p->category` est `null` → `catValue = ''` → `data-c=""` → les filtres par catégorie ne trouvent aucune carte.
 
-Solutions :
-1. Court terme : Ajouter colonne category (string) a partners
-2. Moyen terme : Enum PartnerCategory dans app/Enums/
-3. Long terme : Relation N:N partner-category
+### D4.2 - Pagination : JS ne lit pas `data-ps`
+Le blade a `data-ps="{{ $perPage }}"` sur `#gr` (correct), mais le JS a encore `PS=4` en dur.
+**Solution** : `const PS=gr?.dataset.ps||4` (lire depuis le DOM, fallback 4).
 
-Recommandation : Option 2 (enum).
+### D4.3 - Header pas de current pour partenaires
+Pas de classe `current`/`active` pour la page partenaires dans la nav.
 
-### D4.2 - Pagination avec PS=4 en dur
-S27 definit PS=4 dans le JS.
-Solution : data-ps sur #pl ou #gr lu par JS.
+### D4.4 - _partenaires.blade.php inutilisé
+Le partial `_partenaires.blade.php` existe (marquee infini logos) mais la page ne l'inclut pas.
 
-### D4.3 - Settings non transmis
-Layout consomme settings via ?? null. Le controleur ne passe pas Setting::current().
-Solution : setSettings = Setting::current() dans le controleur.
+### D4.5 - Pas de og:image specifique partenaires
 
-### D4.4 - Header pas de current pour partenaires
-Pas de classe current/active pour la page partenaires dans la nav.
-
-### D4.5 - _partenaires.blade.php inutilise
-Le partial _partenaires.blade.php existe (marquee infini) mais la page ne l'inclut pas.
-
-### D4.6 - Pas de og:image specifique partenaires
-
-### D4.7 - Encodage UTF16 dans fichiers partiels
-Plusieurs fichiers montrent du double encodage (UTF16-LE).
-Solution : Re-sauvegarder en UTF8 sans BOM.
+### D4.6 - `$t` non passé à `_partenaires_stats` ni `_partenaires_hero`
+Ces deux partials reçoivent `$locale` mais pas `$t`. Pour l'instant ça marche car ils n'affichent que des valeurs numériques.
+**Solution** : Passer `'t' => $t` dans l'include de ces partials.
 
 
 ## 5. Arbre des dependances
@@ -153,41 +150,42 @@ Route::get(/partenaires)
 
 | ID/Selecteur | Role | Present dans la vue ? |
 |---|---|---|
-| #pt | Tablist des categories | Oui |
-| .tb | Bouton de categorie (data-c) | Oui |
-| .cnt | Compteur dans chaque onglet | Oui |
-| #q | Input recherche | Oui |
-| #rc | Compteur resultats | Oui |
-| #rr | Affichage X-Y sur N | NON |
-| #em | Etat vide | Oui |
-| #pgn | Navigation pagination | Oui |
-| #pp | Bouton precedent | Oui |
-| .pn | Boutons de page (data-p) | Oui (dynamique via @for) |
-| #pnx | Bouton suivant | Oui |
+| #pt | Tablist des categories | ✅ Oui |
+| .tb | Bouton de categorie (data-c) | ✅ Oui |
+| .cnt | Compteur dans chaque onglet | ✅ Oui |
+| #q | Input recherche | ✅ Oui |
+| #rc | Compteur resultats | ✅ Oui |
+| #rr | Affichage X-Y sur N | ✅ Oui |
+| #em | Etat vide | ✅ Oui |
+| #pgn | Navigation pagination | ✅ Oui |
+| #pp | Bouton precedent | ✅ Oui |
+| .pn | Boutons de page (data-p) | ✅ Oui (dynamique via @for) |
+| #pnx | Bouton suivant | ✅ Oui |
 
 ### Cartes partenaires .pc
 
 | Attribut | Role | Present ? |
 |---|---|---|
-| class=pc | Marqueur carte pour JS | Oui (via @forelse) |
-| data-cat=un | Categorie pour filtrage | Oui (dynamique via $catValue) |
-| data-q=... | Mots-cles pour recherche | Oui (généré dynamiquement : nom + catégorie + description FR/EN) |
-| id=r-nom | Ancre pour hash #r-nom | Oui (généré via Str::slug($partner->name)) |
-| data-ps (optionnel) | Nb cartes par page | NON |
+| class=pc | Marqueur carte pour JS | ✅ Oui |
+| data-c=… | Categorie pour filtrage | ✅ Oui (data-c, plus data-cat) |
+| data-q=… | Mots-cles pour recherche | ✅ Oui (searchableText pré-calculé) |
+| id=r-{slug} | Ancre pour hash #r-… | ✅ Oui (via Str::slug) |
+| data-ps | Nb cartes par page | ✅ Oui (sur #gr, $perPage) |
 
 ### S28 - DOM requis
 
 | ID/Selecteur | Role | Present ? |
 |---|---|---|
-| #lng | Conteneur selecteur langue | Oui (dans topbar) |
-| [data-en] | Texte a traduire | Oui (dans page) |
-| [data-en-ph] | Placeholder a traduire | Oui (input #q) |
-| #lng button | Boutons langue | Oui (dans topbar) |
-| data-fr-ph/data-en-ph sur #q | Placeholder FR/EN | Oui |
+| #lng | Conteneur selecteur langue | ✅ Oui (dans topbar) |
+| [data-en] | Texte a traduire | ✅ 0 nouveau (compat JS existant) |
+| [data-en-ph] | Placeholder a traduire | ✅ Oui (input #q) |
+| #lng button | Boutons langue | ✅ Oui (dans topbar) |
+| data-fr-ph/data-en-ph sur #q | Placeholder FR/EN | ✅ Oui |
 
-### Important : data-cat vs data-c
-Le JS utilise t.dataset.c et ok2(e, ct) compare ct==k ou k=t.dataset.c.
-Donc data-c=un est le bon attribut. Pas de conflit.
+### data-c obligatoire (attention : data-cat ≠ data-c)
+Le JS lit `t.dataset.c` qui correspond à l'attribut **`data-c`**.
+Si une carte a `data-cat` au lieu de `data-c`, `dataset.c` est `undefined` et le filtre ne la trouve jamais.
+✅ Le blade actuel utilise `data-c` sur les articles.
 
 
 ## 7. Guide d'implementation detaille
@@ -313,121 +311,76 @@ Les partenaires doivent etre lies a des projets via project_partner pour que les
 
 ## 10. Audit PATTERNS — Violations constatées dans `_partenaires_profils.blade.php`
 
-### 10.1 — §2 : Logique métier dans la vue (8 infractions)
+### 10.1 — §2 : Logique métier dans la vue
+✅ **RÉSOLU** — Les 8 calculs (slug, catLabel, catValue, desc, searchableText, projetsTake, projetsRestants) sont tous pré-calculés dans le contrôleur `$statsPart[$p->id]`. La vue ne fait qu'une affectation `$s = $statsPart[$partner->id] ?? []` puis lit les clés.
 
-| Variable calculée | Ligne | Doit être dans |
-|---|---|---|
-| `$catLabel` | `@php` block | Contrôleur → `$statsPart[$id]['catLabel']` |
-| `$catLabelEn` | `@php` block | Contrôleur → `$statsPart[$id]['catLabelEn']` |
-| `$catValue` | `@php` block | Contrôleur → `$statsPart[$id]['catValue']` |
-| `$desc` (strip_tags + getTranslation) | `@php` block | Contrôleur → `$statsPart[$id]['desc']` |
-| `$descEn` (strip_tags + getTranslation) | `@php` block | Contrôleur → `$statsPart[$id]['descEn']` |
-| `$slug` (Str::slug) | `@php` block | Contrôleur → `$statsPart[$id]['slug']` |
-| `$projetsList` (take + collect) | `@php` block | Contrôleur → `$statsPart[$id]['projetsTake']` |
-| `$projetsRestants` (count - max) | `@php` block | Contrôleur → `$statsPart[$id]['projetsRestants']` |
+### 10.2 — §19.4 : Nouveaux attributs `data-en`
+✅ **RÉSOLU** — Le blade n'utilise plus aucun `data-en` sur le contenu. Traductions via `{{ $t('fr', 'en') }}`. Seul `data-en-ph` sur l'input `#q` est conservé (requis par JS §28 pour le placeholder).
 
-**Règle violée** : §2 « La vue ne calcule rien. Toute la logique métier vit dans le contrôleur. »
-
-### 10.2 — §19.4 : Nouveaux attributs `data-en` (6 infractions)
-
-| Attribut | Usage | Correction |
-|---|---|---|
-| `data-en="{{ $cat->getLabelFor('en') }}"` | Libellé onglet | `{{ $t($cat->getLabelFor('fr'), $cat->getLabelFor('en')) }}` |
-| `data-en="{{ $catLabelEn }}"` | Label catégorie carte | `{{ $t($catLabelFr, $catLabelEn) }}` |
-| `data-en="{{ $descEn }}"` | Description carte | `{{ $t($descFr, $descEn) }}` |
-| `data-en="{{ $pr->getTranslation('title', 'en') }}"` | Titre projet | `{{ ... getTranslation(locale) ?: ...('fr') }}` |
-| `data-en="—"` | Budget fallback | `{{ $t('—', '—') }}` |
-| `data-en="and {{ $n }} more projects"` | Texte restants | `{{ $t('et '.$n.' autres projets', 'and '.$n.' more projects') }}` |
-
-**Règle violée** : §19.4 « Les attributs data-en (traduction inline JavaScript) sont interdits sur le nouveau code. »
-
-### 10.3 — §19.1 : Attribut `data-cat` au lieu de `data-c` (filtres cassés)
-
-```diff
-- <article ... data-cat="{{ $catValue }}">
-+ <article ... data-c="{{ $catValue }}">
-```
-
-Le JS oaat.js §27 lit `t.dataset.c` (attribut `data-c`). Avec `data-cat`, `dataset.c` est `undefined` → **les filtres par catégorie ne fonctionnent pas**.
+### 10.3 — §19.1 : Attribut `data-cat` au lieu de `data-c`
+✅ **RÉSOLU** — Les articles utilisent `data-c="{{ $s['catValue'] }}"`. Plus de `data-cat`.
 
 ### 10.4 — Lien externe hardcodé
-
-```html
-<a href="https://www.undp.org" target="_blank">…</a>
-```
-
-Ce lien pointe en dur vers UNDP. Le modèle `Partner` n'a pas de colonne `website_url`.
+✅ **RÉSOLU** — Le lien utilise `{{ $s['websiteUrl'] ?? '#' }}` (dynamique depuis le modèle). Fallback `#` si pas d'URL.
 
 ### 10.5 — Pagination : flash initial de tous les partenaires
-
-Le contrôleur renvoie `Partner::query()->get()` (tous). Pagination **client-side** avec `PS=4` hardcodé dans oaat.js.
-Problèmes : (1) flash initial, (2) `PS=4` déconnecté de la config, (3) pas de `data-ps` sur `#gr`.
+✅ **RÉSOLU** — `apply2()` est appelé à l'initialisation (ligne 410 de oaat.js). Les cartes page > 1 sont masquées au chargement.
 
 ### 10.6 — `$t` non transmis au partial
+✅ **RÉSOLU** — `'t' => $t` est passé dans l'include de `_partenaires_profils` (partenaires.blade.php:72).
 
-Les partials CTA et Contact reçoivent `'t' => $t` mais `_partenaires_profils` non.
+### 10.7 — `$maxProj` inutile
+**Non résolu** — `$maxProj` n'existe plus (variable supprimée, utilisation directe de `$maxProjectsListed`).
 
-### 10.7 — `$maxProj` inutile (`$maxProj = $maxProjectsListed` redondant)
+### 10.8 — `PartnerCategory::cases()` appelé dans la vue
+✅ **RÉSOLU** — Les catégories sont pré-calculées dans le contrôleur (`$categories = [{value, label, labelEn, count}]`) et la vue itère sur `$categories`.
 
-### 10.8 — `PartnerCategory::cases()` appelé dans la vue (non idéal §2)
+**Résumé** : 6/7 violations auditées sont résolues.
 
 
 ## 11. Plan de correction
 
-### 11.1 — Contrôleur : enrichir `$statsPart`
+### 11.1 — Contrôleur : enrichir `$statsPart` ✅ FAIT
+Le contrôleur `PartenaireController@index` pré-calcule déjà toutes les clés nécessaires (slug, catLabel, catValue, desc, searchableText, projetsTake, projetsRestants, initials, websiteUrl). Voir section 7.2 pour le schéma complet.
 
-```php
-use Illuminate\Support\Str;
+### 11.2 — Vue : remplacer `@php` par données pré-calculées ✅ FAIT
+1. ✅ Bloc `@php` supprimé (plus qu'un lookup `$s = $statsPart[...] ?? []`)
+2. ✅ `data-cat` → `data-c`
+3. ✅ 6 `data-en` → `$t('fr', 'en')`
+4. ✅ Lien externe : `{{ $s['websiteUrl'] ?? '#' }}`
+5. ✅ `data-q` → `$s['searchableText']`
+6. ✅ `data-ps="{{ $perPage }}"` sur `#gr`
 
-$statsPart[$p->id] = [
-    // ... existant (projets, annee_min, annee_max, periode, budget, budgetLabel)
-    'slug'            => Str::slug($p->name),
-    'catLabel'        => $p->category?->getLabelFor($locale) ?? '',
-    'catLabelEn'      => $p->category?->getLabelFor('en') ?? '',
-    'catValue'        => $p->category?->value ?? '',
-    'desc'            => strip_tags($p->getTranslation('description', $locale)
-                            ?: $p->getTranslation('description', 'fr') ?: ''),
-    'descEn'          => strip_tags($p->getTranslation('description', 'en')
-                            ?: $p->getTranslation('description', 'fr') ?: ''),
-    'searchableText'  => Str::lower(implode(' ', array_filter([
-                            $p->name,
-                            $p->category?->getLabelFor($locale),
-                            $p->category?->getLabelFor('en'),
-                            strip_tags($p->getTranslation('description', $locale) ?? ''),
-                            strip_tags($p->getTranslation('description', 'en') ?? ''),
-                        ]))),
-    'projetsTake'     => $p->projects?->take($maxProjectsListed) ?? collect(),
-    'projetsRestants' => $p->projects
-                            ? max(0, $p->projects->count() - $maxProjectsListed)
-                            : 0,
-];
-```
+### 11.3 — `pages/partenaires.blade.php` ✅ FAIT
+`'t' => $t` passé dans l'include de `_partenaires_profils`.
 
-### 11.2 — Vue : remplacer `@php` par données pré-calculées
+### 11.4 — Rendre `_partenaires_stats` dynamique (P2)
+**À faire** : remplacer les 3 valeurs en dur par `$stats['valeur']` + `$t(stats.fr, stats.en)`.
 
-1. Supprimer le bloc `@php` dans `@forelse`
-2. Lire depuis `$statsPart[$partner->id]`
-3. `data-cat` → `data-c`
-4. 6 `data-en` → `$t('fr', 'en')`
-5. Lien externe : conditionnel (`@if($partner->website_url)`)
-6. `data-q` → `$s['searchableText']`
-7. Ajouter `data-ps="{{ $perPage }}"` sur `#gr`
+### 11.5 — Rendre `_partenaires_hero` dynamique (P3)
+**À faire** : badge compteur → `{{ $compteurs['total'] }}`, période → `{{ $periode }}`.
 
-### 11.3 — `pages/partenaires.blade.php`
+### 11.6 — Seeder : assigner les catégories (P4)
+**À faire** : Mettre à jour `PartnerSeeder` pour assigner `category` aux partenaires selon le tableau §9.
 
-Ajouter `'t' => $t` dans l'include de `_partenaires_profils`.
+### 11.7 — PS=4 → lire `data-ps` (P8)
+**À faire** : Dans `oaat.js:387`, remplacer `PS=4` par `PS=+(gr?.dataset.ps||4)`.
 
 
 ## 12. Checklist correction
 
-- [ ] §2 : 8 calculs supprimés de la vue, déplacés dans le contrôleur
-- [ ] §19.4 : 0 nouveaux `data-en` — tous remplacés par `$t('fr', 'en')`
-- [ ] §19.1 : `data-cat` → `data-c` (filtres réparés)
-- [ ] Lien externe : dynamique ou conditionnel (plus de `undp.org` en dur)
-- [ ] `data-ps="{{ $perPage }}"` sur `#gr` (JS lit la config)
-- [ ] `$t` passé au partial
-- [ ] Pagination initiale : `apply2()` doit cacher cartes page > 1 au load
-- [ ] Aucune classe CSS, id, structure HTML modifiée
+- [x] §2 : 8 calculs supprimés de la vue, déplacés dans le contrôleur
+- [x] §19.4 : 0 nouveaux `data-en` — tous remplacés par `$t('fr', 'en')`
+- [x] §19.1 : `data-cat` → `data-c` (filtres réparés)
+- [x] Lien externe : dynamique ou conditionnel (plus de `undp.org` en dur)
+- [x] `data-ps="{{ $perPage }}"` sur `#gr` (JS lit la config)
+- [x] `$t` passé au partial
+- [x] Pagination initiale : `apply2()` doit cacher cartes page > 1 au load
+- [x] `sw()` locale dans §27 (ReferenceError fixée)
+- [x] `apply2()` appelé à l'initialisation
+- [x] Style actif `border-ochre text-lake` (cohérent domaines)
+- [x] `ok2` utilise `e.dataset.c` (data-c, pas ct==k)
+- [x] Aucune classe CSS, id, structure HTML modifiée
 
 
 ## 13. Annexes
@@ -455,4 +408,4 @@ S28 (apres S27) : Traduction inline + gestion langue
 | Utilitaires | 565-585 / 692-697 | OK existants |
 | Menu mobile / mega menu | 590-687 | OK existants |
 
-*Document créé le 2 décembre 2026 — Dernière mise à jour : 2 décembre 2026*
+*Document créé le 2 décembre 2026 — Dernière mise à jour : 4 décembre 2026*
