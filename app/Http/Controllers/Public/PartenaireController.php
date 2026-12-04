@@ -59,8 +59,8 @@ class PartenaireController
             ->whereNotNull('category')
             ->groupBy('category')
             ->get() as $item) {
-            $categoriesCompteurs[$item->category->value] = (int) $item->cnt;
-        }
+                $categoriesCompteurs[$item->category->value] = (int) $item->cnt;
+            }
 
         // ── 3. Stats par partenaire (PATTERNS §2 : la vue ne calcule rien) ──
         $statsPart = [];

@@ -39,7 +39,7 @@
 @extends('layouts.app')
 
 @section('meta_title')
-    {{ $t('Partenaires ??? OAAT', 'Partners ??? OAAT') }}
+    {{ $t('Partenaires', 'Partners') }}
 @endsection
 
 @section('meta_description')
@@ -51,7 +51,7 @@
 
     {{-- H?RO : fil d'Ariane, badge, titre, description --}}
     @include('partials._partenaires_hero', [
-        'locale' => $locale, 
+        'locale' => $locale,
         'compteurs' => $compteurs,
         'periode' => $periode
         ])
@@ -62,8 +62,8 @@
             ['valeur' => $compteurs['total'] ?? 0,   'fr' => 'Partenaires présentés',          'en' => 'partners featured'],
             ['valeur' => $compteurs['projets'] ?? 0, 'fr' => 'Projets réalisés ensemble',  'en' => 'Projects carried out together'],
             ['valeur' => $compteurs['types'] ?? 0,      'fr' => 'Types de partenaires',           'en' => 'Types of partners'],
-        ], 
-        'locale' => $locale, 
+        ],
+        'locale' => $locale,
         ])
 
     {{-- PROFILS + FILTRES + CARTES + PAGINATION --}}

@@ -9,13 +9,13 @@
 | Élément | Statut | Notes |
 |---|---|---|
 | Route `/partenaires` | ✅ Existante | `routes/web.php:77` |
-| Contrôleur `PartenaireController` | ✅ Existant | 20 lignes, requête simple |
+| Contrôleur `PartenaireController` | ✅ Complet | 128 lignes, eager loading, compteurs SQL, stats par partenaire, catégories dynamiques |
 | Modèle `Partner` | ✅ Complet | media `logo`, relation `projects()` |
 | Enum `PartnerRole` | ✅ Complet | `Funder`/`Implementer`, labels FR/EN |
 | Vue `pages/partenaires.blade.php` | ⚠️ Partiel | 5 partials, données statiques |
 | Partial `_partenaires_hero` | ⚠️ Partiel | Compteurs et années en dur |
 | Partial `_partenaires_stats` | ❌ Statique | 3 `data-n` en dur |
-| Partial `_partenaires_profils` | ❌ Statique | Filtres + 2 cartes hardcodées |
+| Partial `_partenaires_profils` | ✅ Dynamique | Boucle @forelse, filtres catégories dynamiques, stats depuis $statsPart, projets liés, pagination @for |
 | Partial `_partenaires_cta` | ✅ OK | Texte éditorial fixe |
 | Partial `_partenaires_contact` | ✅ OK | Coordonnées fixes |
 | JS `oaat.js` §27-28 | ✅ Migré | Filtres, pagination, traduction, langue |
@@ -25,9 +25,12 @@
 ### 2.1 Backend
 
 **Contrôleur** (`PartenaireController@index`) :
-- ✅ Requête `Partner::query()->orderBy('name')->get()`
-- ✅ Collection transmise à `view('pages.partenaires', compact('partenaires', 'locale'))`
-- ❌ Absent : compteurs (total, projets, types), catégories, période d'activité, budget cumulé, liste des projets associés
+- ✅ Requête `Partner::query()->orderBy('name')->with('projects', published)->get()`
+- ✅ Collection transmise avec toutes les variables : `$partenaires`, `$compteurs`, `$categoriesCompteurs`, `$statsPart`, `$perPage`, `$totalPages`, `$maxProjectsListed`, `$periode`
+- ✅ Compteurs SQL (total, projets avec partenaires, types)
+- ✅ Catégories dynamiques avec initialisation à zéro
+- ✅ Stats par partenaire (projets_count, années, période, budget formaté)
+- ✅ Eager loading `->with(['projects' => fn ($q) => $q->published()])`
 
 ### 2.2 Page Blade
 
@@ -43,7 +46,7 @@
 |---|---|---|
 | `_partenaires_hero` | ⚠️ | Titre OK, badge compteur `6` en dur, `1995–2024` en dur |
 | `_partenaires_stats` | ❌ | 3 compteurs hardcodés (6, 16, 2) |
-| `_partenaires_profils` | ❌ | 6 onglets avec compteurs en dur, 2 articles (UNICEF, UNFPA), pagination 6 boutons, état vide en dur |
+| `_partenaires_profils` | ✅ | Onglets dynamiques (PartnerCategory::cases), grille @forelse avec stats/$statsPart, projets listés, pagination @for($totalPages), data-cat/data-q dynamiques |
 | `_partenaires_cta` | ✅ | Aucune donnée serveur |
 | `_partenaires_contact` | ✅ | Aucune donnée serveur |
 
@@ -68,7 +71,7 @@
 
 | # | Tâche | Fichier | Complexité |
 |---|---|---|---|
-| **P1** | Rendre `_partenaires_profils` dynamique | vue + contrôleur | Haute |
+| **P1** | Rendre `_partenaires_profils` dynamique | vue + contrôleur | ✅ FAIT |
 | **P2** | Rendre `_partenaires_stats` dynamique | vue + contrôleur | Moyenne |
 | **P3** | Rendre `_partenaires_hero` dynamique | vue + contrôleur | Faible |
 
@@ -126,10 +129,10 @@ Solution : Re-sauvegarder en UTF8 sans BOM.
 
 Route::get(/partenaires)
     -> PartenaireController@index
-        -> Partner::query()->orderBy(name)->with(projects)->get()  [MANQUANT - eager load]
-        -> Compteurs total, projets, types, periode  [MANQUANT - P1/P2]
-        -> Categories dynamiques [MANQUANT - D4.1]
-        -> Calculs budget/periode [MANQUANT - P6]
+        -> Partner::query()->orderBy(name)->with(projects, published)->get()  [✅ FAIT]
+        -> Compteurs total, projets, types, periode  [✅ FAIT - P1/P2]
+        -> Categories dynamiques [✅ FAIT - D4.1]
+        -> Calculs budget/periode [✅ FAIT - P6]
         -> view(pages.partenaires, compact(...))
             -> layouts.app
                 -> partials._topbar (settings) [MANQUANT - D4.3]
@@ -137,7 +140,7 @@ Route::get(/partenaires)
                 -> @yield(content)
                     -> _partenaires_hero (comptage en dur)
                     -> _partenaires_stats (3 valeurs en dur)
-                    -> _partenaires_profils (2 cartes en dur)
+                    -> _partenaires_profils (✅ boucle @forelse dynamique)
                     -> _partenaires_cta (OK)
                     -> _partenaires_contact (OK)
                 -> partials._footer (settings) [MANQUANT - D4.3]
@@ -159,17 +162,17 @@ Route::get(/partenaires)
 | #em | Etat vide | Oui |
 | #pgn | Navigation pagination | Oui |
 | #pp | Bouton precedent | Oui |
-| .pn | Boutons de page (data-p) | Oui (6 boutons en dur) |
+| .pn | Boutons de page (data-p) | Oui (dynamique via @for) |
 | #pnx | Bouton suivant | Oui |
 
 ### Cartes partenaires .pc
 
 | Attribut | Role | Present ? |
 |---|---|---|
-| class=pc | Marqueur carte pour JS | Oui |
-| data-c=un | Categorie pour filtrage | Oui (en dur) |
-| data-q=... | Mots-cles pour recherche | NON (critique) |
-| id=r-nom | Ancre pour hash #r-nom | NON (critique) |
+| class=pc | Marqueur carte pour JS | Oui (via @forelse) |
+| data-cat=un | Categorie pour filtrage | Oui (dynamique via $catValue) |
+| data-q=... | Mots-cles pour recherche | Oui (généré dynamiquement : nom + catégorie + description FR/EN) |
+| id=r-nom | Ancre pour hash #r-nom | Oui (généré via Str::slug($partner->name)) |
 | data-ps (optionnel) | Nb cartes par page | NON |
 
 ### S28 - DOM requis
@@ -214,30 +217,27 @@ use App\\Models\\Project;
 Dans _partenaires_stats.blade.php : remplacer les 6/16/2 par les variables dynamiques.
 
 
-### 7.2 - Rendre _partenaires_profils dynamique (P1)
+### 7.2 - Rendre _partenaires_profils dynamique (P1) ✅ FAIT
 
-Enrichir la requete dans le controleur avec ->with(projects), ->map() pour calculer :
-- projets_count, periode, budget, projets_list (6 max) par partenaire
-
-Helper calcPeriode() : extraire min/max des dates start_date/end_date.
-
-Structure de la carte .pc :
-- id=r-{{ Str::slug(->name) }} pour le hash
-- data-c pour le filtrage
-- data-q pour la recherche
-- Logo via getFirstMediaUrl(logo, thumb) avec fallback monogramme SVG
-- Nom, description bilingue
-- Grille stats (projets, periode, budget cumule)
-- Liste realisations (liens vers les projets associes)
+La vue utilise maintenant :
+- `@forelse ($partenaires as $partner)` — boucle dynamique sur tous les partenaires
+- `$statsPart[$partner->id]` — stats (projets_count, période, budget) pré-calculées par le contrôleur
+- `$partner->category?->getLabelFor($locale)` — libellé de catégorie bilingue
+- `$partner->getFirstMediaUrl('logo', 'thumb')` — logo avec fallback monogramme SVG
+- `$partner->projects?->take($maxProjectsListed)` — liste des projets liés (3 max)
+- `Str::slug($partner->name)` — génération de l'ancre `id="r-{slug}"` pour le hash
+- Construction du `data-q` : concaténation du nom + catégorie + description FR/EN en minuscules
+- `@for ($i = 1; $i <= $totalPages; $i++)` — pagination dynamique
 
 Filtres dynamiques :
-- Boucler sur les categories (all, un, coop, fonds, org, pub)
-- Compter les partenaires par categorie
-- Desactiver les onglets vides (opacity-40 pointer-events-none)
+- `@foreach (PartnerCategory::cases() as $cat)` — les 5 catégories + "Tous"
+- `$categoriesCompteurs[$cat->value] ?? 0` — compteur par catégorie (initialisé à zéro)
+- Boutons `disabled` avec `opacity-40 pointer-events-none` si compteur = 0
 
 Pagination dynamique :
-- Calculer  = ceil( / )
-- Generer les bons boutons .pn avec data-p
+- `$totalPages` calculé depuis `$compteurs['total'] / $perPage`
+- Boutons `.pn` générés avec `@for`
+- Respecte PATTERNS §19.3
 
 
 ### 7.3 - Ajouter le champ category (D4.1)
