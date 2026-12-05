@@ -11,6 +11,25 @@ class PageSeeder extends Seeder
     {
         $pages = [
             [
+                'slug' => 'partenaires',
+                'title' => [
+                    'fr' => 'Partenaires — OAAT',
+                    'en' => 'Partners — OAAT',
+                ],
+                'body' => [
+                    'fr' => "<p>L'OAAT conduit ses projets avec des agences des Nations Unies, des organisations de coopération et des ONG. Découvrez quelques-uns des partenaires qui ont réalisé des projets avec nous.</p>",
+                    'en' => '<p>OAAT carries out its projects with United Nations agencies, cooperation organisations and NGOs. Meet some of the partners who have delivered projects with us.</p>',
+                ],
+                'meta_title' => [
+                    'fr' => 'Partenaires — OAAT',
+                    'en' => 'Partners — OAAT',
+                ],
+                'meta_description' => [
+                    'fr' => "Les partenaires de l'OAAT : agences des Nations Unies, bailleurs, ONG et institutions locales, projets menés ensemble depuis 1994, et façons de devenir partenaire.",
+                    'en' => "OAAT's partners: United Nations agencies, funders, NGOs and local institutions, projects carried out together since 1994, and ways to become a partner.",
+                ],
+            ],
+            [
                 'slug' => 'accueil',
                 'title' => [
                     'fr' => 'Bienvenue à l\'OAAT',

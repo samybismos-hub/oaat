@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Public;
 
 use App\Enums\PartnerCategory;
 use App\Enums\PartnerRole;
+use App\Models\Page;
 use App\Models\Partner;
 use App\Models\Project;
 use App\Models\Setting;
@@ -28,6 +29,7 @@ class PartenaireController
     {
         // ── 1. Données de base ───────────────────────────────────────────
         $settings = Setting::current();
+        $page = Page::query()->where('slug', 'partenaires')->first();
 
         $partenaires = Partner::query()
             ->orderBy('name')
@@ -177,7 +179,7 @@ class PartenaireController
         //    sous leur propre nom.                                      │
         // ───────────────────────────────────────────────────────────────┘
         return view('pages.partenaires', compact(
-            'locale', 'settings',
+            'locale', 'settings', 'page',
             'partenaires', 'compteurs', 'categoriesCompteurs',
             'categories',
             'statsPart',

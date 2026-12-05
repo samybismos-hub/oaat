@@ -2,6 +2,7 @@
     pages/partenaires.blade.php — Page « Partenaires » (liste des partenaires OAAT).
     ──────────────────────────────────────────────────────────────────────────────
     Données préparées par PartenaireController@index :
+        $page                  ?Page — page CMS slug=partenaires (hero, SEO, titre)
         $partenaires           Collection<Partner> — triés par name, avec projects eager-chargés
         $compteurs             array — total, projets, types
         $categoriesCompteurs   array<string, int> — compteur par catégorie
@@ -13,7 +14,7 @@
         $locale                string
 
     Partials utilisés :
-        _partenaires_hero      (locale, compteurs, periode)
+        _partenaires_hero      (locale, compteurs, periode, page)
         _partenaires_stats     (stats, locale)
         _partenaires_profils   (locale, partenaires, compteurs, categoriesCompteurs, statsPart, perPage, totalPages, maxProjectsListed)
         _partenaires_cta       (locale, t)
@@ -39,11 +40,12 @@
 @extends('layouts.app')
 
 @section('meta_title')
-    {{ $t('Partenaires', 'Partners') }}
+
+    {{ $page?->seoTitle($locale)  ?:  $t('Partenaires', 'Partners') }}
 @endsection
 
 @section('meta_description')
-    {{ $t("Les partenaires de l'OAAT : agences des Nations Unies, bailleurs, ONG et institutions locales, projets men??s ensemble depuis 1994, et fa??ons de devenir partenaire.",
+    {{ $page?->seoDescription($locale) ?: $t("Les partenaires de l'OAAT : agences des Nations Unies, bailleurs, ONG et institutions locales, projets menés ensemble depuis 1994, et façons de devenir partenaire.",
           "OAAT's partners: United Nations agencies, funders, NGOs and local institutions, projects carried out together since 1994, and ways to become a partner.") }}
 @endsection
 
@@ -53,7 +55,8 @@
     @include('partials._partenaires_hero', [
         'locale' => $locale,
         'compteurs' => $compteurs,
-        'periode' => $periode
+        'periode' => $periode,
+        'page' => $page
         ])
 
     {{-- CHIFFRES CL?S --}}

@@ -24,7 +24,7 @@ class Page extends Model implements HasMedia
      *
      * @var list<string>
      */
-    public const SYSTEM_SLUGS = ['accueil', 'organisation', 'domaines'];
+    public const SYSTEM_SLUGS = ['accueil', 'organisation', 'domaines', 'partenaires'];
 
     public function getRouteKeyName(): string
     {

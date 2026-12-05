@@ -17,9 +17,9 @@
             <!--span class="text-ink/25" aria-hidden="true">|</!--span-->
             <!--span class="text-ink/70">{{ $periode }}</!span-->
         </p>
-        <h1 class="mt-5 font-serif text-4xl font-semibold leading-tight text-ink md:text-5xl" data-en="Our partners">{{ $t('Nos partenaires', 'Our partners') }}</h1>
+        <h1 class="mt-5 font-serif text-4xl font-semibold leading-tight text-ink md:text-5xl">{{ $page?->getTranslation('title', $locale) ?? $t('Nos partenaires', 'Our partners') }}</h1>
         <p class="mt-6 max-w-3xl border-l-4 border-ochre pl-5 text-lg leading-relaxed text-ink/70">
-            {{ $t("L'OAAT conduit ses projets avec des agences des Nations Unies, des organisations de coopération et des ONG. Découvrez quelques-uns des partenaires qui ont réalisé des projets avec nous.", 'OAAT carries out its projects with United Nations agencies, cooperation organisations and NGOs. Meet some of the partners who have delivered projects with us.') }}
+            {{ strip_tags($page?->getTranslation('body', $locale) ?? $t("L'OAAT conduit ses projets avec des agences des Nations Unies, des organisations de coopération et des ONG. Découvrez quelques-uns des partenaires qui ont réalisé des projets avec nous.", 'OAAT carries out its projects with United Nations agencies, cooperation organisations and NGOs. Meet some of the partners who have delivered projects with us.')) }}
         </p>
     </div>
 </section>
