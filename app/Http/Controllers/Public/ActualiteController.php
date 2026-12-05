@@ -5,12 +5,14 @@ namespace App\Http\Controllers\Public;
 use App\Enums\ActualityCategory;
 use App\Models\Actuality;
 use App\Models\Setting;
+use App\Models\Page;
 
 class ActualiteController
 {
     public function index(string $locale): mixed
     {
         $settings = Setting::current();
+        $page = Page::query()->where('slug', 'actualites')->first();
 
         $actualites = Actuality::query()
             ->published()
@@ -34,7 +36,7 @@ class ActualiteController
         ];
 
         return view('pages.actualites-index', compact(
-            'actualites', 'categories', 'years', 'compteurs', 'settings', 'locale'
+            'actualites', 'categories', 'years', 'compteurs','page', 'settings', 'locale'
         ));
     }
 

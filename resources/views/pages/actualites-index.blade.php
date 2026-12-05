@@ -12,6 +12,7 @@
         $compteurs   ['articles' => int, 'years' => int, 'annee_debut' => ?int]
         $settings    Setting::current()
         $locale      string
+        $page
 
     Contrats DOM :
         #cpi    <input> invisible pour la copie de lien (JS §18)
@@ -26,11 +27,11 @@
 @extends('layouts.app')
 
 @section('meta_title')
-    {{ $t('Actualités — OAAT', 'News — OAAT') }}
+    {{ $page?->seoTitle($locale) ?: $t('Actualités — OAAT', 'News — OAAT') }}
 @endsection
 
 @section('meta_description')
-    {{ $t("Réalisations, partenariats et événements : l'action de l'OAAT à l'Est de la RD Congo, de 1995 à aujourd'hui.",
+    {{ $page?->seoDescription($locale) ?: $t("Réalisations, partenariats et événements : l'action de l'OAAT à l'Est de la RD Congo, de 1995 à aujourd'hui.",
           'Achievements, partnerships and events: OAAT\'s work in eastern DR Congo, from 1995 to today.') }}
 @endsection
 
@@ -42,6 +43,7 @@
         'years'     => $years,
         'settings'  => $settings,
         'locale'    => $locale,
+        'page'      => $page
     ])
 
     {{-- ═══════ BARRE DE FILTRES (sticky) : catégories + recherche ═══════════ --}}

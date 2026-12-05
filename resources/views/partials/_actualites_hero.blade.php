@@ -21,10 +21,10 @@
           <span class="text-ink/25" aria-hidden="true">|</span>
           <span class="text-ink/70">{{ $compteurs['annee_debut'] }}–{{ $compteurs['annee_fin'] }}</span>
         </p>
-        <h1 class="mt-5 font-serif text-4xl font-semibold leading-tight text-ink md:text-5xl" data-en="News">Actualités</h1>
+        <h1 class="mt-5 font-serif text-4xl font-semibold leading-tight text-ink md:text-5xl">{{ $page?->getTranslation('title', $locale) ?? $t('Actualités', 'News') }}</h1>
         <p class="mt-6 max-w-3xl border-l-4 border-ochre pl-5 text-lg leading-relaxed text-ink/70" data-en="News of OAAT’s projects, partnerships and activities, for partners, donors and the media.">
-          {{ $t("Nouvelles des projets, des partenariats et de la vie de l’OAAT, à l’attention des partenaires, des bailleurs et des médias.",
-                "News of OAAT’s projects, partnerships and activities, for partners, donors and the media.") }}
+          {{ strip_tags($page?->getTranslation('body', $locale) ?? $t("Nouvelles des projets, des partenariats et de la vie de l’OAAT, à l’attention des partenaires, des bailleurs et des médias.",
+                "News of OAAT’s projects, partnerships and activities, for partners, donors and the media.")) }}
         </p>
       </div>
     </section>
