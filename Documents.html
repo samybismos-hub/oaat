@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Documents — OAAT</title>
+  <meta name="description" content="Centre de documentation de l’OAAT : présentation, pièces juridiques et administratives, rapport d’audit et textes de référence, à consulter en ligne ou à télécharger.">
+
+  <!-- POLICES -->
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+
+  <!-- SCRIPTS & CONFIGURATION TAILWIND -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#12263F',
+            lake: '#17508F',
+            deep: '#0B2545',
+            ochre: '#E3A82B',
+            moss: '#2F7D52',
+            mist: '#F2F5F9',
+            line: '#D6DEE8'
+          },
+          fontFamily: {
+            sans: ['Public Sans', 'system-ui', 'sans-serif'],
+            serif: ['Source Serif 4', 'Georgia', 'serif']
+          },
+          keyframes: {
+            marq: { from: { transform: 'translateX(0)' }, to: { transform: 'translateX(-50%)' } },
+            marqr: { from: { transform: 'translateX(-50%)' }, to: { transform: 'translateX(0)' } },
+            bar: { from: { width: '0%' }, to: { width: '100%' } },
+            dash: { to: { strokeDashoffset: '0' } }
+          },
+          animation: {
+            marq: 'marq 50s linear infinite',
+            marqr: 'marqr 55s linear infinite',
+            bar: 'bar 7s linear forwards',
+            dash: 'dash 5s ease-out forwards'
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="bg-white font-sans text-ink antialiased pt-[env(safe-area-inset-top,0px)] pb-[env(safe-area-inset-bottom,0px)] [&_*:focus-visible]:outline [&_*:focus-visible]:outline-2 [&_*:focus-visible]:outline-offset-2 [&_*:focus-visible]:outline-ochre">
+
+  <!-- BARRE DE PROGRESSION DE LECTURE -->
+  <div id="pg" class="fixed left-0 top-0 z-[70] h-[3px] w-0 bg-ochre"></div>
+
+  <!-- BARRE SUPÉRIEURE (Contact & Langues) -->
+  <div class="bg-deep text-[13px] text-white/80 print:hidden">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-1.5 lg:px-8">
+      <p class="hidden lg:block" data-en="Bukavu · South Kivu · Democratic Republic of the Congo">
+        Bukavu · Sud-Kivu · République démocratique du Congo
+      </p>
+      <p class="flex gap-5">
+        <a class="transition hover:text-ochre" href="tel:+243993537325">+243 993 537 325</a>
+        <a class="hidden transition hover:text-ochre md:inline" href="mailto:oaatrdc2000@gmail.com">oaatrdc2000@gmail.com</a>
+      </p>
+      <div id="lng" role="group" aria-label="Langue / Language" class="ml-auto flex divide-x divide-white/25 border border-white/25">
+        <button data-l="fr" aria-pressed="true" class="px-3 py-1 transition hover:text-ochre">Français</button>
+        <button data-l="en" aria-pressed="false" class="px-3 py-1 transition hover:text-ochre">English</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEADER PRINCIPAL -->
+  <header id="hd" class="print:hidden sticky top-0 z-50 border-b border-line bg-white/90 backdrop-blur transition-shadow duration-300">
+    <div id="hi" class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3 transition-[padding] duration-300 lg:px-8">
+      
+      <!-- LOGO -->
+      <a href="index.html" class="flex items-center gap-3" aria-label="OAAT, accueil">
+        <svg viewBox="0 0 40 40" class="h-11 w-11" aria-hidden="true">
+          <rect width="40" height="40" rx="9" fill="#17508F" />
+          <path d="M5 27c6-9 11 3 17-6s8-5 13-9M5 21c5-8 10 2 15-5s9-4 15-8M5 33c7-8 12 3 18-5s7-4 12-7" fill="none" stroke="#E3A82B" stroke-width="2" stroke-linecap="round" />
+        </svg>
+        <span class="leading-tight">
+          <b class="block font-serif text-xl text-lake">OAAT</b>
+          <span class="block max-w-[200px] text-[11px] text-ink/60" data-en="African Organisation for Territorial Planning">
+            Organisation Africaine pour l’Aménagement des Territoires
+          </span>
+        </span>
+      </a>
+
+      <!-- NAVIGATION DESKTOP -->
+      <nav id="nav" class="hidden items-center xl:flex" aria-label="Navigation principale">
+        <a href="index.html" class="nl relative px-2.5 py-2 text-[13px] font-medium text-ink/75 transition hover:text-lake after:absolute after:inset-x-2.5 after:-bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:bg-ochre after:transition after:duration-300 hover:after:scale-x-100" data-en="Home">Accueil</a>
+        <a href="organisation.html" class="nl relative px-2.5 py-2 text-[13px] font-medium text-ink/75 transition hover:text-lake after:absolute after:inset-x-2.5 after:-bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:bg-ochre after:transition after:duration-300 hover:after:scale-x-100">Organisation</a>
+        <a href="domaines.html" class="nl relative px-2.5 py-2 text-[13px] font-medium text-ink/75 transition hover:text-lake after:absolute after:inset-x-2.5 after:-bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:bg-ochre after:transition after:duration-300 hover:after:scale-x-100">
+          <span data-en="Areas of intervention">Domaines d’intervention</span>
+          <i class="ml-1 text-[10px] not-italic opacity-60">▾</i>
+        </a>
+        <a href="projets.html" class="nl relative px-2.5 py-2 text-[13px] font-medium text-ink/75 transition hover:text-lake after:absolute after:inset-x-2.5 after:-bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:bg-ochre after:transition after:duration-300 hover:after:scale-x-100" data-en="Projects">Projets</a>
+        <a href="actualites.html" class="nl relative px-2.5 py-2 text-[13px] font-medium text-ink/75 transition hover:text-lake after:absolute after:inset-x-2.5 after:-bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:bg-ochre after:transition after:duration-300 hover:after:scale-x-100" data-en="News">Actualités</a>
+        <a href="documents.html" class="nl relative px-2.5 py-2 text-[13px] font-medium text-ink/75 transition hover:text-lake after:absolute after:inset-x-2.5 after:-bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:bg-ochre after:transition after:duration-300 hover:after:scale-x-100 text-lake after:scale-x-100">Documents</a>
+        <a href="galerie.html" class="nl relative px-2.5 py-2 text-[13px] font-medium text-ink/75 transition hover:text-lake after:absolute after:inset-x-2.5 after:-bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:bg-ochre after:transition after:duration-300 hover:after:scale-x-100" data-en="Gallery">Galerie</a>
+        <a href="partenaires.html" class="nl relative px-2.5 py-2 text-[13px] font-medium text-ink/75 transition hover:text-lake after:absolute after:inset-x-2.5 after:-bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:bg-ochre after:transition after:duration-300 hover:after:scale-x-100" data-en="Partners">Partenaires</a>
+        <a href="index.html#contact" class="nl relative px-2.5 py-2 text-[13px] font-medium text-ink/75 transition hover:text-lake after:absolute after:inset-x-2.5 after:-bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:bg-ochre after:transition after:duration-300 hover:after:scale-x-100">Contact</a>
+      </nav>
+
+      <!-- CTA DESKTOP -->
+      <a href="index.html#contact" class="hidden rounded-full bg-lake px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-deep hover:shadow-lg 2xl:block relative overflow-hidden before:absolute before:inset-y-0 before:-left-full before:w-1/2 before:-skew-x-12 before:bg-white/40 before:transition-all before:duration-700 hover:before:left-[150%]" data-en="Become a partner">Devenir partenaire</a>
+
+      <!-- BOUTON MENU MOBILE -->
+      <button id="bt" aria-label="Ouvrir le menu" aria-expanded="false" class="grid h-11 w-11 place-items-center rounded-full border border-line transition hover:bg-mist xl:hidden">
+        <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- MENU MOBILE ACCORDÉON -->
+    <div id="mn" class="grid grid-rows-[0fr] bg-white transition-[grid-template-rows] duration-300 xl:hidden">
+      <div class="overflow-hidden">
+        <nav id="mnav" class="flex flex-col border-t border-line p-4">
+          <a class="px-3 py-3 font-medium transition hover:bg-mist hover:text-lake" data-en="Home" href="index.html">Accueil</a>
+          <a class="px-3 py-3 font-medium transition hover:bg-mist hover:text-lake" href="organisation.html">Organisation</a>
+          <a class="px-3 py-3 font-medium transition hover:bg-mist hover:text-lake" data-en="Areas of intervention" href="domaines.html">Domaines d’intervention</a>
+          <a class="px-3 py-3 font-medium transition hover:bg-mist hover:text-lake" data-en="Projects" href="projets.html">Projets</a>
+          <a class="px-3 py-3 font-medium transition hover:bg-mist hover:text-lake" data-en="News" href="actualites.html">Actualités</a>
+          <a class="px-3 py-3 font-medium transition hover:bg-mist hover:text-lake" href="documents.html">Documents</a>
+          <a class="px-3 py-3 font-medium transition hover:bg-mist hover:text-lake" data-en="Gallery" href="galerie.html">Galerie</a>
+          <a class="px-3 py-3 font-medium transition hover:bg-mist hover:text-lake" data-en="Partners" href="partenaires.html">Partenaires</a>
+          <a class="px-3 py-3 font-medium transition hover:bg-mist hover:text-lake" href="index.html#contact">Contact</a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- MÉGA MENU (Domaines d'intervention) -->
+    <div id="mg" class="invisible absolute inset-x-0 top-full -translate-y-2 border-b border-line bg-white opacity-0 shadow-2xl transition duration-300">
+      <div class="mx-auto grid max-w-7xl gap-1 px-5 py-6 sm:grid-cols-2 lg:grid-cols-3 lg:px-8">
+        <!-- Liens du méga menu -->
+        <a href="domaines.html#sante" class="group flex items-center gap-3 p-3 transition hover:bg-mist">
+          <span class="grid h-10 w-10 shrink-0 place-items-center bg-lake/10 text-lake transition group-hover:bg-lake group-hover:text-white"><svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8v8M8 12h8M12 3a9 9 0 100 18 9 9 0 000-18z"/></svg></span>
+          <span class="text-sm font-medium transition group-hover:text-lake" data-en="Health">Santé</span>
+        </a>
+        <a href="domaines.html#alim" class="group flex items-center gap-3 p-3 transition hover:bg-mist">
+          <span class="grid h-10 w-10 shrink-0 place-items-center bg-lake/10 text-lake transition group-hover:bg-lake group-hover:text-white"><svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V9M12 13c-4 0-6-2-6-6 4 0 6 2 6 6zM12 11c0-4 2-6 6-6 0 4-2 6-6 6z"/></svg></span>
+          <span class="text-sm font-medium transition group-hover:text-lake" data-en="Food security">Sécurité alimentaire</span>
+        </a>
+        <a href="domaines.html#logi" class="group flex items-center gap-3 p-3 transition hover:bg-mist">
+          <span class="grid h-10 w-10 shrink-0 place-items-center bg-lake/10 text-lake transition group-hover:bg-lake group-hover:text-white"><svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18h18M5 18v-6a7 7 0 0114 0v6M12 5v13"/></svg></span>
+          <span class="text-sm font-medium transition group-hover:text-lake" data-en="Logistics">Logistique</span>
+        </a>
+        <a href="domaines.html#educ" class="group flex items-center gap-3 p-3 transition hover:bg-mist">
+          <span class="grid h-10 w-10 shrink-0 place-items-center bg-lake/10 text-lake transition group-hover:bg-lake group-hover:text-white"><svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h6a3 3 0 013 3v12a2 2 0 00-2-2H3zM21 5h-6a3 3 0 00-3 3v12a2 2 0 012-2h7z"/></svg></span>
+          <span class="text-sm font-medium transition group-hover:text-lake" data-en="Education">Éducation</span>
+        </a>
+        <a href="domaines.html#wash" class="group flex items-center gap-3 p-3 transition hover:bg-mist">
+          <span class="grid h-10 w-10 shrink-0 place-items-center bg-lake/10 text-lake transition group-hover:bg-lake group-hover:text-white"><svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 01-12 0c0-4.5 6-11 6-11z"/></svg></span>
+          <span class="text-sm font-medium transition group-hover:text-lake" data-en="Water, sanitation and hygiene">Eau, hygiène et assainissement</span>
+        </a>
+        <a href="domaines.html#genre" class="group flex items-center gap-3 p-3 transition hover:bg-mist">
+          <span class="grid h-10 w-10 shrink-0 place-items-center bg-lake/10 text-lake transition group-hover:bg-lake group-hover:text-white"><svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14a5 5 0 100-10 5 5 0 000 10zM12 14v7M9 18h6"/></svg></span>
+          <span class="text-sm font-medium transition group-hover:text-lake" data-en="Gender">Genre</span>
+        </a>
+        <a href="domaines.html#prot" class="group flex items-center gap-3 p-3 transition hover:bg-mist">
+          <span class="grid h-10 w-10 shrink-0 place-items-center bg-lake/10 text-lake transition group-hover:bg-lake group-hover:text-white"><svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></span>
+          <span class="text-sm font-medium transition group-hover:text-lake">Protection</span>
+        </a>
+        <a href="domaines.html#env" class="group flex items-center gap-3 p-3 transition hover:bg-mist">
+          <span class="grid h-10 w-10 shrink-0 place-items-center bg-lake/10 text-lake transition group-hover:bg-lake group-hover:text-white"><svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-9 5-14 15-14 0 10-5 15-14 15M5 19c2-5 5-8 9-10"/></svg></span>
+          <span class="text-sm font-medium transition group-hover:text-lake" data-en="Environment">Environnement</span>
+        </a>
+        <a href="domaines.html#form" class="group flex items-center gap-3 p-3 transition hover:bg-mist">
+          <span class="grid h-10 w-10 shrink-0 place-items-center bg-lake/10 text-lake transition group-hover:bg-lake group-hover:text-white"><svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l4 4M4 20l8-8M13 5l6 6-3 3-6-6z"/></svg></span>
+          <span class="text-sm font-medium transition group-hover:text-lake" data-en="Vocational training">Formation professionnelle</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="transition-opacity duration-300">
+    
+    <!-- FIL D'ARIANE -->
+    <div class="border-b border-line bg-mist print:hidden">
+      <nav aria-label="Fil d’Ariane" class="mx-auto flex max-w-7xl flex-wrap items-center gap-2 px-5 py-3 text-sm text-ink/60 lg:px-8">
+        <a href="index.html" class="transition hover:text-lake" data-en="Home">Accueil</a>
+        <span aria-hidden="true">›</span>
+        <span class="text-ink" data-en="Documents">Documents</span>
+      </nav>
+    </div>
+
+    <!-- TITRE DE PAGE & INTRODUCTION -->
+    <section id="top" class="bg-white">
+      <div class="mx-auto max-w-7xl px-5 pb-10 pt-10 lg:px-8 lg:pt-14">
+        <p class="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-semibold uppercase tracking-wider">
+          <span class="text-lake" data-en="Documentation centre">Centre de documentation</span>
+          <span class="text-ink/25" aria-hidden="true">|</span>
+          <span class="text-ink/70">3 <span>documents</span></span>
+          <span class="text-ink/25" aria-hidden="true">|</span>
+          <span class="text-ink/70">PDF, RTF, JPG</span>
+        </p>
+        <h1 class="mt-5 max-w-4xl font-serif text-4xl font-semibold leading-tight text-ink md:text-5xl" data-en="Documents">Documents</h1>
+        <p class="mt-6 max-w-3xl border-l-4 border-ochre pl-5 text-lg leading-relaxed text-ink/70" data-en="OAAT’s presentation, legal and administrative documents, audit report and reference texts, to read online or download.">
+          Présentation, pièces juridiques et administratives, rapport d’audit et textes de référence de l’OAAT, à consulter en ligne ou à télécharger.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION FILTRES & LISTE (FONCTIONNEL) -->
+    <div id="sf">
+      
+      <!-- ONGLETS DE CATÉGORIES (Sticky) -->
+      <div id="sn" class="sticky top-[73px] z-30 border-b border-line bg-white/95 backdrop-blur print:static">
+        <div class="mx-auto max-w-7xl px-5 lg:px-8">
+          <div id="tt" role="tablist" aria-label="Catégories de documents" class="flex flex-nowrap overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            <button type="button" role="tab" data-c="" class="tb shrink-0 whitespace-nowrap border-b-2 border-transparent py-3.5 pr-7 text-sm font-semibold text-ink/70 transition hover:text-lake"><span data-en="All">Tous</span> <span class="cnt font-normal text-ink/45">3</span></button>
+            <button type="button" role="tab" data-c="pres" class="tb shrink-0 whitespace-nowrap border-b-2 border-transparent py-3.5 pr-7 text-sm font-semibold text-ink/70 transition hover:text-lake"><span data-en="Presentation and communication">Présentation et communication</span> <span class="cnt font-normal text-ink/45">2</span></button>
+            <button type="button" role="tab" data-c="legal" class="tb shrink-0 whitespace-nowrap border-b-2 border-transparent py-3.5 pr-7 text-sm font-semibold text-ink/70 transition hover:text-lake"><span data-en="Official recognition">Reconnaissance officielle</span> <span class="cnt font-normal text-ink/45">1</span></button>
+            <button type="button" role="tab" data-c="admin" disabled class="tb opacity-40 pointer-events-none shrink-0 whitespace-nowrap border-b-2 border-transparent py-3.5 pr-7 text-sm font-semibold text-ink/70 transition hover:text-lake"><span data-en="Administrative and tax documents">Pièces administratives et fiscales</span> <span class="cnt font-normal text-ink/45">0</span></button>
+            <button type="button" role="tab" data-c="rapport" disabled class="tb opacity-40 pointer-events-none shrink-0 whitespace-nowrap border-b-2 border-transparent py-3.5 pr-7 text-sm font-semibold text-ink/70 transition hover:text-lake"><span data-en="Reports">Rapports</span> <span class="cnt font-normal text-ink/45">0</span></button>
+            <button type="button" role="tab" data-c="ref" disabled class="tb opacity-40 pointer-events-none shrink-0 whitespace-nowrap border-b-2 border-transparent py-3.5 pr-7 text-sm font-semibold text-ink/70 transition hover:text-lake"><span data-en="Reference texts">Textes de référence</span> <span class="cnt font-normal text-ink/45">0</span></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- OUTILS DE RECHERCHE & TRI -->
+      <section id="liste" class="bg-white">
+        <div class="mx-auto max-w-7xl px-5 py-10 lg:px-8 lg:py-12">
+          
+          <div class="flex flex-wrap items-center gap-3">
+            <!-- Recherche -->
+            <label class="relative block min-w-[14rem] grow md:max-w-md">
+              <svg viewBox="0 0 24 24" class="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink/50" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
+              <input id="q" type="search" aria-label="Rechercher" placeholder="Rechercher un document…" data-fr-ph="Rechercher un document…" data-en-ph="Search a document…" class="h-11 w-full border border-line pl-9 pr-3 text-sm outline-none transition focus:border-lake focus:ring-4 focus:ring-lake/15">
+            </label>
+            
+            <!-- Thème -->
+            <select id="th" aria-label="Thème" class="h-11 border border-line bg-white px-3 text-sm text-ink outline-none transition focus:border-lake focus:ring-4 focus:ring-lake/15">
+              <option value="" data-en="All themes">Tous les thèmes</option>
+              <option value="inst" data-en="Institution">Institution</option>
+              <option value="conf" data-en="Legal and tax compliance">Conformité légale et fiscale</option>
+              <option value="droits" data-en="Human rights">Droits humains</option>
+            </select>
+            
+            <button type="button" id="rs" class="hidden h-11 px-2 text-sm font-semibold text-lake underline-offset-4 hover:underline" data-en="Reset">Réinitialiser</button>
+
+            <!-- Tri & Vue -->
+            <div class="ml-auto flex items-center gap-3">
+              <p id="rc" class="hidden text-sm text-ink/60 sm:block" aria-live="polite">3 documents</p>
+              <select id="so" aria-label="Tri" class="h-11 border border-line bg-white px-3 text-sm text-ink outline-none transition focus:border-lake focus:ring-4 focus:ring-lake/15">
+                <option value="rec" data-en="Recommended">Recommandé</option>
+                <option value="az" data-en="Title A–Z">Titre A–Z</option>
+                <option value="type" data-en="Document type">Type de document</option>
+                <option value="big" data-en="Largest first">Taille décroissante</option>
+              </select>
+              
+              <!-- Sélecteur de Vue -->
+              <div class="hidden border border-line lg:flex">
+                <button type="button" data-v="grid" class="vb grid h-11 w-11 place-items-center border-r border-line text-ink/60 transition last:border-r-0 hover:text-lake" aria-label="Grille" title="Grille" data-en-title="Grid">
+                  <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>
+                </button>
+                <button type="button" data-v="table" class="vb grid h-11 w-11 place-items-center border-r border-line text-ink/60 transition last:border-r-0 hover:text-lake" aria-label="Tableau" title="Tableau" data-en-title="Table">
+                  <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- GRILLE / TABLEAU DES DOCUMENTS -->
+          <div id="dl" data-view="grid" class="group/g mt-8 grid scroll-mt-40 [grid-auto-flow:dense] gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            
+            <!-- En-tête Tableau (Visible uniquement en mode table) -->
+            <div class="th hidden border-b-2 border-ink/80 pb-3 text-xs font-semibold uppercase tracking-wider text-ink/60 md:group-data-[view=table]/g:grid md:group-data-[view=table]/g:grid-cols-[minmax(0,1fr)_11rem_5rem_9rem_16rem] md:group-data-[view=table]/g:gap-6 md:group-data-[view=table]/g:px-5">
+              <span data-en="Title">Titre</span><span>Type</span><span data-en="Year">Année</span><span>Format</span><span class="text-right" data-en="Actions">Actions</span>
+            </div>
+
+            <!-- DOCUMENT 1 -->
+            <article id="d1" class="doc group/d relative flex scroll-mt-40 flex-col border border-line bg-white transition duration-300 hover:border-lake/60 hover:shadow-lg md:group-data-[view=table]/g:grid md:group-data-[view=table]/g:grid-cols-[minmax(0,1fr)_11rem_5rem_9rem_16rem] md:group-data-[view=table]/g:items-center md:group-data-[view=table]/g:gap-6 md:group-data-[view=table]/g:px-5 md:group-data-[view=table]/g:py-4 md:group-data-[view=table]/g:border-x-0 md:group-data-[view=table]/g:border-t-0 md:group-data-[view=table]/g:shadow-none md:group-data-[view=table]/g:hover:shadow-none md:group-data-[view=table]/g:hover:bg-mist sm:col-span-2 lg:col-span-3 sm:flex-row" data-id="1" data-type="pres" data-theme="inst" data-sz="976090" data-title="presentation de l’oaat et ses experiences avec les partenaires" data-q="presentation de l’oaat et ses experiences avec les partenaires oaat presentation and experience with partners historique, mission, domaines d’intervention, reconnaissance officielle, projets realises avec les partenaires et projets disponibles en attente de financement. history, mission, areas of intervention, official recognition, projects carried out with partners and projects available awaiting funding. presentation institutionnelle institutional presentation institution institution janvier 2026 oaat-doc-01">
+              <!-- Aperçu -->
+              <a href="documents/presentation-oaat-et-ses-experiences.pdf" tabindex="-1" aria-hidden="true" class="cv flex h-72 shrink-0 justify-center overflow-hidden bg-mist px-6 pt-6 sm:h-[23rem] sm:w-80 md:group-data-[view=table]/g:hidden">
+                <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEALgAuAAD/2wBDAAkGBwgHBgkIBwgKCgkLDRYPDQwMDRsUFRAWIB0iIiAdHx8kKDQsJCYxJx8fLT0tMTU3Ojo6Iys/RD84QzQ5Ojf/2wBDAQoKCg0MDRoPDxo3JR8lNzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzc3Nzf/wAARCAIaAX0DASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD3GiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKCcVh3mp3M129nYIcqSry4B8s/046Zz2OPUA0rq4kg+cLuT29f8AP+elRR6pbb1jmYwzMAfLccj/AD/Sq1lI9lbA3d1uiXOZZjjjHHPf/A+orJv9Y024n2m3eWEsGLlF5PqAeegxkVjVr06XxuxhWxNGjb2krHW5zUEMshkZJCpxnoMYwf8AAiodPvbW4tw1tOsiAc88j6jtWa9/OPEMCIjNbzR8FUyuc4OW9cKD7Aep41jJSV09DWMozV4u6OgoooplBRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAV78hbWQmfyBjmXj5R681y11rVpbxLb6XbhyDxM46nPXHVua6m/t/tVpJAWKh1xuABx+def+Kln0BLo6V5vmC2j8ycDe8SNIA8gHqFz06da48S67nGFN2T0uedjpYjmjCk7J6N9S/b6dd6rd7b66SJ8bhG5HmAeojH3Rz1NN8Pal4a1iHWYYoG2aZIVnnn5LqM/vAQfu/K35VyfjW88PaTDpV34PktbjVbeczSXNtIJXKFGX944ySWdkHPWs7UdM8QaFbWukPbWccmt2KaYj28zNuZZFZnlJXglXkHGa6aGWUIK71b6v8AEqjl9Gndtcze7ep1un3Gn6nHb3vh/VFd7hS0dvK4juODggA/ewR/nNbVhr7W8/l6na5kU/60JtkXPqv+FcTfW8mn6X4s0fWNMtbd2sjqNikbiVFYKEdkYgEHcqt0yM11sWkwxaZoqme6mS5MWVnmMhTKchWPIB9M49MVyYrB/VU6uHlby3TOWvhJYaLq4aXL5dHqdlZXcF7D5ttKsiHuvb2NWKo6TYLp0DQpI0iltwLAZH5davV103JwXPuerSc3BOas+oUUUVZoFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRTJpBFC8jAkIpYgdTihagPorz74ePL4v0O+1fWZ5nnurl44ljlZRbIAMCPB+UjJ+bqeM1P8N/E93f+FL2fWHaefTJ5IGlA+aYKAR9W5x78etehWy+dPnSd3BpP1fbvroQp3sd1RXDfD3V9Q/tfXfD+vSBtQtblrhDnhopDn5fYEj/AL6ApvxM1nUtKWzvtMybfS7mKe/VTy6PlQv88j/aU0v7PqPE/V7q72fR3V19+iHzq1zu6Ky7myt9cGn3guZTaKpmRYpGQTblG0kgjIwc4+lcL8KbWbWdCe9ur68a6tdWbZI1w7ZRQmUIzgg5PXpUU8LGVGVVyty2urd7/wCQOWtj06iiiuMoKKKKACiiigAooooAKKKKAEbpzXknxeTUTrFmdNiu3/cEO1sGOPm77a9corKrT9okrl0qkqVWNSNrrv6NfqfMEdvryO2yy1Rdxy22OQZNSyJ4hIH+jasccj5ZeK+ifEMt9Do9xJpSFrsBdoVdxA3DcQO5C5IHcgVyutah4oiubldMju5LdWm+zuLcbmAiQgkFecOXwON2MehrShlk6+qmlvv5W/z/AD7HoPOa6VuWP3f8E8fRPEJ+9b6ue3Ky10XgCPV/+EssfttvqCwAnmZX2j8+K9Ti1HUVu5zdxX2w3caW629t8pg8tWLsCM8tvBHUcDHrD9r8Q3UVzbxrJa3sN0JLd3t8xTRFC4jZsEDkFCQQRwe+KP7Lm95q2nf+vUxxGZ1q9F0mlZ+X/BOqWnVxbX/iKSaZoY7iLNtbSRw3EJ27y0pkjMiqcHaEGeQDj1rRg1HVJNQsI3tbuKzubYxyO0Pzwz7VYMxAxjllzjG4e9dksHOPVff5XOBSOjorjEuvESx2rxm7klfUrqNo5bcKvkqJ/KLHaMKSIvmzzxzyadHN4juYo4oJ54ZHs4Haaa14S5JO5CNv3SBhvTjBGap4KS+0v6duwcx2NFYL3eryeGy8Vs8OrzCRUjdQ6xOC2MkYG3jg9+PWqEeoa1f3s80UV7a2h06GdY5ICrJMfN3oAU+Y8ICM8dR1qI4WTTd1p5/18vRhzHW0Vwmn6l4neGzFzFeCc3UAdHtcAxm3JYswUAAyAZ6FTxnBFa1ncatL4eicSXP9rzW4VkltsJDORknoBhSCBzg8dc5NVMFKG8kClc6WiuP+3a7qchNv9s00y6fbugktCVhuDKwcHK8gADPPTkYzmi3v9ek1Kw+2QXdvC8ErXaRxb1SRZcKFYIcggccj5TnqKPqU+slf/gX/AKt1+Qcx2FFcpqkviQ6tqp0pz5NtbLJBFLD8k8hjk+VWwMnf5ZPzcYx34jlvdcW6iMRu3sFmtPMke3w5DB/NG3bnA/dkkDgk88cJYOTV1JbX++2nrqHMdfRXHTXuvxeIIo41vG04m2Lv9m3BQzS7xjbk8CIHB+XIJ4zWpFc3z6xq9rK12kLeUlnItudqEodzBtuDg+uR29qUsLKPVbX/AC/zDmN2iudub/VIdVMHk3Elk9rJGs6W5JWdBnccDgNkgcYyoxnNYWoX3i2C2KKLtpYrO6UPFah/OkSRBFJwpwWUt8vseKqngpTaXMlfz9f8gcrHf0Vyt/PriQxXFg1xK0SN9ptmhxvB6mNioyydR/eAPGcG" alt="" loading="lazy" class="h-full w-auto max-w-none border border-line object-cover object-top shadow-md transition duration-500 group-hover/d:-translate-y-1">
+              </a>
+              <!-- Copier le lien -->
+              <button type="button" class="cp absolute right-3 top-3 z-10 grid h-9 w-9 place-items-center border border-line bg-white/95 text-ink/60 transition hover:text-lake focus:opacity-100 md:opacity-0 md:group-hover/d:opacity-100 md:group-data-[view=table]/g:hidden" data-id="1" aria-label="Copier le lien" data-en-aria="Copy link" title="Copier le lien" data-en-title="Copy link">
+                <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 007.07 0l3-3a5 5 0 00-7.07-7.07l-1.5 1.5M14 11a5 5 0 00-7.07 0l-3 3a5 5 0 007.07 7.07l1.5-1.5"/></svg>
+              </button>
+              <!-- Infos Document -->
+              <div class="flex grow flex-col p-6 sm:justify-center sm:p-8 md:group-data-[view=table]/g:contents">
+                <p class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold uppercase tracking-wider md:group-data-[view=table]/g:contents">
+                  <span class="bg-ochre px-2 py-0.5 text-[11px] font-bold text-deep md:group-data-[view=table]/g:hidden" data-en="Featured">À la une</span>
+                  <span class="text-lake md:group-data-[view=table]/g:order-2"><span data-en="Presentation and communication">Présentation et communication</span></span>
+                  <span class="text-ink/50 md:group-data-[view=table]/g:order-3"><span data-en="January 2026">Janvier 2026</span></span>
+                </p>
+                <div class="mt-3 md:group-data-[view=table]/g:order-1 md:group-data-[view=table]/g:mt-0">
+                  <h3 class="font-serif text-2xl font-semibold leading-snug text-ink md:group-data-[view=table]/g:text-base" data-en="OAAT presentation and experience with partners" data-ttl>Présentation de l’OAAT et ses expériences avec les partenaires</h3>
+                  <p class="mt-3 text-[15px] leading-relaxed text-ink/70 md:group-data-[view=table]/g:hidden" data-en="History, mission, areas of intervention, official recognition, projects carried out with partners and projects available awaiting funding.">Historique, mission, domaines d’intervention, reconnaissance officielle, projets réalisés avec les partenaires et projets disponibles en attente de financement.</p>
+                </div>
+                <p class="mt-4 flex flex-wrap items-center gap-x-2 text-xs text-ink/60 md:group-data-[view=table]/g:mt-0 md:group-data-[view=table]/g:order-4">
+                  <span>PDF</span><span aria-hidden="true">·</span>
+                  <span class="md:group-data-[view=table]/g:hidden">8 <span data-en="page">pages</span></span><span class="md:group-data-[view=table]/g:hidden" aria-hidden="true">·</span>
+                  <span>953 Ko</span><span class="md:group-data-[view=table]/g:hidden" aria-hidden="true">·</span>
+                  <span class="md:group-data-[view=table]/g:hidden" data-en="French">Français</span>
+                </p>
+                <!-- Actions -->
+                <div class="mt-auto sm:mt-0 flex flex-wrap items-center gap-x-5 gap-y-3 pt-5 md:group-data-[view=table]/g:flex-nowrap md:group-data-[view=table]/g:gap-x-3 md:group-data-[view=table]/g:order-5 md:group-data-[view=table]/g:mt-0 md:group-data-[view=table]/g:pt-0 md:group-data-[view=table]/g:justify-end">
+                  <a href="documents/presentation-oaat-et-ses-experiences.pdf" download type="application/pdf" class="inline-flex items-center gap-2 bg-lake px-5 py-3 text-sm font-semibold text-white transition hover:bg-deep md:group-data-[view=table]/g:border md:group-data-[view=table]/g:border-lake md:group-data-[view=table]/g:bg-white md:group-data-[view=table]/g:!text-lake md:group-data-[view=table]/g:px-3 md:group-data-[view=table]/g:py-2 md:group-data-[view=table]/g:hover:!text-white md:group-data-[view=table]/g:hover:!bg-lake">
+                    <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>
+                    <span data-en="Download">Télécharger</span>
+                  </a>
+                  <a href="documents/presentation-oaat-et-ses-experiences.pdf" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-lake underline-offset-4 hover:underline">
+                    <span data-en="See online">Voir en ligne</span> <span class="sr-only" data-en="(opens in a new tab)">(nouvel onglet)</span>→
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- DOCUMENT 2 -->
+            <article id="d2" class="doc group/d relative flex scroll-mt-40 flex-col border border-line bg-white transition duration-300 hover:border-lake/60 hover:shadow-lg md:group-data-[view=table]/g:grid md:group-data-[view=table]/g:grid-cols-[minmax(0,1fr)_11rem_5rem_9rem_16rem] md:group-data-[view=table]/g:items-center md:group-data-[view=table]/g:gap-6 md:group-data-[view=table]/g:px-5 md:group-data-[view=table]/g:py-4 md:group-data-[view=table]/g:border-x-0 md:group-data-[view=table]/g:border-t-0 md:group-data-[view=table]/g:shadow-none md:group-data-[view=table]/g:hover:shadow-none md:group-data-[view=table]/g:hover:bg-mist" data-id="2" data-type="pres" data-theme="inst" data-sz="0" data-title="depliant de l’ong oaat" data-q="depliant de l’ong oaat oaat ngo leaflet depliant de presentation de l’ong oaat. presentation leaflet of the oaat ngo. presentation et communication presentation and communication rtf">
+              <a href="documents/2%20DEPLIANT%20%20DE%20L%27ONG%20OAAT.rtf" tabindex="-1" aria-hidden="true" class="cv flex h-72 shrink-0 justify-center overflow-hidden bg-mist px-6 pt-6 md:group-data-[view=table]/g:hidden">
+                <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20300%20400%22%3E%3Crect%20width%3D%22300%22%20height%3D%22400%22%20fill%3D%22%23fff%22%2F%3E%3Crect%20width%3D%22300%22%20height%3D%22130%22%20fill%3D%22hsl%28215%2C45%25%2C28%25%29%22%2F%3E%3Crect%20x%3D%2224%22%20y%3D%2226%22%20width%3D%2226%22%20height%3D%2226%22%20fill%3D%22%23E3A82B%22%2F%3E%3Ctext%20x%3D%2262%22%20y%3D%2246%22%20font-family%3D%22sans-serif%22%20font-size%3D%2215%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%3EOAAT%3C%2Ftext%3E%3Ctext%20x%3D%2224%22%20y%3D%22104%22%20font-family%3D%22sans-serif%22%20font-size%3D%2213%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.9%22%3EPr%C3%A9sentation%20et%20communication%3C%2Ftext%3E%3Ctext%20x%3D%2224%22%20y%3D%22190%22%20font-family%3D%22sans-serif%22%20font-size%3D%2218%22%20font-weight%3D%22700%22%20fill%3D%22%2312263F%22%3ED%C3%A9pliant%20de%20l%E2%80%99ONG%3C%2Ftext%3E%3Ctext%20x%3D%2224%22%20y%3D%22216%22%20font-family%3D%22sans-serif%22%20font-size%3D%2218%22%20font-weight%3D%22700%22%20fill%3D%22%2312263F%22%3EOAAT%3C%2Ftext%3E%3Crect%20x%3D%2224%22%20y%3D%22352%22%20width%3D%2246%22%20height%3D%2224%22%20fill%3D%22%23EEF2F7%22%2F%3E%3Ctext%20x%3D%2247%22%20y%3D%22369%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20fill%3D%22%2317508F%22%3ERTF%3C%2Ftext%3E%3C%2Fsvg%3E" alt="" loading="lazy" class="h-full w-auto max-w-none border border-line object-cover object-top shadow-md transition duration-500 group-hover/d:-translate-y-1">
+              </a>
+              <button type="button" class="cp absolute right-3 top-3 z-10 grid h-9 w-9 place-items-center border border-line bg-white/95 text-ink/60 transition hover:text-lake focus:opacity-100 md:opacity-0 md:group-hover/d:opacity-100 md:group-data-[view=table]/g:hidden" data-id="2" aria-label="Copier le lien" data-en-aria="Copy link" title="Copier le lien" data-en-title="Copy link">
+                <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 007.07 0l3-3a5 5 0 00-7.07-7.07l-1.5 1.5M14 11a5 5 0 00-7.07 0l-3 3a5 5 0 007.07 7.07l1.5-1.5"/></svg>
+              </button>
+              <div class="flex grow flex-col p-6 md:group-data-[view=table]/g:contents">
+                <p class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold uppercase tracking-wider md:group-data-[view=table]/g:contents">
+                  <span class="text-lake md:group-data-[view=table]/g:order-2"><span data-en="Presentation and communication">Présentation et communication</span></span>
+                  <span class="hidden text-ink/50 md:group-data-[view=table]/g:order-3 md:group-data-[view=table]/g:inline">—</span>
+                </p>
+                <div class="mt-3 md:group-data-[view=table]/g:order-1 md:group-data-[view=table]/g:mt-0">
+                  <h3 class="font-serif text-xl font-semibold leading-snug text-ink md:group-data-[view=table]/g:text-base" data-en="OAAT NGO leaflet" data-ttl>Dépliant de l’ONG OAAT</h3>
+                  <p class="mt-3 text-[15px] leading-relaxed text-ink/70 md:group-data-[view=table]/g:hidden" data-en="Presentation leaflet of the OAAT NGO.">Dépliant de présentation de l’ONG OAAT.</p>
+                </div>
+                <p class="mt-4 flex flex-wrap items-center gap-x-2 text-xs text-ink/60 md:group-data-[view=table]/g:mt-0 md:group-data-[view=table]/g:order-4">
+                  <span>RTF</span><span class="md:group-data-[view=table]/g:hidden" aria-hidden="true">·</span>
+                  <span class="md:group-data-[view=table]/g:hidden" data-en="French">Français</span>
+                </p>
+                <div class="mt-auto flex flex-wrap items-center gap-x-5 gap-y-3 pt-5 md:group-data-[view=table]/g:flex-nowrap md:group-data-[view=table]/g:gap-x-3 md:group-data-[view=table]/g:order-5 md:group-data-[view=table]/g:mt-0 md:group-data-[view=table]/g:pt-0 md:group-data-[view=table]/g:justify-end">
+                  <a href="documents/2%20DEPLIANT%20%20DE%20L%27ONG%20OAAT.rtf" download type="application/rtf" class="inline-flex items-center gap-2 bg-lake px-5 py-3 text-sm font-semibold text-white transition hover:bg-deep md:group-data-[view=table]/g:border md:group-data-[view=table]/g:border-lake md:group-data-[view=table]/g:bg-white md:group-data-[view=table]/g:!text-lake md:group-data-[view=table]/g:px-3 md:group-data-[view=table]/g:py-2 md:group-data-[view=table]/g:hover:!text-white md:group-data-[view=table]/g:hover:!bg-lake">
+                    <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>
+                    <span data-en="Download">Télécharger</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- DOCUMENT 3 -->
+            <article id="d3" class="doc group/d relative flex scroll-mt-40 flex-col border border-line bg-white transition duration-300 hover:border-lake/60 hover:shadow-lg md:group-data-[view=table]/g:grid md:group-data-[view=table]/g:grid-cols-[minmax(0,1fr)_11rem_5rem_9rem_16rem] md:group-data-[view=table]/g:items-center md:group-data-[view=table]/g:gap-6 md:group-data-[view=table]/g:px-5 md:group-data-[view=table]/g:py-4 md:group-data-[view=table]/g:border-x-0 md:group-data-[view=table]/g:border-t-0 md:group-data-[view=table]/g:shadow-none md:group-data-[view=table]/g:hover:shadow-none md:group-data-[view=table]/g:hover:bg-mist" data-id="3" data-type="legal" data-theme="conf" data-sz="0" data-title="identification nationale" data-q="identification nationale national identification document d’identification nationale de l’organisation. national identification document of the organisation. reconnaissance officielle official recognition pdf">
+              <a href="documents/4%20Identification%20Nationale.pdf" tabindex="-1" aria-hidden="true" class="cv flex h-72 shrink-0 justify-center overflow-hidden bg-mist px-6 pt-6 md:group-data-[view=table]/g:hidden">
+                <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20300%20400%22%3E%3Crect%20width%3D%22300%22%20height%3D%22400%22%20fill%3D%22%23fff%22%2F%3E%3Crect%20width%3D%22300%22%20height%3D%22130%22%20fill%3D%22hsl%2830%2C45%25%2C28%25%29%22%2F%3E%3Crect%20x%3D%2224%22%20y%3D%2226%22%20width%3D%2226%22%20height%3D%2226%22%20fill%3D%22%23E3A82B%22%2F%3E%3Ctext%20x%3D%2262%22%20y%3D%2246%22%20font-family%3D%22sans-serif%22%20font-size%3D%2215%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%3EOAAT%3C%2Ftext%3E%3Ctext%20x%3D%2224%22%20y%3D%22104%22%20font-family%3D%22sans-serif%22%20font-size%3D%2213%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.9%22%3EReconnaissance%20officielle%3C%2Ftext%3E%3Ctext%20x%3D%2224%22%20y%3D%22190%22%20font-family%3D%22sans-serif%22%20font-size%3D%2218%22%20font-weight%3D%22700%22%20fill%3D%22%2312263F%22%3EIdentification%3C%2Ftext%3E%3Ctext%20x%3D%2224%22%20y%3D%22216%22%20font-family%3D%22sans-serif%22%20font-size%3D%2218%22%20font-weight%3D%22700%22%20fill%3D%22%2312263F%22%3Enationale%3C%2Ftext%3E%3Crect%20x%3D%2224%22%20y%3D%22352%22%20width%3D%2246%22%20height%3D%2224%22%20fill%3D%22%23EEF2F7%22%2F%3E%3Ctext%20x%3D%2247%22%20y%3D%22369%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20fill%3D%22%2317508F%22%3EPDF%3C%2Ftext%3E%3C%2Fsvg%3E" alt="" loading="lazy" class="h-full w-auto max-w-none border border-line object-cover object-top shadow-md transition duration-500 group-hover/d:-translate-y-1">
+              </a>
+              <button type="button" class="cp absolute right-3 top-3 z-10 grid h-9 w-9 place-items-center border border-line bg-white/95 text-ink/60 transition hover:text-lake focus:opacity-100 md:opacity-0 md:group-hover/d:opacity-100 md:group-data-[view=table]/g:hidden" data-id="3" aria-label="Copier le lien" data-en-aria="Copy link" title="Copier le lien" data-en-title="Copy link">
+                <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 007.07 0l3-3a5 5 0 00-7.07-7.07l-1.5 1.5M14 11a5 5 0 00-7.07 0l-3 3a5 5 0 007.07 7.07l1.5-1.5"/></svg>
+              </button>
+              <div class="flex grow flex-col p-6 md:group-data-[view=table]/g:contents">
+                <p class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold uppercase tracking-wider md:group-data-[view=table]/g:contents">
+                  <span class="text-lake md:group-data-[view=table]/g:order-2"><span data-en="Official recognition">Reconnaissance officielle</span></span>
+                  <span class="hidden text-ink/50 md:group-data-[view=table]/g:order-3 md:group-data-[view=table]/g:inline">—</span>
+                </p>
+                <div class="mt-3 md:group-data-[view=table]/g:order-1 md:group-data-[view=table]/g:mt-0">
+                  <h3 class="font-serif text-xl font-semibold leading-snug text-ink md:group-data-[view=table]/g:text-base" data-en="National identification" data-ttl>Identification nationale</h3>
+                  <p class="mt-3 text-[15px] leading-relaxed text-ink/70 md:group-data-[view=table]/g:hidden" data-en="National identification document of the organisation.">Document d’identification nationale de l’organisation.</p>
+                </div>
+                <p class="mt-4 flex flex-wrap items-center gap-x-2 text-xs text-ink/60 md:group-data-[view=table]/g:mt-0 md:group-data-[view=table]/g:order-4">
+                  <span>PDF</span><span class="md:group-data-[view=table]/g:hidden" aria-hidden="true">·</span>
+                  <span class="md:group-data-[view=table]/g:hidden" data-en="French">Français</span>
+                </p>
+                <div class="mt-auto flex flex-wrap items-center gap-x-5 gap-y-3 pt-5 md:group-data-[view=table]/g:flex-nowrap md:group-data-[view=table]/g:gap-x-3 md:group-data-[view=table]/g:order-5 md:group-data-[view=table]/g:mt-0 md:group-data-[view=table]/g:pt-0 md:group-data-[view=table]/g:justify-end">
+                  <a href="documents/4%20Identification%20Nationale.pdf" download type="application/pdf" class="inline-flex items-center gap-2 bg-lake px-5 py-3 text-sm font-semibold text-white transition hover:bg-deep md:group-data-[view=table]/g:border md:group-data-[view=table]/g:border-lake md:group-data-[view=table]/g:bg-white md:group-data-[view=table]/g:!text-lake md:group-data-[view=table]/g:px-3 md:group-data-[view=table]/g:py-2 md:group-data-[view=table]/g:hover:!text-white md:group-data-[view=table]/g:hover:!bg-lake">
+                    <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>
+                    <span data-en="Download">Télécharger</span>
+                  </a>
+                  <a href="documents/4%20Identification%20Nationale.pdf" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-lake underline-offset-4 hover:underline">
+                    <span data-en="See online">Voir en ligne</span> <span class="sr-only" data-en="(opens in a new tab)">(nouvel onglet)</span>→
+                  </a>
+                </div>
+              </div>
+            </article>
+            
+
+          </div> <!-- FIN LISTE -->
+
+          <!-- ÉTAT VIDE (No results) -->
+          <div id="em" class="hidden border border-dashed border-line px-6 py-14 text-center">
+            <p class="font-serif text-2xl text-ink">
+              <span data-en="No document matches these criteria.">Aucun document ne correspond à ces critères.</span>
+            </p>
+            <button type="button" class="emc mt-5 bg-lake px-6 py-3 font-semibold text-white transition hover:bg-deep" data-en="Reset filters">Réinitialiser les filtres</button>
+          </div>
+
+          <!-- PAGINATION -->
+          <nav id="dpg" aria-label="Pagination" class="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6 print:hidden">
+            <p id="dpr" class="text-sm text-ink/60" aria-live="polite"></p>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" id="dpp" class="h-10 border border-line px-4 text-sm font-semibold text-ink transition hover:border-lake hover:text-lake disabled:pointer-events-none">
+                <span data-en="← Previous">← Précédent</span>
+              </button>
+              <!-- Boutons de pages générés via JS -->
+              <button type="button" class="dpn h-10 w-10 border text-sm font-semibold transition" data-p="1" aria-label="Page 1">1</button>
+              <button type="button" class="dpn h-10 w-10 border text-sm font-semibold transition" data-p="2" aria-label="Page 2">2</button>
+              <!-- ... -->
+              <button type="button" id="dpx" class="h-10 border border-line px-4 text-sm font-semibold text-ink transition hover:border-lake hover:text-lake disabled:pointer-events-none">
+                <span data-en="Next →">Suivant →</span>
+              </button>
+            </div>
+          </nav>
+
+        </div>
+      </section>
+    </div>
+
+    <!-- AUTRES RESSOURCES (GRID) -->
+    <section class="border-t border-line bg-mist py-16">
+      <div class="mx-auto max-w-7xl px-5 lg:px-8">
+        <h2 class="font-serif text-3xl font-semibold text-ink" data-en="More resources">Autres ressources</h2>
+        <div class="mt-8 grid gap-6 md:grid-cols-3">
+          <!-- Carte Projets -->
+          <a href="projets.html" class="group flex flex-col border border-line bg-white p-6 transition duration-300 hover:border-lake hover:shadow-md">
+            <p class="text-xs font-semibold uppercase tracking-wider text-lake"><span data-en="Projects">Projets</span></p>
+            <h3 class="mt-3 font-serif text-xl font-semibold text-ink" data-en="Projects online">Les projets en ligne</h3>
+            <p class="mt-2 grow text-[15px] leading-relaxed text-ink/70" data-en="Thirty-five sheets: 29 completed projects and 6 projects to fund.">Trente-cinq fiches : 29 projets réalisés et 6 projets à financer.</p>
+            <span class="mt-4 text-sm font-semibold text-lake"><span data-en="Browse the projects">Parcourir les projets</span> <span class="inline-block transition group-hover:translate-x-1">→</span></span>
+          </a>
+          <!-- Carte Galerie -->
+          <a href="galerie.html" class="group flex flex-col border border-line bg-white p-6 transition duration-300 hover:border-lake hover:shadow-md">
+            <p class="text-xs font-semibold uppercase tracking-wider text-lake"><span data-en="Gallery">Galerie</span></p>
+            <h3 class="mt-3 font-serif text-xl font-semibold text-ink" data-en="Photographs and media">Photographies et médias</h3>
+            <p class="mt-2 grow text-[15px] leading-relaxed text-ink/70" data-en="OAAT’s media library, with search and filters.">La médiathèque de l’OAAT, avec recherche et filtres.</p>
+            <span class="mt-4 text-sm font-semibold text-lake"><span data-en="Open the gallery">Ouvrir la galerie</span> <span class="inline-block transition group-hover:translate-x-1">→</span></span>
+          </a>
+          <!-- Carte Actualités -->
+          <a href="actualites.html" class="group flex flex-col border border-line bg-white p-6 transition duration-300 hover:border-lake hover:shadow-md">
+            <p class="text-xs font-semibold uppercase tracking-wider text-lake"><span data-en="News">Actualités</span></p>
+            <h3 class="mt-3 font-serif text-xl font-semibold text-ink" data-en="Newsroom">Salle de presse</h3>
+            <p class="mt-2 grow text-[15px] leading-relaxed text-ink/70" data-en="Press releases, project news and newsletter.">Communiqués, nouvelles des projets et lettre d’information.</p>
+            <span class="mt-4 text-sm font-semibold text-lake"><span data-en="Read the news">Lire les actualités</span> <span class="inline-block transition group-hover:translate-x-1">→</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION APPEL À L'ACTION (AIDE) -->
+    <section id="aide" class="scroll-mt-32 border-t border-line bg-white py-16">
+      <div class="mx-auto grid max-w-7xl gap-8 px-5 lg:grid-cols-[1fr_auto] lg:items-center lg:px-8">
+        <div>
+          <h2 class="font-serif text-3xl font-semibold text-ink" data-en="Can’t find a document?">Un document est introuvable ?</h2>
+          <p class="mt-4 max-w-[68ch] text-[17px] leading-relaxed text-ink/75" data-en="Reports, agreements, certified copies of legal documents or photographs: write to us stating your need and intended use.">
+            Rapports, conventions, copies certifiées conformes des pièces légales ou photographies : écrivez-nous en précisant votre besoin et l’usage prévu.
+          </p>
+        </div>
+        <a class="bg-lake px-7 py-3.5 text-center font-semibold text-white transition hover:bg-deep" href="mailto:oaatrdc2000@gmail.com" data-en="Write to us">Nous écrire</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="print:hidden bg-deep text-sm text-white/70">
+    <div class="mx-auto grid max-w-7xl gap-12 px-5 py-16 md:grid-cols-2 lg:grid-cols-12 lg:px-8">
+      
+      <!-- Colonne 1: Identité -->
+      <div class="lg:col-span-5">
+        <a href="index.html" class="flex items-center gap-3 text-white">
+          <svg viewBox="0 0 40 40" class="h-12 w-12" aria-hidden="true">
+            <rect width="40" height="40" rx="9" fill="#17508F" />
+            <path d="M5 27c6-9 11 3 17-6s8-5 13-9M5 21c5-8 10 2 15-5s9-4 15-8M5 33c7-8 12 3 18-5s7-4 12-7" fill="none" stroke="#E3A82B" stroke-width="2" stroke-linecap="round" />
+          </svg>
+          <span class="leading-tight">
+            <b class="block font-serif text-2xl">OAAT</b>
+            <span class="block text-xs text-white/60" data-en="African Organisation for Territorial Planning">Organisation Africaine pour l’Aménagement des Territoires</span>
+          </span>
+        </a>
+        <p class="mt-5 max-w-md leading-relaxed" data-en="Territorial planning and sustainable community development in eastern DR Congo, since 1995.">
+          Aménagement des territoires et développement durable des communautés à l’Est de la RD Congo, depuis 1995.
+        </p>
+        <p class="mb-3 mt-7 font-semibold text-white" data-en="Follow us">Réseaux sociaux</p>
+        <div class="flex gap-2">
+          <a href="#" aria-label="Facebook" class="sc grid h-10 w-10 place-items-center border border-white/25 font-bold text-white transition hover:-translate-y-0.5 hover:border-ochre hover:bg-ochre hover:text-deep">f</a>
+          <a href="#" aria-label="LinkedIn" class="sc grid h-10 w-10 place-items-center border border-white/25 font-bold text-white transition hover:-translate-y-0.5 hover:border-ochre hover:bg-ochre hover:text-deep">in</a>
+          <a href="#" aria-label="X" class="sc grid h-10 w-10 place-items-center border border-white/25 font-bold text-white transition hover:-translate-y-0.5 hover:border-ochre hover:bg-ochre hover:text-deep">X</a>
+          <a href="#" aria-label="YouTube" class="sc grid h-10 w-10 place-items-center border border-white/25 font-bold text-white transition hover:-translate-y-0.5 hover:border-ochre hover:bg-ochre hover:text-deep">▶</a>
+        </div>
+      </div>
+
+      <!-- Colonne 2: Navigation -->
+      <div class="lg:col-span-3">
+        <b class="text-white" data-en="Quick links">Liens rapides</b>
+        <ul class="mt-4 space-y-2.5">
+          <li><a class="transition hover:text-ochre" data-en="Home" href="index.html">Accueil</a></li>
+          <li><a class="transition hover:text-ochre" href="organisation.html">Organisation</a></li>
+          <li><a class="transition hover:text-ochre" data-en="Areas of intervention" href="domaines.html">Domaines d’intervention</a></li>
+          <li><a class="transition hover:text-ochre" data-en="Projects" href="projets.html">Projets</a></li>
+          <li><a class="transition hover:text-ochre" data-en="News" href="actualites.html">Actualités</a></li>
+          <li><a class="transition hover:text-ochre" href="documents.html">Documents</a></li>
+          <li><a class="transition hover:text-ochre" data-en="Gallery" href="galerie.html">Galerie</a></li>
+          <li><a class="transition hover:text-ochre" data-en="Partners" href="partenaires.html">Partenaires</a></li>
+          <li><a class="transition hover:text-ochre" href="index.html#contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Colonne 3: Coordonnées -->
+      <div id="coordonnees" class="scroll-mt-24 lg:col-span-4">
+        <b class="text-white" data-en="Contact details">Coordonnées</b>
+        <ul class="mt-4 space-y-4 leading-relaxed">
+          <li>
+            <span class="block text-white" data-en="Email">E-mail</span>
+            <a class="transition hover:text-ochre" href="mailto:oaatrdc2000@gmail.com">oaatrdc2000@gmail.com</a>
+          </li>
+          <li>
+            <span class="block text-white" data-en="Phone">Téléphone</span>
+            <a class="transition hover:text-ochre" href="tel:+243993537325">+243 993 537 325</a> · <a class="transition hover:text-ochre" href="tel:+243896127195">+243 896 127 195</a>
+          </li>
+          <li>
+            <span class="block text-white" data-en="Representation office">Bureau de représentation</span>
+            <span data-en="No. 007, Avenue Fizi II/Nyawera, Ndendere Quarter, Ibanda Commune, Bukavu, South Kivu">N° 007, Avenue Fizi II/Nyawera, Quartier Ndendere, Commune d’Ibanda, Bukavu, Sud-Kivu</span>
+          </li>
+          <li>
+            <span class="block text-white" data-en="Head office">Siège social</span>
+            <span data-en="Nyangezi, Karhongo Grouping, Walungu Territory">Nyangezi, Groupement de Karhongo, Territoire de Walungu</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Copyright -->
+    <div class="border-t border-white/10 py-5 text-center text-xs" data-en="© 2026 OAAT. All rights reserved.">
+      © 2026 OAAT. Tous droits réservés.
+    </div>
+  </footer>
+
+  <!-- ÉLÉMENTS FIXES & ACCESSIBILITÉ -->
+  <input id="cpi" class="sr-only" tabindex="-1" aria-hidden="true" readonly>
+  
+  <!-- Bouton Remonter -->
+  <button id="up" aria-label="Retour en haut" class="pointer-events-none fixed bottom-5 right-5 z-40 grid h-12 w-12 translate-y-4 place-items-center rounded-full bg-deep text-white opacity-0 shadow-xl transition duration-300 hover:bg-lake">
+    <svg viewBox="0 0 48 48" class="absolute inset-0 -rotate-90" aria-hidden="true">
+      <circle cx="24" cy="24" r="22" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="2"/><circle id="rg" cx="24" cy="24" r="22" fill="none" stroke="#E3A82B" stroke-width="2" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+    </svg>
+    <span class="relative">↑</span>
+  </button>
+
+  <!-- Notification Toast -->
+  <div id="ts" role="status" class="fixed bottom-5 left-1/2 z-[90] -translate-x-1/2 translate-y-20 rounded-full bg-ink px-5 py-3 text-sm text-white opacity-0 shadow-2xl transition duration-300"></div>
+
+  <!-- LOGIQUE JAVASCRIPT RESTRUCTURÉE -->
+  <script>
+    /**
+     * SÉLECTEURS & CONSTANTES DE BASE
+     */
+    const $ = (s, e = document) => e.querySelector(s);
+    const $$ = (s, e = document) => [...e.querySelectorAll(s)];
+    const rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    
+    // Gestion de la langue
+    let lang = 'fr';
+    try { lang = localStorage.getItem('oaat-lang') || 'fr' } catch (e) {}
+    
+    const L = (a, b) => lang == 'en' ? b : a;
+    const TT = { fr: 'Documents — OAAT', en: 'Documents — OAAT' };
+
+    // Fonction de notification (Toast)
+    const toast = m => {
+      const t = $('#ts');
+      t.textContent = m;
+      t.classList.remove('translate-y-20', 'opacity-0');
+      clearTimeout(t._t);
+      t._t = setTimeout(() => t.classList.add('translate-y-20', 'opacity-0'), 2800)
+    };
+
+    /**
+     * MENUS ET NAVIGATION
+     */
+    // Menu mobile
+    $('#bt').onclick = () => {
+      const m = $('#mn'), o = m.classList.toggle('grid-rows-[1fr]');
+      m.classList.toggle('grid-rows-[0fr]', !o);
+      $('#bt').setAttribute('aria-expanded', o)
+    };
+    $$('#mnav a').forEach(a => a.onclick = () => {
+      $('#mn').classList.replace('grid-rows-[1fr]', 'grid-rows-[0fr]');
+      $('#bt').setAttribute('aria-expanded', false)
+    });
+
+    // Méga menu hover
+    const mg = $('#mg'), sm = v => {
+      mg.classList.toggle('invisible', !v);
+      mg.classList.toggle('opacity-0', !v);
+      mg.classList.toggle('-translate-y-2', !v)
+    }, dn = $('#nav a:nth-child(3)');
+    let mt;
+    [dn, mg].forEach(e => {
+      e.onmouseenter = () => { clearTimeout(mt); sm(1) };
+      e.onmouseleave = () => mt = setTimeout(() => sm(0), 180)
+    });
+    dn.onfocus = () => sm(1);
+    mg.onclick = () => sm(0);
+    addEventListener('keydown', e => e.key == 'Escape' && sm(0));
+    
+    // Social Links
+    $$('.sc').forEach(a => a.onclick = e => {
+      e.preventDefault();
+      toast(L('Lien du réseau social à renseigner.', 'Social link to be added.'))
+    });
+
+    /**
+     * ANIMATIONS & EFFETS AU SCROLL
+     */
+    const cnt = e => {
+      const n = +e.dataset.n;
+      let s = null;
+      const f = t => {
+        s ??= t;
+        const p = Math.min((t - s) / 1400, 1);
+        e.textContent = Math.round(n * (1 - Math.pow(1 - p, 3))).toLocaleString(lang == 'en' ? 'en-US' : 'fr-FR');
+        p < 1 && requestAnimationFrame(f)
+      };
+      requestAnimationFrame(f)
+    };
+
+    const io = new IntersectionObserver(es => es.forEach(x => {
+      if (!x.isIntersecting) return;
+      const t = x.target;
+      if (t._w) t._w.classList.replace('[clip-path:inset(0_0_100%_0)]', '[clip-path:inset(0)]');
+      if (t.dataset.n) cnt(t);
+      else if (t.dataset.bar !== undefined) t.classList.add('before:w-16');
+      else {
+        t.classList.remove('opacity-0', 'translate-y-6');
+        setTimeout(() => { t.style.transitionDelay = ''; t.style.transitionDuration = '' }, 1300)
+      }
+      io.unobserve(t)
+    }), { threshold: .15 });
+
+    $$('[data-n]').forEach(e => { if (!rm) e.textContent = '0'; io.observe(e) });
+    if (!rm) {
+      $$('[data-r]').forEach((e, i) => {
+        e.classList.add('opacity-0', 'translate-y-6', 'transition', 'ease-out');
+        e.style.transitionDuration = '900ms';
+        e.style.transitionDelay = (i % 3) * 90 + 'ms';
+        io.observe(e)
+      });
+    }
+
+    const sc = () => {
+      const y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
+      $('#pg').style.width = (y / h * 100) + '%';
+      $('#hd').classList.toggle('shadow-lg', y > 20);
+      $('#hi').classList.toggle('py-3', y <= 20);
+      $('#hi').classList.toggle('py-2', y > 20);
+      $('#rg').style.strokeDashoffset = 1 - y / h;
+      const u = $('#up'), o = y < 700;
+      u.classList.toggle('opacity-0', o);
+      u.classList.toggle('pointer-events-none', o);
+      u.classList.toggle('translate-y-4', o)
+    };
+    addEventListener('scroll', sc, { passive: true });
+    sc();
+    $('#up').onclick = () => scrollTo({ top: 0, behavior: 'smooth' });
+
+    /**
+     * MOTEUR DE RECHERCHE ET FILTRAGE DES DOCUMENTS
+     */
+    const sw = (e, on, a, b) => {
+      const A = (a || '').split(' ').filter(Boolean), B = (b || '').split(' ').filter(Boolean);
+      e.classList.remove(...(on ? B : A));
+      e.classList.add(...(on ? A : B))
+    };
+    const nz = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    const LST = $('#dl'), TBS = $$('#tt .tb');
+    let H0 = location.hash;
+    
+    // Indexation des documents présents dans le HTML
+    const IT = $$('article.doc').map((el, i) => {
+      const d = el.dataset;
+      return { el, i, id: +d.id, type: d.type, th: d.theme, q: d.q, tt: d.title, sz: +d.sz }
+    });
+
+    const TORD = ['pres', 'legal', 'admin', 'rapport', 'ref'];
+    const S = { q: '', type: '', th: '', sort: 'rec', view: 'grid', p: 1 };
+    const PS = 9; // Pagination
+    const DPN = $$('#dpg .dpn');
+
+    const m = (it, skip) => (skip == 'q' || !S.q || S.q.split(' ').every(w => it.q.includes(w))) && (skip == 'type' || !S.type || it.type == S.type) && (skip == 'th' || !S.th || it.th == S.th);
+    const SORTS = {
+      rec: (a, b) => a.i - b.i,
+      az: (a, b) => a.tt.localeCompare(b.tt),
+      type: (a, b) => TORD.indexOf(a.type) - TORD.indexOf(b.type) || a.i - b.i,
+      big: (a, b) => b.sz - a.sz || a.i - b.i
+    };
+
+    const setSort = () => {
+      const o = [...IT].sort(SORTS[S.sort]);
+      LST.append(...o.map(i => i.el))
+    };
+
+    // Fonction de rafraîchissement global de la liste
+    const refresh = () => {
+      const ORD = [...IT].sort(SORTS[S.sort]), vis = ORD.filter(it => m(it)), pages = Math.max(1, Math.ceil(vis.length / PS));
+      if (S.p > pages) S.p = pages;
+      IT.forEach(it => {
+        const i = vis.indexOf(it);
+        it.el.classList.toggle('!hidden', i < (S.p - 1) * PS || i >= S.p * PS)
+      });
+      TBS.forEach(b => {
+        const k = b.dataset.c;
+        $('.cnt', b).textContent = IT.filter(it => m(it, 'type') && (!k || it.type == k)).length;
+        sw(b, k == S.type, 'border-lake text-lake', 'border-transparent text-ink/70');
+        b.setAttribute('aria-selected', k == S.type ? 'true' : 'false');
+        const off = !!k && $('.cnt', b).textContent == '0';
+        b.disabled = off;
+        b.classList.toggle('opacity-40', off);
+        b.classList.toggle('pointer-events-none', off)
+      });
+      const tv = S.view == 'table' && innerWidth >= 1024;
+      LST.dataset.view = tv ? 'table' : 'grid';
+      sw(LST, tv, 'flex flex-col', 'grid gap-6 sm:grid-cols-2 lg:grid-cols-3 [grid-auto-flow:dense]');
+      $$('.vb').forEach(b => {
+        const on = b.dataset.v == (tv ? 'table' : 'grid');
+        sw(b, on, 'bg-mist text-lake', 'text-ink/60');
+        b.setAttribute('aria-pressed', on ? 'true' : 'false')
+      });
+      $('#em').classList.toggle('hidden', vis.length > 0);
+      $('#so').value = S.sort;
+      $('#th').value = S.th;
+      const n = vis.length;
+      $('#rc').textContent = n + ' ' + L(n > 1 ? 'documents' : 'document', n > 1 ? 'documents' : 'document');
+      $('#rs').classList.toggle('hidden', !(S.q || S.type || S.th));
+      $$('.th').forEach(h => h.classList.toggle('!hidden', !tv || !n));
+      const f = n ? (S.p - 1) * PS + 1 : 0, l = Math.min(n, S.p * PS);
+      $('#dpr').textContent = n ? L('Affichage de ', 'Showing ') + f + '–' + l + L(' sur ', ' of ') + n : '';
+      $('#dpg').classList.toggle('hidden', pages < 2);
+      DPN.forEach((b, i) => {
+        b.classList.toggle('hidden', i >= pages);
+        const on = i + 1 == S.p;
+        sw(b, on, 'border-lake bg-lake text-white', 'border-line text-ink hover:border-lake hover:text-lake');
+        b.setAttribute('aria-current', on ? 'page' : 'false')
+      });
+      [[$('#dpp'), S.p <= 1], [$('#dpx'), S.p >= pages]].forEach(([b, d]) => { b.disabled = d; b.classList.toggle('opacity-40', d) })
+    };
+
+    /**
+     * ÉCOUTEURS D'ÉVÉNEMENTS (Recherche, Onglets, Pagination)
+     */
+    addEventListener('resize', () => refresh());
+    const clearAll = () => { S.q = ''; S.type = ''; S.th = ''; $('#q').value = ''; S.p = 1; refresh() };
+    $('#tt').onclick = e => {
+      const b = e.target.closest('.tb');
+      if (b) { S.type = b.dataset.c; S.p = 1; refresh(); b.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }) }
+    };
+    $('#q').oninput = e => { S.q = nz(e.target.value.trim()); S.p = 1; refresh() };
+    $('#th').onchange = e => { S.th = e.target.value; S.p = 1; refresh() };
+    $('#so').onchange = e => { S.sort = e.target.value; S.p = 1; setSort(); refresh() };
+    $$('.vb').forEach(b => b.onclick = () => { S.view = b.dataset.v; try { localStorage.setItem('oaat-docview', S.view) } catch (e) { } refresh() });
+    $('#rs').onclick = clearAll;
+    $('.emc').onclick = clearAll;
+    
+    // Copier le lien document
+    $$('.cp').forEach(b => b.onclick = () => {
+      const u = location.href.split('#')[0] + '#d' + b.dataset.id, i = $('#cpi'), ok = () => toast(L('Lien copié dans le presse-papiers.', 'Link copied to the clipboard.')), f2 = () => { i.value = u; i.select(); try { document.execCommand('copy') } catch (e) { } ok() };
+      navigator.clipboard ? navigator.clipboard.writeText(u).then(ok, f2) : f2()
+    });
+
+    // Raccourcis clavier
+    addEventListener('keydown', e => {
+      const tg = e.target.tagName;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (tg == 'INPUT' || tg == 'SELECT' || tg == 'TEXTAREA') { if (e.key == 'Escape') e.target.blur(); return }
+      if (e.key == '/') { e.preventDefault(); $('#q').focus() }
+    });
+
+    // Initialisation pagination
+    const go = p => { S.p = p; refresh(); $('#dl').scrollIntoView({ behavior: 'smooth', block: 'start' }) };
+    $('#dpg').onclick = e => {
+      const b = e.target.closest('button');
+      if (!b || b.disabled) return;
+      if (b.id == 'dpp') go(S.p - 1); else if (b.id == 'dpx') go(S.p + 1); else if (b.dataset.p) go(+b.dataset.p)
+    };
+
+    /**
+     * TRADUCTION & INITIALISATION DE PAGE
+     */
+    const apply = () => {
+      refresh();
+      $$('[data-href-fr]').forEach(a => a.href = lang == 'en' ? a.dataset.hrefEn : a.dataset.hrefFr)
+    };
+    
+    const hh = () => {
+      const h = H0 || location.hash;
+      H0 = '';
+      const mm = h.match(/^#d(\d+)$/);
+      if (!mm) return;
+      const it = IT.find(i => i.id == +mm[1]);
+      if (!it) return;
+      clearAll();
+      S.p = Math.floor([...IT].sort(SORTS[S.sort]).indexOf(it) / PS) + 1;
+      refresh();
+      setTimeout(() => {
+        it.el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        sw(it.el, true, 'ring-4 ring-ochre/50');
+        setTimeout(() => sw(it.el, false, 'ring-4 ring-ochre/50'), 2800)
+      }, 450)
+    };
+
+    const tr = () => {
+      $$('[data-en]').forEach(e => { e._f ??= e.textContent; e.textContent = lang == 'en' ? e.dataset.en : e._f });
+      $$('[data-en-ph]').forEach(e => e.placeholder = lang == 'en' ? e.dataset.enPh : e.dataset.frPh)
+    };
+
+    const setL = (l, say, fade = true) => {
+      lang = l;
+      try { localStorage.setItem('oaat-lang', l) } catch (e) { }
+      document.documentElement.lang = l;
+      document.title = TT[l];
+      $$('#lng button').forEach(b => {
+        const on = b.dataset.l == l;
+        b.classList.toggle('text-ochre', on);
+        b.classList.toggle('font-bold', on);
+        b.setAttribute('aria-pressed', on)
+      });
+      const m = $('main'), go = () => { tr(); apply(); m.classList.remove('opacity-0') };
+      if (fade) { m.classList.add('opacity-0'); setTimeout(go, 150) } else go();
+      say && toast(l == 'en' ? 'Language: English' : 'Langue : Français')
+    };
+
+    $$('#lng button').forEach(b => b.onclick = () => b.dataset.l != lang && setL(b.dataset.l, 1));
+
+    // Lancement
+    try { const v = localStorage.getItem('oaat-docview'); if (v == 'table' || v == 'grid') S.view = v } catch (e) { }
+    setL(lang, 0, false);
+    hh();
+    addEventListener('hashchange', hh);
+  </script>
+</body>
+
+</html>
