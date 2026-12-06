@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Documents\Schemas;
 
+use App\Enums\DocumentTheme;
 use App\Enums\DocumentType;
 use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\Select;
@@ -63,6 +64,12 @@ class DocumentForm
                             ->options(DocumentType::class)
                             ->native(false)
                             ->helperText('Sert à regrouper les documents par famille sur le site public.'),
+
+                        Select::make('theme')
+                            ->label('Thème')
+                            ->options(DocumentTheme::class)
+                            ->native(false)
+                            ->helperText('Sujet transversal (institution, conformité, droits humains) utilisé par le filtre « Thème » du site public.'),
 
                         DateTimePicker::make('published_at')
                             ->label('Date de mise en ligne')

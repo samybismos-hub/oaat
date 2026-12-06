@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Documents\Tables;
 
+use App\Enums\DocumentTheme;
 use App\Enums\DocumentType;
 use App\Models\Document;
 use Filament\Actions\Action;
@@ -44,6 +45,13 @@ class DocumentsTable
                     ->placeholder('Non classé')
                     ->sortable(),
 
+                TextColumn::make('theme')
+                    ->label('Thème')
+                    ->badge()
+                    ->placeholder('Non classé')
+                    ->sortable()
+                    ->toggleable(),
+
                 // Indicateur de complétude : un document sans fichier est une fiche
                 // annoncée mais introuvable pour le visiteur. Autant le voir d'un
                 // coup d'œil depuis la liste (les documents semés sont dans ce cas).
@@ -73,6 +81,10 @@ class DocumentsTable
                 SelectFilter::make('type')
                     ->label('Nature du document')
                     ->options(DocumentType::class),
+
+                SelectFilter::make('theme')
+                    ->label('Thème')
+                    ->options(DocumentTheme::class),
 
                 TernaryFilter::make('published_at')
                     ->label('Publication')

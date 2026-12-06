@@ -27,6 +27,7 @@ class DocumentSeeder extends Seeder
                     'en' => 'Presentation of OAAT and its experience with partners',
                 ],
                 'type' => 'rapport',
+                'theme' => 'inst',
             ],
             [
                 'title' => [
@@ -34,6 +35,7 @@ class DocumentSeeder extends Seeder
                     'en' => 'Official accreditations of the organisation',
                 ],
                 'type' => 'attestation',
+                'theme' => 'conf',
             ],
             [
                 'title' => [
@@ -41,6 +43,7 @@ class DocumentSeeder extends Seeder
                     'en' => 'Projects awaiting funding: catalogue',
                 ],
                 'type' => 'etude',
+                'theme' => 'inst',
             ],
         ];
 
@@ -48,6 +51,7 @@ class DocumentSeeder extends Seeder
             Document::create([
                 'title' => $document['title'],
                 'type' => $document['type'],
+                'theme' => $document['theme'],
                 'published_at' => null,
             ]);
         }

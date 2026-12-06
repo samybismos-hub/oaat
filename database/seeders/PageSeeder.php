@@ -197,6 +197,25 @@ class PageSeeder extends Seeder
                     'en' => 'Follow OAAT news: achievements, partnerships and events in eastern DR Congo.',
                 ],
             ],
+            [
+                'slug' => 'documents',
+                'title' => [
+                    'fr' => 'Documents — OAAT',
+                    'en' => 'Documents — OAAT',
+                ],
+                'body' => [
+                    'fr' => "Rapports, attestations, études et documents officiels de l'OAAT, à télécharger librement.",
+                    'en' => 'Reports, certificates, studies and official documents of OAAT, available for download.',
+                ],
+                'meta_title' => [
+                    'fr' => 'Documents & publications — OAAT',
+                    'en' => 'Documents & publications — OAAT',
+                ],
+                'meta_description' => [
+                    'fr' => "Rapports d'activité, attestations, études, documents officiels et publications de l'OAAT à télécharger.",
+                    'en' => 'Activity reports, certificates, studies, official documents and publications of OAAT to download.',
+                ],
+            ],
         ];
 
         foreach ($pages as $page) {

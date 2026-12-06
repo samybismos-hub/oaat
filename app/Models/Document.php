@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\DocumentTheme;
 use App\Enums\DocumentType;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
@@ -12,7 +13,7 @@ use Spatie\MediaLibrary\InteractsWithMedia;
 use Spatie\Translatable\Attributes\Translatable;
 use Spatie\Translatable\HasTranslations;
 
-#[Fillable(['title', 'type', 'published_at'])]
+#[Fillable(['title', 'type', 'theme', 'published_at'])]
 #[Translatable('title')]
 class Document extends Model implements HasMedia
 {
@@ -26,6 +27,9 @@ class Document extends Model implements HasMedia
             // d'activité ») et la couleur de la pastille en découlent.
             // La colonne est nullable : un document sans nature reste possible.
             'type' => DocumentType::class,
+            // Le thème (sujet transversal) : libellé et couleur de pastille
+            // viennent de l'enum. Nullable : un document sans thème reste possible.
+            'theme' => DocumentTheme::class,
         ];
     }
 

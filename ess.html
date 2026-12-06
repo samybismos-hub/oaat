@@ -1,0 +1,945 @@
+Voici votre fichier index.html entièrement structuré, indenté proprement et
+commenté section par section pour une lecture claire et immédiate, sans aucune
+modification du code, des attributs, des données ou de la logique.
+
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+
+<!-- =========================================================================
+     HEAD : MÉTADONNÉES, SEO, DONNÉES STRUCTURÉES, POLICES & TAILWIND CSS
+     ========================================================================= -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>OAAT — Organisation Africaine pour l’Aménagement des Territoires</title>
+
+  <!-- Métadonnées SEO & Open Graph -->
+  <meta name="description" content="OAAT, organisation non gouvernementale congolaise fondée en 1995 : 29 projets réalisés, neuf domaines d’intervention et six projets prêts à être financés dans l’Est de la RD Congo.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="OAAT — Organisation Africaine pour l’Aménagement des Territoires">
+  <meta property="og:description" content="OAAT, organisation non gouvernementale congolaise fondée en 1995 : 29 projets réalisés, neuf domaines d’intervention et six projets prêts à être financés dans l’Est de la RD Congo.">
+  <meta name="theme-color" content="#0B2545">
+
+  <!-- Données structurées JSON-LD (Schema.org) -->
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NGO", "name": "Organisation Africaine pour l’Aménagement des Territoires", "alternateName": "OAAT", "foundingDate": "1995-05-10", "founder": {"@type": "Person", "name": "Roger Manema Cirhahingirwa"}, "email": "oaatrdc2000@gmail.com", "telephone": "+243993537325", "address": {"@type": "PostalAddress", "streetAddress": "N° 007 Avenue Fizi II/Nyawera, Ndendere", "addressLocality": "Bukavu", "addressRegion": "Sud-Kivu", "addressCountry": "CD"}, "areaServed": "Sud-Kivu, République démocratique du Congo"}</script>
+
+  <!-- Polices Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS & Configuration du thème -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#12263F',
+            lake: '#17508F',
+            deep: '#0B2545',
+            ochre: '#E3A82B',
+            moss: '#2F7D52',
+            mist: '#F2F5F9',
+            line: '#D6DEE8'
+          },
+          fontFamily: {
+            sans: ['Public Sans', 'system-ui', 'sans-serif'],
+            serif: ['Source Serif 4', 'Georgia', 'serif']
+          },
+          keyframes: {
+            marq: {
+              from: { transform: 'translateX(0)' },
+              to: { transform: 'translateX(-50%)' }
+            },
+            marqr: {
+              from: { transform: 'translateX(-50%)' },
+              to: { transform: 'translateX(0)' }
+            },
+            bar: {
+              from: { width: '0%' },
+              to: { width: '100%' }
+            },
+            dash: {
+              to: { strokeDashoffset: '0' }
+            }
+          },
+          animation: {
+            marq: 'marq 50s linear infinite',
+            marqr: 'marqr 55s linear infinite',
+            bar: 'bar 7s linear forwards',
+            dash: 'dash 5s ease-out forwards'
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="bg-white font-sans text-ink antialiased pt-[env(safe-area-inset-top,0px)] pb-[env(safe-area-inset-bottom,0px)] [&_*:focus-visible]:outline [&_*:focus-visible]:outline-2 [&_*:focus-visible]:outline-offset-2 [&_*:focus-visible]:outline-ochre">
+
+  <!-- Accessibilité : Lien d'évitement & Barre de progression du défilement -->
+  <a href="#main" class="sr-only z-[80] bg-ochre px-4 py-2 font-semibold text-deep focus:not-sr-only focus:fixed focus:left-4 focus:top-4" data-en="Skip to content">Aller au contenu</a>
+  <div id="pg" class="fixed left-0 top-0 z-[70] h-[3px] w-0 bg-ochre"></div>
+
+  <!-- =======================================================================
+       BARRE SUPÉRIEURE : LOCALISATION, CONTACTS RAPIDES & SÉLECTEUR DE LANGUE
+       ======================================================================= -->
+  <div class="bg-deep text-[13px] text-white/80 print:hidden">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-1.5 lg:px-8">
+      <p class="hidden lg:block" data-en="Bukavu · South Kivu · Democratic Republic of the Congo">Bukavu · Sud-Kivu · République démocratique du Congo</p>
+      <p class="flex gap-5">
+        <a class="transition hover:text-ochre" href="tel:+243993537325">+243 993 537 325</a>
+        <a class="hidden transition hover:text-ochre md:inline" href="mailto:oaatrdc2000@gmail.com">oaatrdc2000@gmail.com</a>
+      </p>
+      <div id="lng" role="group" aria-label="Langue / Language" class="ml-auto flex divide-x divide-white/25 border border-white/25">
+        <button data-l="fr" aria-pressed="true" class="px-3 py-1 transition hover:text-ochre">Français</button>
+        <button data-l="en" aria-pressed="false" class="px-3 py-1 transition hover:text-ochre">English</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       EN-TÊTE (HEADER) : LOGO, NAVIGATION BUREAU, MENU MOBILE & MÉGA-MENU
+       ======================================================================= -->
+  <header id="hd" class="print:hidden sticky top-0 z-50 border-b border-line bg-white/90 backdrop-blur transition-shadow duration-300">
+    <div id="hi" class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3 transition-[padding] duration-300 lg:px-8">
+      <!-- Logo OAAT -->
+      <a href="index.html" class="flex items-center gap-3" aria-label="OAAT, accueil">
+        <svg viewBox="0 0 40 40" class="h-11 w-11" aria-hidden="true">
+          <rect width="40" height="40" rx="9" fill="#17508F"/>
+          <path d="M5 27c6-9 11 3 17-6s8-5 13-9M5 21c5-8 10 2 15-5s9-4 15-8M5 33c7-8 12 3 18-5s7-4 12-7" fill="none" stroke="#E3A82B" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span class="leading-tight">
+          <b class="block font-serif text-xl text-lake">OAAT</b>
+          <span class="block max-w-[200px] text-[11px] text-ink/60" data-en="African Organisation for Territorial Planning">Organisation Africaine pour l’Aménagement des Territoires</span>
+        </span>
+      </a>
+
+      <!-- Navigation principale (Desktop) -->
+      <nav id="nav" class="hidden items-center xl:flex" aria-label="Navigation principale">
+        <a href="index.html" class="nl relative px-2.5 py-2 text-[13px] font-medium text-ink/75 transition hover:text-lake after:absolute after:inset-x-2.5 after:-bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:bg-ochre after:transition after:duration-300 hover:after:scale-x-100 text-lake after:scale-x-100" data-en="Home">Accueil</a>
+        <a href="organisation.html" class="nl relative px-2.5 py-2 text-[13px] font-medium text-ink/75 transition hover:text-lake after:absolute after:inset-x-2.5 after:-bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:bg-ochre after:transition after:duration-300 hover:after:scale-x-100">Organisation</a>
+        <a href="domaines.html" class="nl relative px-2.5 py-2 text-[13px] font-medium text-ink/75 transition hover:text-lake after:absolute after:inset-x-2.5 after:-bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:bg-ochre after:transition after:duration-300 hover:after:scale-x-100"><span data-en="Areas of intervention">Domaines d’intervention</span><i class="ml-1 text-[10px] not-italic opacity-60">▾</i></a>
+        <a href="projets.html" class="nl relative px-2.5 py-2 text-[13px] font-medium text-ink/75 transition hover:text-lake after:absolute after:inset-x-2.5 after:-bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:bg-ochre after:transition after:duration-300 hover:after:scale-x-100" data-en="Projects">Projets</a>
+        <a href="actualites.html" class="nl relative px-2.5 py-2 text-[13px] font-medium text-ink/75 transition hover:text-lake after:absolute after:inset-x-2.5 after:-bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:bg-ochre after:transition after:duration-300 hover:after:scale-x-100" data-en="News">Actualités</a>
+        <a href="documents.html" class="nl relative px-2.5 py-2 text-[13px] font-medium text-ink/75 transition hover:text-lake after:absolute after:inset-x-2.5 after:-bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:bg-ochre after:transition after:duration-300 hover:after:scale-x-100">Documents</a>
+        <a href="galerie.html" class="nl relative px-2.5 py-2 text-[13px] font-medium text-ink/75 transition hover:text-lake after:absolute after:inset-x-2.5 after:-bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:bg-ochre after:transition after:duration-300 hover:after:scale-x-100" data-en="Gallery">Galerie</a>
+        <a href="partenaires.html" class="nl relative px-2.5 py-2 text-[13px] font-medium text-ink/75 transition hover:text-lake after:absolute after:inset-x-2.5 after:-bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:bg-ochre after:transition after:duration-300 hover:after:scale-x-100" data-en="Partners">Partenaires</a>
+        <a href="index.html#contact" class="nl relative px-2.5 py-2 text-[13px] font-medium text-ink/75 transition hover:text-lake after:absolute after:inset-x-2.5 after:-bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:bg-ochre after:transition after:duration-300 hover:after:scale-x-100">Contact</a>
+      </nav>
+
+      <!-- Bouton CTA & Bouton menu mobile -->
+      <a href="index.html#contact" class="hidden rounded-full bg-lake px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-deep hover:shadow-lg 2xl:block relative overflow-hidden before:absolute before:inset-y-0 before:-left-full before:w-1/2 before:-skew-x-12 before:bg-white/40 before:transition-all before:duration-700 hover:before:left-[150%]" data-en="Become a partner">Devenir partenaire</a>
+      <button id="bt" aria-label="Ouvrir le menu" aria-expanded="false" class="grid h-11 w-11 place-items-center rounded-full border border-line transition hover:bg-mist xl:hidden">
+        <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Menu tiroir (Mobile) -->
+    <div id="mn" class="grid grid-rows-[0fr] bg-white transition-[grid-template-rows] duration-300 xl:hidden">
+      <div class="overflow-hidden">
+        <nav id="mnav" class="flex flex-col border-t border-line p-4">
+          <a class="px-3 py-3 font-medium transition hover:bg-mist hover:text-lake" data-en="Home" href="index.html">Accueil</a>
+          <a class="px-3 py-3 font-medium transition hover:bg-mist hover:text-lake" href="organisation.html">Organisation</a>
+          <a class="px-3 py-3 font-medium transition hover:bg-mist hover:text-lake" data-en="Areas of intervention" href="domaines.html">Domaines d’intervention</a>
+          <a class="px-3 py-3 font-medium transition hover:bg-mist hover:text-lake" data-en="Projects" href="projets.html">Projets</a>
+          <a class="px-3 py-3 font-medium transition hover:bg-mist hover:text-lake" data-en="News" href="actualites.html">Actualités</a>
+          <a class="px-3 py-3 font-medium transition hover:bg-mist hover:text-lake" href="documents.html">Documents</a>
+          <a class="px-3 py-3 font-medium transition hover:bg-mist hover:text-lake" data-en="Gallery" href="galerie.html">Galerie</a>
+          <a class="px-3 py-3 font-medium transition hover:bg-mist hover:text-lake" data-en="Partners" href="partenaires.html">Partenaires</a>
+          <a class="px-3 py-3 font-medium transition hover:bg-mist hover:text-lake" href="index.html#contact">Contact</a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Méga-menu déroulant : Domaines d'intervention -->
+    <div id="mg" class="invisible absolute inset-x-0 top-full -translate-y-2 border-b border-line bg-white opacity-0 shadow-2xl transition duration-300">
+      <div class="mx-auto grid max-w-7xl gap-1 px-5 py-6 sm:grid-cols-2 lg:grid-cols-3 lg:px-8">
+        <a href="domaines.html#sante" class="group flex items-center gap-3 p-3 transition hover:bg-mist">
+          <span class="grid h-10 w-10 shrink-0 place-items-center bg-lake/10 text-lake transition group-hover:bg-lake group-hover:text-white">
+            <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8v8M8 12h8M12 3a9 9 0 100 18 9 9 0 000-18z"/></svg>
+          </span>
+          <span class="text-sm font-medium transition group-hover:text-lake" data-en="Health">Santé</span>
+        </a>
+        <a href="domaines.html#alim" class="group flex items-center gap-3 p-3 transition hover:bg-mist">
+          <span class="grid h-10 w-10 shrink-0 place-items-center bg-lake/10 text-lake transition group-hover:bg-lake group-hover:text-white">
+            <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V9M12 13c-4 0-6-2-6-6 4 0 6 2 6 6zM12 11c0-4 2-6 6-6 0 4-2 6-6 6z"/></svg>
+          </span>
+          <span class="text-sm font-medium transition group-hover:text-lake" data-en="Food security">Sécurité alimentaire</span>
+        </a>
+        <a href="domaines.html#logi" class="group flex items-center gap-3 p-3 transition hover:bg-mist">
+          <span class="grid h-10 w-10 shrink-0 place-items-center bg-lake/10 text-lake transition group-hover:bg-lake group-hover:text-white">
+            <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18h18M5 18v-6a7 7 0 0114 0v6M12 5v13"/></svg>
+          </span>
+          <span class="text-sm font-medium transition group-hover:text-lake" data-en="Logistics">Logistique</span>
+        </a>
+        <a href="domaines.html#educ" class="group flex items-center gap-3 p-3 transition hover:bg-mist">
+          <span class="grid h-10 w-10 shrink-0 place-items-center bg-lake/10 text-lake transition group-hover:bg-lake group-hover:text-white">
+            <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h6a3 3 0 013 3v12a2 2 0 00-2-2H3zM21 5h-6a3 3 0 00-3 3v12a2 2 0 012-2h7z"/></svg>
+          </span>
+          <span class="text-sm font-medium transition group-hover:text-lake" data-en="Education">Éducation</span>
+        </a>
+        <a href="domaines.html#wash" class="group flex items-center gap-3 p-3 transition hover:bg-mist">
+          <span class="grid h-10 w-10 shrink-0 place-items-center bg-lake/10 text-lake transition group-hover:bg-lake group-hover:text-white">
+            <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 01-12 0c0-4.5 6-11 6-11z"/></svg>
+          </span>
+          <span class="text-sm font-medium transition group-hover:text-lake" data-en="Water, sanitation and hygiene">Eau, hygiène et assainissement</span>
+        </a>
+        <a href="domaines.html#genre" class="group flex items-center gap-3 p-3 transition hover:bg-mist">
+          <span class="grid h-10 w-10 shrink-0 place-items-center bg-lake/10 text-lake transition group-hover:bg-lake group-hover:text-white">
+            <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14a5 5 0 100-10 5 5 0 000 10zM12 14v7M9 18h6"/></svg>
+          </span>
+          <span class="text-sm font-medium transition group-hover:text-lake" data-en="Gender">Genre</span>
+        </a>
+        <a href="domaines.html#prot" class="group flex items-center gap-3 p-3 transition hover:bg-mist">
+          <span class="grid h-10 w-10 shrink-0 place-items-center bg-lake/10 text-lake transition group-hover:bg-lake group-hover:text-white">
+            <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>
+          </span>
+          <span class="text-sm font-medium transition group-hover:text-lake">Protection</span>
+        </a>
+        <a href="domaines.html#env" class="group flex items-center gap-3 p-3 transition hover:bg-mist">
+          <span class="grid h-10 w-10 shrink-0 place-items-center bg-lake/10 text-lake transition group-hover:bg-lake group-hover:text-white">
+            <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-9 5-14 15-14 0 10-5 15-14 15M5 19c2-5 5-8 9-10"/></svg>
+          </span>
+          <span class="text-sm font-medium transition group-hover:text-lake" data-en="Environment">Environnement</span>
+        </a>
+        <a href="domaines.html#form" class="group flex items-center gap-3 p-3 transition hover:bg-mist">
+          <span class="grid h-10 w-10 shrink-0 place-items-center bg-lake/10 text-lake transition group-hover:bg-lake group-hover:text-white">
+            <svg viewBox="0 0 24 24" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6l4 4M4 20l8-8M13 5l6 6-3 3-6-6z"/></svg>
+          </span>
+          <span class="text-sm font-medium transition group-hover:text-lake" data-en="Vocational training">Formation professionnelle</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- =======================================================================
+       CONTENU PRINCIPAL
+       ======================================================================= -->
+  <main id="main" class="transition-opacity duration-300">
+
+    <!-- ---------------------------------------------------------------------
+         SECTION 1 : HERO / BANNIÈRE D'ACCUEIL (#top)
+         --------------------------------------------------------------------- -->
+    <section id="top" class="relative overflow-hidden bg-deep">
+      <img id="hi" src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20800%20600%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22hsl%28215%2C45%25%2C26%25%29%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22hsl%28255%2C50%25%2C44%25%29%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22800%22%20height%3D%22600%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Ccircle%20cx%3D%22640%22%20cy%3D%22150%22%20r%3D%2270%22%20fill%3D%22%23E3A82B%22%20opacity%3D%22.85%22%2F%3E%3Cpath%20d%3D%22M60%20520c60-160%20180-160%20240%200M300%20520c60-160%20180-160%20240%200M540%20520c60-160%20160-160%20220%200%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%2210%22%20opacity%3D%22.35%22%2F%3E%3Cpath%20d%3D%22M0%20430h800%22%20stroke%3D%22%23fff%22%20stroke-width%3D%2214%22%20opacity%3D%22.3%22%2F%3E%3Cpath%20d%3D%22M0%20530h800v70H0z%22%20fill%3D%22%23000%22%20opacity%3D%22.18%22%2F%3E%3C%2Fsvg%3E" alt="" fetchpriority="high" class="absolute inset-0 h-full w-full scale-110 object-cover transition-transform duration-[9000ms] ease-out">
+      <div class="absolute inset-0 bg-gradient-to-r from-deep via-deep/80 to-deep/30"></div>
+
+      <div class="mx-auto max-w-7xl px-5 lg:px-8 relative grid gap-10 pb-40 pt-20 md:pt-28 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:pb-48 lg:pt-32">
+        <!-- Colonne gauche : Accroche principale & Boutons d'action -->
+        <div class="max-w-3xl text-white">
+          <p class="text-xs font-semibold uppercase tracking-wider text-ochre" data-en="African Organisation for Territorial Development">Organisation Africaine pour l’Aménagement des Territoires</p>
+          <h1 class="mt-5 font-serif text-4xl font-semibold leading-[1.08] sm:text-5xl lg:text-6xl" data-en="Fund projects that are ready to be carried out in eastern DR Congo">Financez des projets prêts à être mis en œuvre à l’Est de la RD Congo</h1>
+          <p class="mt-6 max-w-2xl text-lg leading-relaxed text-white/85" data-en="Since 1995, OAAT has delivered infrastructure, health, education and food-security projects with the UN, cooperation agencies, funds and NGOs. Six new projects are waiting for a partner.">Depuis 1995, l’OAAT réalise des projets d’infrastructures, de santé, d’éducation et de sécurité alimentaire avec l’ONU, des agences de coopération, des fonds et des ONG. Six nouveaux projets attendent un partenaire.</p>
+          <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+            <a class="bg-ochre px-7 py-4 text-center font-semibold text-deep transition hover:bg-white" href="#projets" data-en="See the projects to fund">Voir les projets à financer</a>
+            <a class="border border-white/50 px-7 py-4 text-center font-semibold text-white transition hover:bg-white hover:text-deep" href="mailto:oaatrdc2000@gmail.com?subject=Devenir%20partenaire%20de%20l%E2%80%99OAAT&amp;body=Bonjour%2C%0A%0ANous%20souhaitons%20%C3%A9tudier%20un%20partenariat%20avec%20l%E2%80%99OAAT.%0A%0AMerci%20d%E2%80%99avance%2C" data-href-fr="mailto:oaatrdc2000@gmail.com?subject=Devenir%20partenaire%20de%20l%E2%80%99OAAT&amp;body=Bonjour%2C%0A%0ANous%20souhaitons%20%C3%A9tudier%20un%20partenariat%20avec%20l%E2%80%99OAAT.%0A%0AMerci%20d%E2%80%99avance%2C" data-href-en="mailto:oaatrdc2000@gmail.com?subject=Become%20an%20OAAT%20partner&amp;body=Hello%2C%0A%0AWe%20would%20like%20to%20explore%20a%20partnership%20with%20OAAT.%0A%0AThank%20you%2C" data-en="Become a partner">Devenir partenaire</a>
+          </div>
+        </div>
+
+        <!-- Colonne droite : Encadré Projet phare -->
+        <div class="hidden self-end lg:block">
+          <div class="border border-white/25 bg-white/10 p-7 text-white backdrop-blur-md">
+            <p class="text-xs font-semibold uppercase tracking-wider text-ochre" data-en="Flagship project to fund">Projet phare à financer</p>
+            <p class="mt-3 font-serif text-2xl font-semibold leading-snug" data-en="Planning of eight territories">Aménagement des huit territoires</p>
+            <dl class="mt-5 grid grid-cols-2 gap-4 border-t border-white/20 pt-5 text-sm">
+              <div>
+                <dt class="text-white/60" data-en="Budget">Budget</dt>
+                <dd class="mt-1 text-lg font-semibold"><span data-n="450000000">450 000 000 </span> €</dd>
+              </div>
+              <div>
+                <dt class="text-white/60" data-en="Duration">Durée</dt>
+                <dd class="mt-1 text-lg font-semibold">5 ans</dd>
+              </div>
+            </dl>
+            <a href="projet-amenagement-huit-territoires.html" class="mt-6 inline-block font-semibold text-ochre underline-offset-4 hover:underline"><span data-en="See the project">Voir le projet</span> →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------------------------------------------------------------------
+         SECTION 2 : CHIFFRES CLÉS (COMPTEURS ANIMÉS)
+         --------------------------------------------------------------------- -->
+    <section aria-label="Chiffres clés" class="relative z-10 -mt-24 lg:-mt-28">
+      <div class="mx-auto max-w-7xl px-5 lg:px-8">
+        <div class="grid grid-cols-2 gap-px bg-line shadow-2xl shadow-deep/20 lg:grid-cols-4 [&>div]:bg-white" data-r>
+          <div class="px-5 py-6 md:px-8 md:py-8">
+            <p class="font-serif text-4xl font-semibold text-ink md:text-5xl"><span data-n="31">31</span></p>
+            <p class="mt-1 text-xs font-semibold uppercase tracking-wider text-ink/60" data-en="Years of action">Années d’action</p>
+          </div>
+          <div class="px-5 py-6 md:px-8 md:py-8">
+            <p class="font-serif text-4xl font-semibold text-ink md:text-5xl"><span data-n="29">29</span></p>
+            <p class="mt-1 text-xs font-semibold uppercase tracking-wider text-ink/60" data-en="Completed projects">Projets réalisés</p>
+          </div>
+          <div class="px-5 py-6 md:px-8 md:py-8">
+            <p class="font-serif text-4xl font-semibold text-ink md:text-5xl"><span data-n="9">9</span></p>
+            <p class="mt-1 text-xs font-semibold uppercase tracking-wider text-ink/60" data-en="Areas of intervention">Domaines d’intervention</p>
+          </div>
+          <div class="px-5 py-6 md:px-8 md:py-8">
+            <p class="font-serif text-4xl font-semibold text-ink md:text-5xl"><span data-n="6">6</span></p>
+            <p class="mt-1 text-xs font-semibold uppercase tracking-wider text-ink/60" data-en="Projects ready to fund">Projets prêts à financer</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------------------------------------------------------------------
+         SECTION 3 : PARTENAIRES (BANDEROLE DÉFILANTE / MARQUEE) (#partenaires)
+         --------------------------------------------------------------------- -->
+    <section id="partenaires" aria-labelledby="t-par" class="pb-6 pt-16 md:pt-20">
+      <div class="mx-auto max-w-7xl px-5 lg:px-8">
+        <div class="flex flex-wrap items-center justify-between gap-4" data-r>
+          <h2 class="font-serif text-2xl font-semibold text-ink" data-en="They have delivered projects with us" id="t-par">Ils ont réalisé des projets avec nous</h2>
+          <a href="partenaires.html" class="text-sm font-semibold text-lake bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_2px] bg-[position:0_100%] bg-no-repeat pb-0.5 transition-[background-size] duration-300 hover:bg-[length:100%_2px]"><span data-en="All partners">Tous les partenaires</span> →</a>
+        </div>
+      </div>
+
+      <!-- Ruban défilant infini des logos partenaires -->
+      <div class="mt-8 overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_6%,#000_94%,transparent)]">
+        <div class="flex w-max animate-marq hover:[animation-play-state:paused] motion-reduce:animate-none">
+          <!-- Série 1 -->
+          <div class="flex shrink-0 gap-8 pr-8">
+            <div class="flex w-28 shrink-0 flex-col items-center gap-2 text-center">
+              <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22hsl%28207%2C40%25%2C32%25%29%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2238%22%20fill%3D%22%23fff%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%3EBETI%3C%2Ftext%3E%3C%2Fsvg%3E" alt="" loading="lazy" class="h-12 w-12 object-contain">
+              <span class="text-xs font-semibold text-ink/70">BETING</span>
+            </div>
+            <div class="flex w-28 shrink-0 flex-col items-center gap-2 text-center">
+              <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22hsl%28114%2C40%25%2C32%25%29%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2238%22%20fill%3D%22%23fff%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%3EPAM%3C%2Ftext%3E%3C%2Fsvg%3E" alt="" loading="lazy" class="h-12 w-12 object-contain">
+              <span class="text-xs font-semibold text-ink/70" data-en="WFP">PAM</span>
+            </div>
+            <div class="flex w-28 shrink-0 flex-col items-center gap-2 text-center">
+              <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22hsl%2817%2C40%25%2C32%25%29%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2238%22%20fill%3D%22%23fff%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%3EPNUD%3C%2Ftext%3E%3C%2Fsvg%3E" alt="" loading="lazy" class="h-12 w-12 object-contain">
+              <span class="text-xs font-semibold text-ink/70" data-en="UNDP">PNUD</span>
+            </div>
+            <div class="flex w-28 shrink-0 flex-col items-center gap-2 text-center">
+              <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22hsl%28349%2C40%25%2C32%25%29%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2238%22%20fill%3D%22%23fff%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%3EAVSI%3C%2Ftext%3E%3C%2Fsvg%3E" alt="" loading="lazy" class="h-12 w-12 object-contain">
+              <span class="text-xs font-semibold text-ink/70">AVSI</span>
+            </div>
+            <div class="flex w-28 shrink-0 flex-col items-center gap-2 text-center">
+              <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22hsl%28309%2C40%25%2C32%25%29%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2238%22%20fill%3D%22%23fff%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%3EBLD%3C%2Ftext%3E%3C%2Fsvg%3E" alt="" loading="lazy" class="h-12 w-12 object-contain">
+              <span class="text-xs font-semibold text-ink/70">BDOM / Louvain Développement</span>
+            </div>
+            <div class="flex w-28 shrink-0 flex-col items-center gap-2 text-center">
+              <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22hsl%28207%2C40%25%2C32%25%29%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2238%22%20fill%3D%22%23fff%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%3ECOMR%3C%2Ftext%3E%3C%2Fsvg%3E" alt="" loading="lazy" class="h-12 w-12 object-contain">
+              <span class="text-xs font-semibold text-ink/70">COMREC</span>
+            </div>
+            <div class="flex w-28 shrink-0 flex-col items-center gap-2 text-center">
+              <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22hsl%28214%2C40%25%2C32%25%29%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2238%22%20fill%3D%22%23fff%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%3EUNIC%3C%2Ftext%3E%3C%2Fsvg%3E" alt="" loading="lazy" class="h-12 w-12 object-contain">
+              <span class="text-xs font-semibold text-ink/70">UNICEF</span>
+            </div>
+            <div class="flex w-28 shrink-0 flex-col items-center gap-2 text-center">
+              <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22hsl%2898%2C40%25%2C32%25%29%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2238%22%20fill%3D%22%23fff%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%3EUSAI%3C%2Ftext%3E%3C%2Fsvg%3E" alt="" loading="lazy" class="h-12 w-12 object-contain">
+              <span class="text-xs font-semibold text-ink/70">USAID</span>
+            </div>
+            <div class="flex w-28 shrink-0 flex-col items-center gap-2 text-center">
+              <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22hsl%2830%2C40%25%2C32%25%29%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2238%22%20fill%3D%22%23fff%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%3EAAP%3C%2Ftext%3E%3C%2Fsvg%3E" alt="" loading="lazy" class="h-12 w-12 object-contain">
+              <span class="text-xs font-semibold text-ink/70">AAP</span>
+            </div>
+            <div class="flex w-28 shrink-0 flex-col items-center gap-2 text-center">
+              <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22hsl%28342%2C40%25%2C32%25%29%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2238%22%20fill%3D%22%23fff%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%3EBCZS%3C%2Ftext%3E%3C%2Fsvg%3E" alt="" loading="lazy" class="h-12 w-12 object-contain">
+              <span class="text-xs font-semibold text-ink/70">BCZS</span>
+            </div>
+            <div class="flex w-28 shrink-0 flex-col items-center gap-2 text-center">
+              <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22hsl%28132%2C40%25%2C32%25%29%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2238%22%20fill%3D%22%23fff%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%3ECECI%3C%2Ftext%3E%3C%2Fsvg%3E" alt="" loading="lazy" class="h-12 w-12 object-contain">
+              <span class="text-xs font-semibold text-ink/70">CECI</span>
+            </div>
+            <div class="flex w-28 shrink-0 flex-col items-center gap-2 text-center">
+              <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22hsl%28237%2C40%25%2C32%25%29%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2238%22%20fill%3D%22%23fff%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%3ECOPA%3C%2Ftext%3E%3C%2Fsvg%3E" alt="" loading="lazy" class="h-12 w-12 object-contain">
+              <span class="text-xs font-semibold text-ink/70">COPA</span>
+            </div>
+            <div class="flex w-28 shrink-0 flex-col items-center gap-2 text-center">
+              <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22hsl%28207%2C40%25%2C32%25%29%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2238%22%20fill%3D%22%23fff%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%3EBETI%3C%2Ftext%3E%3C%2Fsvg%3E" alt="" loading="lazy" class="h-12 w-12 object-contain">
+              <span class="text-xs font-semibold text-ink/70">BETING</span>
+            </div>
+            <div class="flex w-28 shrink-0 flex-col items-center gap-2 text-center">
+              <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22hsl%28114%2C40%25%2C32%25%29%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2238%22%20fill%3D%22%23fff%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%3EPAM%3C%2Ftext%3E%3C%2Fsvg%3E" alt="" loading="lazy" class="h-12 w-12 object-contain">
+              <span class="text-xs font-semibold text-ink/70" data-en="WFP">PAM</span>
+            </div>
+            <div class="flex w-28 shrink-0 flex-col items-center gap-2 text-center">
+              <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22hsl%2817%2C40%25%2C32%25%29%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2238%22%20fill%3D%22%23fff%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%3EPNUD%3C%2Ftext%3E%3C%2Fsvg%3E" alt="" loading="lazy" class="h-12 w-12 object-contain">
+              <span class="text-xs font-semibold text-ink/70" data-en="UNDP">PNUD</span>
+            </div>
+            <div class="flex w-28 shrink-0 flex-col items-center gap-2 text-center">
+              <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22hsl%28349%2C40%25%2C32%25%29%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2238%22%20fill%3D%22%23fff%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%3EAVSI%3C%2Ftext%3E%3C%2Fsvg%3E" alt="" loading="lazy" class="h-12 w-12 object-contain">
+              <span class="text-xs font-semibold text-ink/70">AVSI</span>
+            </div>
+            <div class="flex w-28 shrink-0 flex-col items-center gap-2 text-center">
+              <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22hsl%28309%2C40%25%2C32%25%29%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2238%22%20fill%3D%22%23fff%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%3EBLD%3C%2Ftext%3E%3C%2Fsvg%3E" alt="" loading="lazy" class="h-12 w-12 object-contain">
+              <span class="text-xs font-semibold text-ink/70">BDOM / Louvain Développement</span>
+            </div>
+            <div class="flex w-28 shrink-0 flex-col items-center gap-2 text-center">
+              <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22hsl%28207%2C40%25%2C32%25%29%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2238%22%20fill%3D%22%23fff%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%3ECOMR%3C%2Ftext%3E%3C%2Fsvg%3E" alt="" loading="lazy" class="h-12 w-12 object-contain">
+              <span class="text-xs font-semibold text-ink/70">COMREC</span>
+            </div>
+            <div class="flex w-28 shrink-0 flex-col items-center gap-2 text-center">
+              <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22hsl%28214%2C40%25%2C32%25%29%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2238%22%20fill%3D%22%23fff%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%3EUNIC%3C%2Ftext%3E%3C%2Fsvg%3E" alt="" loading="lazy" class="h-12 w-12 object-contain">
+              <span class="text-xs font-semibold text-ink/70">UNICEF</span>
+            </div>
+            <div class="flex w-28 shrink-0 flex-col items-center gap-2 text-center">
+              <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22hsl%2898%2C40%25%2C32%25%29%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2238%22%20fill%3D%22%23fff%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%3EUSAI%3C%2Ftext%3E%3C%2Fsvg%3E" alt="" loading="lazy" class="h-12 w-12 object-contain">
+              <span class="text-xs font-semibold text-ink/70">USAID</span>
+            </div>
+            <div class="flex w-28 shrink-0 flex-col items-center gap-2 text-center">
+              <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22hsl%2830%2C40%25%2C32%25%29%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2238%22%20fill%3D%22%23fff%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%3EAAP%3C%2Ftext%3E%3C%2Fsvg%3E" alt="" loading="lazy" class="h-12 w-12 object-contain">
+              <span class="text-xs font-semibold text-ink/70">AAP</span>
+            </div>
+            <div class="flex w-28 shrink-0 flex-col items-center gap-2 text-center">
+              <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22hsl%28342%2C40%25%2C32%25%29%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2238%22%20fill%3D%22%23fff%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%3EBCZS%3C%2Ftext%3E%3C%2Fsvg%3E" alt="" loading="lazy" class="h-12 w-12 object-contain">
+              <span class="text-xs font-semibold text-ink/70">BCZS</span>
+            </div>
+            <div class="flex w-28 shrink-0 flex-col items-center gap-2 text-center">
+              <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22hsl%28132%2C40%25%2C32%25%29%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2238%22%20fill%3D%22%23fff%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%3ECECI%3C%2Ftext%3E%3C%2Fsvg%3E" alt="" loading="lazy" class="h-12 w-12 object-contain">
+              <span class="text-xs font-semibold text-ink/70">CECI</span>
+            </div>
+            <div class="flex w-28 shrink-0 flex-col items-center gap-2 text-center">
+              <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22hsl%28237%2C40%25%2C32%25%29%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2238%22%20fill%3D%22%23fff%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%3ECOPA%3C%2Ftext%3E%3C%2Fsvg%3E" alt="" loading="lazy" class="h-12 w-12 object-contain">
+              <span class="text-xs font-semibold text-ink/70">COPA</span>
+            </div>
+          </div>
+
+          <!-- Série 2 (Duplicata pour boucle infinie) -->
+          <div class="flex shrink-0 gap-8 pr-8" aria-hidden="true">
+            <div class="flex w-28 shrink-0 flex-col items-center gap-2 text-center">
+              <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22hsl%28207%2C40%25%2C32%25%29%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2238%22%20fill%3D%22%23fff%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%3EBETI%3C%2Ftext%3E%3C%2Fsvg%3E" alt="" loading="lazy" class="h-12 w-12 object-contain">
+              <span class="text-xs font-semibold text-ink/70">BETING</span>
+            </div>
+            <div class="flex w-28 shrink-0 flex-col items-center gap-2 text-center">
+              <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22hsl%28114%2C40%25%2C32%25%29%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2238%22%20fill%3D%22%23fff%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%3EPAM%3C%2Ftext%3E%3C%2Fsvg%3E" alt="" loading="lazy" class="h-12 w-12 object-contain">
+              <span class="text-xs font-semibold text-ink/70" data-en="WFP">PAM</span>
+            </div>
+            <div class="flex w-28 shrink-0 flex-col items-center gap-2 text-center">
+              <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22hsl%2817%2C40%25%2C32%25%29%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2238%22%20fill%3D%22%23fff%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%3EPNUD%3C%2Ftext%3E%3C%2Fsvg%3E" alt="" loading="lazy" class="h-12 w-12 object-contain">
+              <span class="text-xs font-semibold text-ink/70" data-en="UNDP">PNUD</span>
+            </div>
+            <div class="flex w-28 shrink-0 flex-col items-center gap-2 text-center">
+              <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22hsl%28349%2C40%25%2C32%25%29%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2238%22%20fill%3D%22%23fff%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%3EAVSI%3C%2Ftext%3E%3C%2Fsvg%3E" alt="" loading="lazy" class="h-12 w-12 object-contain">
+              <span class="text-xs font-semibold text-ink/70">AVSI</span>
+            </div>
+            <div class="flex w-28 shrink-0 flex-col items-center gap-2 text-center">
+              <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22hsl%28309%2C40%25%2C32%25%29%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2238%22%20fill%3D%22%23fff%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%3EBLD%3C%2Ftext%3E%3C%2Fsvg%3E" alt="" loading="lazy" class="h-12 w-12 object-contain">
+              <span class="text-xs font-semibold text-ink/70">BDOM / Louvain Développement</span>
+            </div>
+            <div class="flex w-28 shrink-0 flex-col items-center gap-2 text-center">
+              <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22hsl%28207%2C40%25%2C32%25%29%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2238%22%20fill%3D%22%23fff%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%3ECOMR%3C%2Ftext%3E%3C%2Fsvg%3E" alt="" loading="lazy" class="h-12 w-12 object-contain">
+              <span class="text-xs font-semibold text-ink/70">COMREC</span>
+            </div>
+            <div class="flex w-28 shrink-0 flex-col items-center gap-2 text-center">
+              <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22hsl%28214%2C40%25%2C32%25%29%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2238%22%20fill%3D%22%23fff%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%3EUNIC%3C%2Ftext%3E%3C%2Fsvg%3E" alt="" loading="lazy" class="h-12 w-12 object-contain">
+              <span class="text-xs font-semibold text-ink/70">UNICEF</span>
+            </div>
+            <div class="flex w-28 shrink-0 flex-col items-center gap-2 text-center">
+              <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22hsl%2898%2C40%25%2C32%25%29%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2238%22%20fill%3D%22%23fff%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%3EUSAI%3C%2Ftext%3E%3C%2Fsvg%3E" alt="" loading="lazy" class="h-12 w-12 object-contain">
+              <span class="text-xs font-semibold text-ink/70">USAID</span>
+            </div>
+            <div class="flex w-28 shrink-0 flex-col items-center gap-2 text-center">
+              <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22hsl%2830%2C40%25%2C32%25%29%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2238%22%20fill%3D%22%23fff%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%3EAAP%3C%2Ftext%3E%3C%2Fsvg%3E" alt="" loading="lazy" class="h-12 w-12 object-contain">
+              <span class="text-xs font-semibold text-ink/70">AAP</span>
+            </div>
+            <div class="flex w-28 shrink-0 flex-col items-center gap-2 text-center">
+              <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22hsl%28342%2C40%25%2C32%25%29%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2238%22%20fill%3D%22%23fff%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%3EBCZS%3C%2Ftext%3E%3C%2Fsvg%3E" alt="" loading="lazy" class="h-12 w-12 object-contain">
+              <span class="text-xs font-semibold text-ink/70">BCZS</span>
+            </div>
+            <div class="flex w-28 shrink-0 flex-col items-center gap-2 text-center">
+              <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22hsl%28132%2C40%25%2C32%25%29%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2238%22%20fill%3D%22%23fff%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%3ECECI%3C%2Ftext%3E%3C%2Fsvg%3E" alt="" loading="lazy" class="h-12 w-12 object-contain">
+              <span class="text-xs font-semibold text-ink/70">CECI</span>
+            </div>
+            <div class="flex w-28 shrink-0 flex-col items-center gap-2 text-center">
+              <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22hsl%28237%2C40%25%2C32%25%29%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2238%22%20fill%3D%22%23fff%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%3ECOPA%3C%2Ftext%3E%3C%2Fsvg%3E" alt="" loading="lazy" class="h-12 w-12 object-contain">
+              <span class="text-xs font-semibold text-ink/70">COPA</span>
+            </div>
+            <div class="flex w-28 shrink-0 flex-col items-center gap-2 text-center">
+              <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22hsl%28207%2C40%25%2C32%25%29%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2238%22%20fill%3D%22%23fff%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%3EBETI%3C%2Ftext%3E%3C%2Fsvg%3E" alt="" loading="lazy" class="h-12 w-12 object-contain">
+              <span class="text-xs font-semibold text-ink/70">BETING</span>
+            </div>
+            <div class="flex w-28 shrink-0 flex-col items-center gap-2 text-center">
+              <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22hsl%28114%2C40%25%2C32%25%29%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2238%22%20fill%3D%22%23fff%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%3EPAM%3C%2Ftext%3E%3C%2Fsvg%3E" alt="" loading="lazy" class="h-12 w-12 object-contain">
+              <span class="text-xs font-semibold text-ink/70" data-en="WFP">PAM</span>
+            </div>
+            <div class="flex w-28 shrink-0 flex-col items-center gap-2 text-center">
+              <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22hsl%2817%2C40%25%2C32%25%29%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2238%22%20fill%3D%22%23fff%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%3EPNUD%3C%2Ftext%3E%3C%2Fsvg%3E" alt="" loading="lazy" class="h-12 w-12 object-contain">
+              <span class="text-xs font-semibold text-ink/70" data-en="UNDP">PNUD</span>
+            </div>
+            <div class="flex w-28 shrink-0 flex-col items-center gap-2 text-center">
+              <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22hsl%28349%2C40%25%2C32%25%29%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2238%22%20fill%3D%22%23fff%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%3EAVSI%3C%2Ftext%3E%3C%2Fsvg%3E" alt="" loading="lazy" class="h-12 w-12 object-contain">
+              <span class="text-xs font-semibold text-ink/70">AVSI</span>
+            </div>
+            <div class="flex w-28 shrink-0 flex-col items-center gap-2 text-center">
+              <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22hsl%28309%2C40%25%2C32%25%29%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2238%22%20fill%3D%22%23fff%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%3EBLD%3C%2Ftext%3E%3C%2Fsvg%3E" alt="" loading="lazy" class="h-12 w-12 object-contain">
+              <span class="text-xs font-semibold text-ink/70">BDOM / Louvain Développement</span>
+            </div>
+            <div class="flex w-28 shrink-0 flex-col items-center gap-2 text-center">
+              <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22hsl%28207%2C40%25%2C32%25%29%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2238%22%20fill%3D%22%23fff%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%3ECOMR%3C%2Ftext%3E%3C%2Fsvg%3E" alt="" loading="lazy" class="h-12 w-12 object-contain">
+              <span class="text-xs font-semibold text-ink/70">COMREC</span>
+            </div>
+            <div class="flex w-28 shrink-0 flex-col items-center gap-2 text-center">
+              <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22hsl%28214%2C40%25%2C32%25%29%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2238%22%20fill%3D%22%23fff%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%3EUNIC%3C%2Ftext%3E%3C%2Fsvg%3E" alt="" loading="lazy" class="h-12 w-12 object-contain">
+              <span class="text-xs font-semibold text-ink/70">UNICEF</span>
+            </div>
+            <div class="flex w-28 shrink-0 flex-col items-center gap-2 text-center">
+              <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22hsl%2898%2C40%25%2C32%25%29%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2238%22%20fill%3D%22%23fff%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%3EUSAI%3C%2Ftext%3E%3C%2Fsvg%3E" alt="" loading="lazy" class="h-12 w-12 object-contain">
+              <span class="text-xs font-semibold text-ink/70">USAID</span>
+            </div>
+            <div class="flex w-28 shrink-0 flex-col items-center gap-2 text-center">
+              <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22hsl%2830%2C40%25%2C32%25%29%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2238%22%20fill%3D%22%23fff%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%3EAAP%3C%2Ftext%3E%3C%2Fsvg%3E" alt="" loading="lazy" class="h-12 w-12 object-contain">
+              <span class="text-xs font-semibold text-ink/70">AAP</span>
+            </div>
+            <div class="flex w-28 shrink-0 flex-col items-center gap-2 text-center">
+              <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22hsl%28342%2C40%25%2C32%25%29%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2238%22%20fill%3D%22%23fff%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%3EBCZS%3C%2Ftext%3E%3C%2Fsvg%3E" alt="" loading="lazy" class="h-12 w-12 object-contain">
+              <span class="text-xs font-semibold text-ink/70">BCZS</span>
+            </div>
+            <div class="flex w-28 shrink-0 flex-col items-center gap-2 text-center">
+              <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22hsl%28132%2C40%25%2C32%25%29%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2238%22%20fill%3D%22%23fff%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%3ECECI%3C%2Ftext%3E%3C%2Fsvg%3E" alt="" loading="lazy" class="h-12 w-12 object-contain">
+              <span class="text-xs font-semibold text-ink/70">CECI</span>
+            </div>
+            <div class="flex w-28 shrink-0 flex-col items-center gap-2 text-center">
+              <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20fill%3D%22hsl%28237%2C40%25%2C32%25%29%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2238%22%20fill%3D%22%23fff%22%20font-family%3D%22sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%3ECOPA%3C%2Ftext%3E%3C%2Fsvg%3E" alt="" loading="lazy" class="h-12 w-12 object-contain">
+              <span class="text-xs font-semibold text-ink/70">COPA</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------------------------------------------------------------------
+         SECTION 4 : POURQUOI S'ASSOCIER AVEC L'OAAT (#pourquoi)
+         --------------------------------------------------------------------- -->
+    <section id="pourquoi" aria-labelledby="t-why" class="py-16 md:py-24">
+      <div class="mx-auto max-w-7xl px-5 lg:px-8 grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)] lg:gap-20">
+        <!-- Colonne gauche : Titre sticky -->
+        <div data-r class="lg:sticky lg:top-32 lg:self-start">
+          <p class="text-xs font-semibold uppercase tracking-wider text-lake" data-en="Why partner with us">Pourquoi s’associer</p>
+          <h2 class="mt-3 font-serif text-3xl font-semibold leading-tight md:text-5xl text-ink" data-en="A reliable partner, rooted on the ground" id="t-why">Un partenaire fiable, ancré sur le terrain</h2>
+          <p class="mt-5 text-[17px] leading-relaxed text-ink/75" data-en="Thirty years in South Kivu and a recognised organisation: reasons to invest with confidence.">Trente ans de présence au Sud-Kivu et une organisation reconnue : de quoi investir avec confiance.</p>
+        </div>
+
+        <!-- Colonne droite : Grille des 4 arguments -->
+        <div class="grid gap-x-10 gap-y-10 sm:grid-cols-2">
+          <!-- Argument 1 : Reconnaissance officielle -->
+          <div class="border-t border-line pt-6" data-r>
+            <span class="text-lake">
+              <svg viewBox="0 0 24 24" class="h-6 w-6 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>
+                <path d="M9 12l2 2 4-4"/>
+              </svg>
+            </span>
+            <h3 class="mt-4 font-serif text-xl font-semibold text-ink" data-en="Officially recognised">Reconnue officiellement</h3>
+            <p class="mt-2 leading-relaxed text-ink/70" data-en="Six judicial and administrative documents issued between 2004 and 2013, including a registration certificate and an accreditation.">Six pièces judiciaires et administratives délivrées entre 2004 et 2013, dont un certificat d’enregistrement et un agrément.</p>
+            <a href="organisation.html#reconnaissance" class="mt-3 inline-block text-sm font-semibold text-lake bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_2px] bg-[position:0_100%] bg-no-repeat pb-0.5 transition-[background-size] duration-300 hover:bg-[length:100%_2px]"><span data-en="See the recognition">Voir la reconnaissance</span> →</a>
+          </div>
+
+          <!-- Argument 2 : Expérience éprouvée -->
+          <div class="border-t border-line pt-6" data-r>
+            <span class="text-lake">
+              <svg viewBox="0 0 24 24" class="h-6 w-6 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>
+              </svg>
+            </span>
+            <h3 class="mt-4 font-serif text-xl font-semibold text-ink" data-en="Proven experience">Une expérience éprouvée</h3>
+            <p class="mt-2 leading-relaxed text-ink/70" data-en="29 projects completed between 1994 and 2024: roads, bridges, schools, health centres, drinking water.">29 projets réalisés entre 1994 et 2024 : routes, ponts, écoles, centres de santé, eau potable.</p>
+            <a href="projets.html" class="mt-3 inline-block text-sm font-semibold text-lake bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_2px] bg-[position:0_100%] bg-no-repeat pb-0.5 transition-[background-size] duration-300 hover:bg-[length:100%_2px]"><span data-en="See the achievements">Voir les réalisations</span> →</a>
+          </div>
+
+          <!-- Argument 3 : Partenaires de premier plan -->
+          <div class="border-t border-line pt-6" data-r>
+            <span class="text-lake">
+              <svg viewBox="0 0 24 24" class="h-6 w-6 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="9" cy="8" r="3"/>
+                <circle cx="17" cy="9" r="2.5"/>
+                <path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M15 15c3 0 6 1.5 6 5"/>
+              </svg>
+            </span>
+            <h3 class="mt-4 font-serif text-xl font-semibold text-ink" data-en="Leading partners">Des partenaires de premier plan</h3>
+            <p class="mt-2 leading-relaxed text-ink/70" data-en="United Nations agencies, cooperation agencies, funds and NGOs have already funded or delivered projects with OAAT.">Agences des Nations Unies, agences de coopération, fonds et ONG ont déjà financé ou mis en œuvre des projets avec l’OAAT.</p>
+            <a href="partenaires.html" class="mt-3 inline-block text-sm font-semibold text-lake bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_2px] bg-[position:0_100%] bg-no-repeat pb-0.5 transition-[background-size] duration-300 hover:bg-[length:100%_2px]"><span data-en="See the partners">Voir les partenaires</span> →</a>
+          </div>
+
+          <!-- Argument 4 : Ancrage local -->
+          <div class="border-t border-line pt-6" data-r>
+            <span class="text-lake">
+              <svg viewBox="0 0 24 24" class="h-6 w-6 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 21s-7-6-7-11a7 7 0 0114 0c0 5-7 11-7 11z"/>
+                <circle cx="12" cy="10" r="2.5"/>
+              </svg>
+            </span>
+            <h3 class="mt-4 font-serif text-xl font-semibold text-ink" data-en="Local roots">Un ancrage local</h3>
+            <p class="mt-2 leading-relaxed text-ink/70" data-en="Head office in Nyangezi (Walungu), office in Bukavu: an organisation that knows the ground and the communities.">Siège à Nyangezi (Walungu), bureau à Bukavu : une équipe qui connaît le terrain et les communautés.</p>
+            <a href="organisation.html" class="mt-3 inline-block text-sm font-semibold text-lake bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_2px] bg-[position:0_100%] bg-no-repeat pb-0.5 transition-[background-size] duration-300 hover:bg-[length:100%_2px]"><span data-en="Discover the organisation">Découvrir l’organisation</span> →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------------------------------------------------------------------
+         SECTION 5 : OPPORTUNITÉS DE FINANCEMENT (6 PROJETS PRÊTS) (#projets)
+         --------------------------------------------------------------------- -->
+    <section id="projets" aria-labelledby="t-prj" class="scroll-mt-24 bg-mist py-16 md:py-24">
+      <div class="mx-auto max-w-7xl px-5 lg:px-8">
+        <!-- En-tête de section -->
+        <div class="flex flex-wrap items-end justify-between gap-6" data-r>
+          <div class="max-w-3xl">
+            <p class="text-xs font-semibold uppercase tracking-wider text-lake" data-en="Funding opportunities">Opportunités de financement</p>
+            <h2 class="mt-3 font-serif text-3xl font-semibold leading-tight md:text-5xl text-ink" data-en="Six projects ready to be funded" id="t-prj">Six projets prêts à être financés</h2>
+            <p class="mt-4 text-[17px] leading-relaxed text-ink/75" data-en="Each project is presented with its objective, budget, duration and targeted beneficiaries.">Chaque projet est présenté avec son objectif, son budget, sa durée et le nombre de bénéficiaires visés.</p>
+          </div>
+          <a href="projets.html" class="text-sm font-semibold text-lake bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_2px] bg-[position:0_100%] bg-no-repeat pb-0.5 transition-[background-size] duration-300 hover:bg-[length:100%_2px]"><span data-en="All projects">Tous les projets</span> →</a>
+        </div>
+
+        <!-- Carte Projet Phare -->
+        <div class="mt-10">
+          <div class="grid overflow-hidden bg-deep text-white lg:grid-cols-2" data-r>
+            <div class="relative min-h-[16rem]">
+              <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20800%20600%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22hsl%28200%2C45%25%2C26%25%29%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22hsl%28240%2C50%25%2C44%25%29%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22800%22%20height%3D%22600%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Ccircle%20cx%3D%22640%22%20cy%3D%22150%22%20r%3D%2270%22%20fill%3D%22%23E3A82B%22%20opacity%3D%22.85%22%2F%3E%3Cg%20fill%3D%22%23fff%22%3E%3Crect%20x%3D%2270%22%20y%3D%22300%22%20width%3D%22130%22%20height%3D%22230%22%20opacity%3D%22.16%22%2F%3E%3Crect%20x%3D%22220%22%20y%3D%22230%22%20width%3D%22150%22%20height%3D%22300%22%20opacity%3D%22.22%22%2F%3E%3Crect%20x%3D%22390%22%20y%3D%22330%22%20width%3D%22110%22%20height%3D%22200%22%20opacity%3D%22.14%22%2F%3E%3Crect%20x%3D%22520%22%20y%3D%22270%22%20width%3D%22180%22%20height%3D%22260%22%20opacity%3D%22.2%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M0%20530h800v70H0z%22%20fill%3D%22%23000%22%20opacity%3D%22.18%22%2F%3E%3C%2Fsvg%3E" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover">
+              <span class="absolute left-5 top-5 bg-ochre px-3 py-1 text-xs font-bold uppercase tracking-wider text-deep" data-en="Flagship project">Projet phare</span>
+            </div>
+            <div class="p-7 md:p-10">
+              <h3 class="font-serif text-3xl font-semibold leading-tight" data-en="Planning of eight territories">Aménagement des huit territoires</h3>
+              <p class="mt-4 text-[17px] leading-relaxed text-white/80" data-en="Relaunch of works: rehabilitation of farm-access roads, construction of a hydroelectric dam and a photovoltaic dam, micro hydropower plants and trade-training centres in the eight territories.">Relance des travaux : réhabilitation des routes de desserte agricole, construction d’un barrage hydro-électrique et d’un barrage photovoltaïque, de micro-centrales hydro-électriques et de centres d’apprentissage de métiers dans les huit territoires.</p>
+              <dl class="mt-6 grid gap-x-8 sm:grid-cols-2">
+                <div class="border-t border-white/15 py-3">
+                  <dt class="text-xs font-semibold uppercase tracking-wider text-white/60"><span data-en="Total budget">Budget global</span></dt>
+                  <dd class="mt-1 text-lg font-semibold"><span data-n="450000000">450 000 000 </span> €</dd>
+                </div>
+                <div class="border-t border-white/15 py-3">
+                  <dt class="text-xs font-semibold uppercase tracking-wider text-white/60"><span data-en="Duration">Durée</span></dt>
+                  <dd class="mt-1 text-lg font-semibold">5 ans</dd>
+                </div>
+                <div class="border-t border-white/15 py-3">
+                  <dt class="text-xs font-semibold uppercase tracking-wider text-white/60"><span data-en="Beneficiaries">Bénéficiaires</span></dt>
+                  <dd class="mt-1 text-lg font-semibold"><span data-n="6349200">6 349 200 </span> habitants</dd>
+                </div>
+                <div class="border-t border-white/15 py-3">
+                  <dt class="text-xs font-semibold uppercase tracking-wider text-white/60"><span data-en="Identified donors">Bailleurs identifiés</span></dt>
+                  <dd class="mt-1 text-lg font-semibold">IPBS, NAMA Facility</dd>
+                </div>
+              </dl>
+              <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+                <a class="bg-ochre px-7 py-4 text-center font-semibold text-deep transition hover:bg-white" href="projet-amenagement-huit-territoires.html" data-en="See the project">Voir le projet</a>
+                <a class="border border-white/50 px-7 py-4 text-center font-semibold text-white transition hover:bg-white hover:text-deep" href="mailto:oaatrdc2000@gmail.com?subject=Soutien%20au%20projet%20%3A%20Am%C3%A9nagement%20des%20huit%20territoires&amp;body=Bonjour%2C%0A%0ANous%20souhaitons%20%C3%A9changer%20sur%20un%20soutien%20%C3%A0%20ce%20projet.%0A%0AMerci%20d%E2%80%99avance%2C" data-href-fr="mailto:oaatrdc2000@gmail.com?subject=Soutien%20au%20projet%20%3A%20Am%C3%A9nagement%20des%20huit%20territoires&amp;body=Bonjour%2C%0A%0ANous%20souhaitons%20%C3%A9changer%20sur%20un%20soutien%20%C3%A0%20ce%20projet.%0A%0AMerci%20d%E2%80%99avance%2C" data-href-en="mailto:oaatrdc2000@gmail.com?subject=Support%20for%20the%20project%3A%20Planning%20of%20eight%20territories&amp;body=Hello%2C%0A%0AWe%20would%20like%20to%20discuss%20supporting%20this%20project.%0A%0AThank%20you%2C" data-en="Support this project">Soutenir ce projet</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- En-tête du tableau des autres projets (Desktop) -->
+        <div class="mt-10 hidden grid-cols-[minmax(0,2.2fr)_1fr_.7fr_1.2fr_auto] gap-x-6 px-4 pb-3 text-xs font-semibold uppercase tracking-wider text-ink/55 md:grid">
+          <span data-en="Other projects">Autres projets</span>
+          <span>Budget</span>
+          <span data-en="Duration">Durée</span>
+          <span data-en="Beneficiaries">Bénéficiaires</span>
+          <span></span>
+        </div>
+
+        <!-- Liste des autres projets -->
+        <div class="mt-6 border-b border-line md:mt-0">
+          <!-- Projet 31 -->
+          <a href="projets.html#p31" class="group grid items-center gap-x-6 gap-y-3 border-t border-line px-1 py-5 transition hover:bg-mist md:grid-cols-[minmax(0,2.2fr)_1fr_.7fr_1.2fr_auto] md:px-4" data-r>
+            <div class="min-w-0">
+              <p class="text-xs font-semibold uppercase tracking-wider text-lake" data-en="Food security">Sécurité alimentaire</p>
+              <h3 class="mt-1 font-serif text-lg font-semibold leading-snug text-ink transition group-hover:text-lake" data-en="Nyamubanda marsh drainage, Walungu">Drainage du marais de Nyamubanda, Walungu</h3>
+            </div>
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-wider text-ink/50 md:hidden"><span>Budget</span></p>
+              <p class="font-semibold text-ink"><span data-n="541591">541 591 </span> USD</p>
+            </div>
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-wider text-ink/50 md:hidden"><span data-en="Duration">Durée</span></p>
+              <p class="font-semibold text-ink">6 mois</p>
+            </div>
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-wider text-ink/50 md:hidden"><span data-en="Beneficiaries">Bénéficiaires</span></p>
+              <p class="font-semibold text-ink"><span data-n="3000">3 000 </span> ménages</p>
+            </div>
+            <span class="hidden text-lake transition group-hover:translate-x-1 md:block" aria-hidden="true">→</span>
+          </a>
+
+          <!-- Projet 32 -->
+          <a href="projets.html#p32" class="group grid items-center gap-x-6 gap-y-3 border-t border-line px-1 py-5 transition hover:bg-mist md:grid-cols-[minmax(0,2.2fr)_1fr_.7fr_1.2fr_auto] md:px-4" data-r>
+            <div class="min-w-0">
+              <p class="text-xs font-semibold uppercase tracking-wider text-lake" data-en="Food security">Sécurité alimentaire</p>
+              <h3 class="mt-1 font-serif text-lg font-semibold leading-snug text-ink transition group-hover:text-lake" data-en="Agricultural production recovery in Fizi">Relance de la production agricole à Fizi</h3>
+            </div>
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-wider text-ink/50 md:hidden"><span>Budget</span></p>
+              <p class="font-semibold text-ink"><span data-n="365240">365 240 </span> USD</p>
+            </div>
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-wider text-ink/50 md:hidden"><span data-en="Duration">Durée</span></p>
+              <p class="font-semibold text-ink">1 an</p>
+            </div>
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-wider text-ink/50 md:hidden"><span data-en="Beneficiaries">Bénéficiaires</span></p>
+              <p class="font-semibold text-ink"><span data-n="6000">6 000 </span> ménages</p>
+            </div>
+            <span class="hidden text-lake transition group-hover:translate-x-1 md:block" aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <p class="mt-6 text-sm" data-r>
+          <a href="projets.html" class="font-semibold text-lake bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_2px] bg-[position:0_100%] bg-no-repeat pb-0.5 transition-[background-size] duration-300 hover:bg-[length:100%_2px]"><span data-en="See the six available projects">Voir les six projets disponibles</span> →</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- ---------------------------------------------------------------------
+         SECTION 6 : RÉALISATIONS VÉRIFIABLES & 9 DOMAINES D'INTERVENTION (#realisations / #domaines)
+         --------------------------------------------------------------------- -->
+    <section id="realisations" aria-labelledby="t-rea" class="py-16 md:py-24">
+      <div class="mx-auto max-w-7xl px-5 lg:px-8">
+        <!-- En-tête : Réalisations -->
+        <div class="flex flex-wrap items-end justify-between gap-6" data-r>
+          <div class="max-w-3xl">
+            <p class="text-xs font-semibold uppercase tracking-wider text-lake" data-en="Results">Résultats</p>
+            <h2 class="mt-3 font-serif text-3xl font-semibold leading-tight md:text-5xl text-ink" data-en="Verifiable achievements" id="t-rea">Des réalisations vérifiables</h2>
+          </div>
+          <a href="projets.html" class="text-sm font-semibold text-lake bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_2px] bg-[position:0_100%] bg-no-repeat pb-0.5 transition-[background-size] duration-300 hover:bg-[length:100%_2px]"><span data-en="See the 29 completed projects">Voir les 29 projets réalisés</span> →</a>
+        </div>
+
+        <!-- Grille des 3 réalisations phares -->
+        <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <!-- Réalisation 2024 : Foyer social Saké -->
+          <a data-r href="projets.html#p29" class="group flex flex-col border border-line bg-white transition duration-300 hover:border-lake hover:shadow-lg">
+            <div class="relative aspect-[16/10] overflow-hidden bg-deep">
+              <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20800%20600%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22hsl%2830%2C45%25%2C26%25%29%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22hsl%2870%2C50%25%2C44%25%29%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22800%22%20height%3D%22600%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Ccircle%20cx%3D%22640%22%20cy%3D%22150%22%20r%3D%2270%22%20fill%3D%22%23E3A82B%22%20opacity%3D%22.85%22%2F%3E%3Cpath%20d%3D%22M60%20520c60-160%20180-160%20240%200M300%20520c60-160%20180-160%20240%200M540%20520c60-160%20160-160%20220%200%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%2210%22%20opacity%3D%22.35%22%2F%3E%3Cpath%20d%3D%22M0%20430h800%22%20stroke%3D%22%23fff%22%20stroke-width%3D%2214%22%20opacity%3D%22.3%22%2F%3E%3Cpath%20d%3D%22M0%20530h800v70H0z%22%20fill%3D%22%23000%22%20opacity%3D%22.18%22%2F%3E%3C%2Fsvg%3E" alt="" loading="lazy" class="h-full w-full object-cover transition duration-700 group-hover:scale-105">
+              <span class="absolute left-4 top-4 bg-ochre px-2.5 py-1 text-xs font-bold text-deep">2024</span>
+            </div>
+            <div class="flex grow flex-col p-5">
+              <p class="text-xs font-semibold uppercase tracking-wider text-lake"><span>Protection</span></p>
+              <h3 class="mt-2 line-clamp-3 font-serif text-lg font-semibold leading-snug text-ink transition group-hover:text-lake" data-en="Social home for young mothers, Saké">Foyer social pour jeunes filles mères, Saké</h3>
+              <p class="mt-2 grow text-sm text-ink/60">BETING · 80 000 USD</p>
+            </div>
+          </a>
+
+          <!-- Réalisation 2024 : École Karhale -->
+          <a data-r href="projets.html#p28" class="group flex flex-col border border-line bg-white transition duration-300 hover:border-lake hover:shadow-lg">
+            <div class="relative aspect-[16/10] overflow-hidden bg-deep">
+              <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20800%20600%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22hsl%2875%2C45%25%2C26%25%29%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22hsl%28115%2C50%25%2C44%25%29%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22800%22%20height%3D%22600%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Ccircle%20cx%3D%22640%22%20cy%3D%22150%22%20r%3D%2270%22%20fill%3D%22%23E3A82B%22%20opacity%3D%22.85%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%228%22%20opacity%3D%22.3%22%3E%3Cpath%20d%3D%22M0%20330c100-50%20200%2050%20300%200s200-50%20300%200%20150%2040%20200%2010%22%2F%3E%3Cpath%20d%3D%22M0%20400c100-50%20200%2050%20300%200s200-50%20300%200%20150%2040%20200%2010%22%2F%3E%3Cpath%20d%3D%22M0%20470c100-50%20200%2050%20300%200s200-50%20300%200%20150%2040%20200%2010%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M0%20530h800v70H0z%22%20fill%3D%22%23000%22%20opacity%3D%22.18%22%2F%3E%3C%2Fsvg%3E" alt="" loading="lazy" class="h-full w-full object-cover transition duration-700 group-hover:scale-105">
+              <span class="absolute left-4 top-4 bg-ochre px-2.5 py-1 text-xs font-bold text-deep">2024</span>
+            </div>
+            <div class="flex grow flex-col p-5">
+              <p class="text-xs font-semibold uppercase tracking-wider text-lake"><span data-en="Education">Éducation</span></p>
+              <h3 class="mt-2 line-clamp-3 font-serif text-lg font-semibold leading-snug text-ink transition group-hover:text-lake" data-en="Primary and secondary school in Karhale, Bukavu">École primaire et secondaire de Karhale, Bukavu</h3>
+              <p class="mt-2 grow text-sm text-ink/60">BETING · 450 000 USD</p>
+            </div>
+          </a>
+
+          <!-- Réalisation 2023 : Étangs piscicoles Karhongo -->
+          <a data-r href="projets.html#p27" class="group flex flex-col border border-line bg-white transition duration-300 hover:border-lake hover:shadow-lg">
+            <div class="relative aspect-[16/10] overflow-hidden bg-deep">
+              <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20800%20600%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22hsl%28120%2C45%25%2C26%25%29%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22hsl%28160%2C50%25%2C44%25%29%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22800%22%20height%3D%22600%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Ccircle%20cx%3D%22640%22%20cy%3D%22150%22%20r%3D%2270%22%20fill%3D%22%23E3A82B%22%20opacity%3D%22.85%22%2F%3E%3Cg%20fill%3D%22%23fff%22%3E%3Crect%20x%3D%22180%22%20y%3D%22300%22%20width%3D%22440%22%20height%3D%22230%22%20opacity%3D%22.2%22%2F%3E%3Cpath%20d%3D%22M150%20300l250-110%20250%20110z%22%20opacity%3D%22.28%22%2F%3E%3Crect%20x%3D%22370%22%20y%3D%22410%22%20width%3D%2260%22%20height%3D%22120%22%20opacity%3D%22.35%22%2F%3E%3Crect%20x%3D%22230%22%20y%3D%22350%22%20width%3D%2260%22%20height%3D%2260%22%20opacity%3D%22.3%22%2F%3E%3Crect%20x%3D%22510%22%20y%3D%22350%22%20width%3D%2260%22%20height%3D%2260%22%20opacity%3D%22.3%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M0%20530h800v70H0z%22%20fill%3D%22%23000%22%20opacity%3D%22.18%22%2F%3E%3C%2Fsvg%3E" alt="" loading="lazy" class="h-full w-full object-cover transition duration-700 group-hover:scale-105">
+              <span class="absolute left-4 top-4 bg-ochre px-2.5 py-1 text-xs font-bold text-deep">2023</span>
+            </div>
+            <div class="flex grow flex-col p-5">
+              <p class="text-xs font-semibold uppercase tracking-wider text-lake"><span data-en="Food security">Sécurité alimentaire</span></p>
+              <h3 class="mt-2 line-clamp-3 font-serif text-lg font-semibold leading-snug text-ink transition group-hover:text-lake" data-en="Tilapia farming in fish ponds, Karhongo">Production de tilapia en étangs piscicoles, Karhongo</h3>
+              <p class="mt-2 grow text-sm text-ink/60">FAO · 47 983 USD</p>
+            </div>
+          </a>
+        </div>
+
+        <!-- En-tête : Neuf domaines d'intervention -->
+        <div class="mt-16 flex flex-wrap items-end justify-between gap-4" data-r>
+          <h3 class="font-serif text-2xl font-semibold text-ink md:text-3xl" data-en="Nine areas of intervention">Neuf domaines d’intervention</h3>
+          <a href="domaines.html" class="text-sm font-semibold text-lake bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_2px] bg-[position:0_100%] bg-no-repeat pb-0.5 transition-[background-size] duration-300 hover:bg-[length:100%_2px]"><span data-en="All areas">Tous les domaines</span> →</a>
+        </div>
+
+        <!-- Grille des domaines (#domaines) -->
+        <div id="domaines" class="mt-6 grid scroll-mt-24 grid-cols-2 gap-1 sm:grid-cols-3 lg:grid-cols-5">
+          <!-- Domaine : Santé -->
+          <a href="domaines.html#sante" class="group relative flex min-h-[9rem] flex-col justify-end overflow-hidden bg-deep p-4 text-white">
+            <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20800%20600%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22hsl%28200%2C45%25%2C26%25%29%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22hsl%28240%2C50%25%2C44%25%29%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22800%22%20height%3D%22600%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Ccircle%20cx%3D%22640%22%20cy%3D%22150%22%20r%3D%2270%22%20fill%3D%22%23E3A82B%22%20opacity%3D%22.85%22%2F%3E%3Cg%20fill%3D%22%23fff%22%3E%3Crect%20x%3D%2270%22%20y%3D%22300%22%20width%3D%22130%22%20height%3D%22230%22%20opacity%3D%22.16%22%2F%3E%3Crect%20x%3D%22220%22%20y%3D%22230%22%20width%3D%22150%22%20height%3D%22300%22%20opacity%3D%22.22%22%2F%3E%3Crect%20x%3D%22390%22%20y%3D%22330%22%20width%3D%22110%22%20height%3D%22200%22%20opacity%3D%22.14%22%2F%3E%3Crect%20x%3D%22520%22%20y%3D%22270%22%20width%3D%22180%22%20height%3D%22260%22%20opacity%3D%22.2%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M0%20530h800v70H0z%22%20fill%3D%22%23000%22%20opacity%3D%22.18%22%2F%3E%3C%2Fsvg%3E" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105">
+            <span class="absolute inset-0 bg-gradient-to-t from-deep/90 to-deep/10"></span>
+            <span class="relative">
+              <span class="text-ochre"><svg viewBox="0 0 24 24" class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg></span>
+              <span class="mt-2 block text-sm font-semibold leading-snug sm:text-base" data-en="Health">Santé</span>
+              <span class="mt-0.5 block text-[11px] font-semibold uppercase tracking-wider text-white/70" data-en="3 projects">3 projets</span>
+            </span>
+          </a>
+
+          <!-- Domaine : Sécurité alimentaire -->
+          <a href="domaines.html#alim" class="group relative flex min-h-[9rem] flex-col justify-end overflow-hidden bg-deep p-4 text-white">
+            <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20800%20600%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22hsl%28140%2C45%25%2C26%25%29%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22hsl%28180%2C50%25%2C44%25%29%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22800%22%20height%3D%22600%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Ccircle%20cx%3D%22640%22%20cy%3D%22150%22%20r%3D%2270%22%20fill%3D%22%23E3A82B%22%20opacity%3D%22.85%22%2F%3E%3Cpath%20d%3D%22M60%20520c60-160%20180-160%20240%200M300%20520c60-160%20180-160%20240%200M540%20520c60-160%20160-160%20220%200%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%2210%22%20opacity%3D%22.35%22%2F%3E%3Cpath%20d%3D%22M0%20430h800%22%20stroke%3D%22%23fff%22%20stroke-width%3D%2214%22%20opacity%3D%22.3%22%2F%3E%3Cpath%20d%3D%22M0%20530h800v70H0z%22%20fill%3D%22%23000%22%20opacity%3D%22.18%22%2F%3E%3C%2Fsvg%3E" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105">
+            <span class="absolute inset-0 bg-gradient-to-t from-deep/90 to-deep/10"></span>
+            <span class="relative">
+              <span class="text-ochre"><svg viewBox="0 0 24 24" class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V11M12 11c0-3-2-5-5-5 0 3 2 5 5 5zM12 14c0-2.5 2-4.5 5-4.5 0 2.5-2 4.5-5 4.5z"/></svg></span>
+              <span class="mt-2 block text-sm font-semibold leading-snug sm:text-base" data-en="Food security">Sécurité alimentaire</span>
+              <span class="mt-0.5 block text-[11px] font-semibold uppercase tracking-wider text-white/70" data-en="3 projects">3 projets</span>
+            </span>
+          </a>
+
+          <!-- Domaine : Logistique -->
+          <a href="domaine-logistique.html" class="group relative flex min-h-[9rem] flex-col justify-end overflow-hidden bg-deep p-4 text-white">
+            <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20800%20600%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22hsl%2830%2C45%25%2C26%25%29%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22hsl%2870%2C50%25%2C44%25%29%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22800%22%20height%3D%22600%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Ccircle%20cx%3D%22640%22%20cy%3D%22150%22%20r%3D%2270%22%20fill%3D%22%23E3A82B%22%20opacity%3D%22.85%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%228%22%20opacity%3D%22.3%22%3E%3Cpath%20d%3D%22M0%20330c100-50%20200%2050%20300%200s200-50%20300%200%20150%2040%20200%2010%22%2F%3E%3Cpath%20d%3D%22M0%20400c100-50%20200%2050%20300%200s200-50%20300%200%20150%2040%20200%2010%22%2F%3E%3Cpath%20d%3D%22M0%20470c100-50%20200%2050%20300%200s200-50%20300%200%20150%2040%20200%2010%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M0%20530h800v70H0z%22%20fill%3D%22%23000%22%20opacity%3D%22.18%22%2F%3E%3C%2Fsvg%3E" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105">
+            <span class="absolute inset-0 bg-gradient-to-t from-deep/90 to-deep/10"></span>
+            <span class="relative">
+              <span class="text-ochre"><svg viewBox="0 0 24 24" class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19h18M5 19V9l7-4 7 4v10M9 19v-5h6v5"/></svg></span>
+              <span class="mt-2 block text-sm font-semibold leading-snug sm:text-base" data-en="Logistics">Logistique</span>
+              <span class="mt-0.5 block text-[11px] font-semibold uppercase tracking-wider text-white/70" data-en="5 projects">5 projets</span>
+            </span>
+          </a>
+
+          <!-- Domaine : Éducation -->
+          <a href="domaines.html#educ" class="group relative flex min-h-[9rem] flex-col justify-end overflow-hidden bg-deep p-4 text-white">
+            <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20800%20600%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22hsl%28260%2C45%25%2C26%25%29%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22hsl%28300%2C50%25%2C44%25%29%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22800%22%20height%3D%22600%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Ccircle%20cx%3D%22640%22%20cy%3D%22150%22%20r%3D%2270%22%20fill%3D%22%23E3A82B%22%20opacity%3D%22.85%22%2F%3E%3Cg%20fill%3D%22%23fff%22%3E%3Crect%20x%3D%22180%22%20y%3D%22300%22%20width%3D%22440%22%20height%3D%22230%22%20opacity%3D%22.2%22%2F%3E%3Cpath%20d%3D%22M150%20300l250-110%20250%20110z%22%20opacity%3D%22.28%22%2F%3E%3Crect%20x%3D%22370%22%20y%3D%22410%22%20width%3D%2260%22%20height%3D%22120%22%20opacity%3D%22.35%22%2F%3E%3Crect%20x%3D%22230%22%20y%3D%22350%22%20width%3D%2260%22%20height%3D%2260%22%20opacity%3D%22.3%22%2F%3E%3Crect%20x%3D%22510%22%20y%3D%22350%22%20width%3D%2260%22%20height%3D%2260%22%20opacity%3D%22.3%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M0%20530h800v70H0z%22%20fill%3D%22%23000%22%20opacity%3D%22.18%22%2F%3E%3C%2Fsvg%3E" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105">
+            <span class="absolute inset-0 bg-gradient-to-t from-deep/90 to-deep/10"></span>
+            <span class="relative">
+              <span class="text-ochre"><svg viewBox="0 0 24 24" class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/></svg></span>
+              <span class="mt-2 block text-sm font-semibold leading-snug sm:text-base" data-en="Education">Éducation</span>
+              <span class="mt-0.5 block text-[11px] font-semibold uppercase tracking-wider text-white/70" data-en="6 projects">6 projets</span>
+            </span>
+          </a>
+
+          <!-- Domaine : Eau, hygiène et assainissement -->
+          <a href="domaines.html#wash" class="group relative flex min-h-[9rem] flex-col justify-end overflow-hidden bg-deep p-4 text-white">
+            <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20800%20600%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22hsl%28185%2C45%25%2C26%25%29%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22hsl%28225%2C50%25%2C44%25%29%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22800%22%20height%3D%22600%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Ccircle%20cx%3D%22640%22%20cy%3D%22150%22%20r%3D%2270%22%20fill%3D%22%23E3A82B%22%20opacity%3D%22.85%22%2F%3E%3Cg%20fill%3D%22%23fff%22%3E%3Crect%20x%3D%2270%22%20y%3D%22300%22%20width%3D%22130%22%20height%3D%22230%22%20opacity%3D%22.16%22%2F%3E%3Crect%20x%3D%22220%22%20y%3D%22230%22%20width%3D%22150%22%20height%3D%22300%22%20opacity%3D%22.22%22%2F%3E%3Crect%20x%3D%22390%22%20y%3D%22330%22%20width%3D%22110%22%20height%3D%22200%22%20opacity%3D%22.14%22%2F%3E%3Crect%20x%3D%22520%22%20y%3D%22270%22%20width%3D%22180%22%20height%3D%22260%22%20opacity%3D%22.2%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M0%20530h800v70H0z%22%20fill%3D%22%23000%22%20opacity%3D%22.18%22%2F%3E%3C%2Fsvg%3E" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105">
+            <span class="absolute inset-0 bg-gradient-to-t from-deep/90 to-deep/10"></span>
+            <span class="relative">
+              <span class="text-ochre"><svg viewBox="0 0 24 24" class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4.5 6 7.5 6 11a6 6 0 01-12 0c0-3.5 3-6.5 6-11z"/></svg></span>
+              <span class="mt-2 block text-sm font-semibold leading-snug sm:text-base" data-en="Water, sanitation and hygiene">Eau, hygiène et assainissement</span>
+              <span class="mt-0.5 block text-[11px] font-semibold uppercase tracking-wider text-white/70" data-en="4 projects">4 projets</span>
+            </span>
+          </a>
+
+          <!-- Domaine : Genre -->
+          <a href="domaines.html#genre" class="group relative flex min-h-[9rem] flex-col justify-end overflow-hidden bg-deep p-4 text-white">
+            <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20800%20600%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22hsl%28320%2C45%25%2C26%25%29%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22hsl%28360%2C50%25%2C44%25%29%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22800%22%20height%3D%22600%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Ccircle%20cx%3D%22640%22%20cy%3D%22150%22%20r%3D%2270%22%20fill%3D%22%23E3A82B%22%20opacity%3D%22.85%22%2F%3E%3Cpath%20d%3D%22M60%20520c60-160%20180-160%20240%200M300%20520c60-160%20180-160%20240%200M540%20520c60-160%20160-160%20220%200%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%2210%22%20opacity%3D%22.35%22%2F%3E%3Cpath%20d%3D%22M0%20430h800%22%20stroke%3D%22%23fff%22%20stroke-width%3D%2214%22%20opacity%3D%22.3%22%2F%3E%3Cpath%20d%3D%22M0%20530h800v70H0z%22%20fill%3D%22%23000%22%20opacity%3D%22.18%22%2F%3E%3C%2Fsvg%3E" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105">
+            <span class="absolute inset-0 bg-gradient-to-t from-deep/90 to-deep/10"></span>
+            <span class="relative">
+              <span class="text-ochre"><svg viewBox="0 0 24 24" class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M12 13v8M9 18h6"/></svg></span>
+              <span class="mt-2 block text-sm font-semibold leading-snug sm:text-base" data-en="Gender">Genre</span>
+              <span class="mt-0.5 block text-[11px] font-semibold uppercase tracking-wider text-white/70" data-en="1 to fund">1 à financer</span>
+            </span>
+          </a>
+
+          <!-- Domaine : Protection -->
+          <a href="domaines.html#prot" class="group relative flex min-h-[9rem] flex-col justify-end overflow-hidden bg-deep p-4 text-white">
+            <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20800%20600%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22hsl%280%2C45%25%2C26%25%29%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22hsl%2840%2C50%25%2C44%25%29%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22800%22%20height%3D%22600%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Ccircle%20cx%3D%22640%22%20cy%3D%22150%22%20r%3D%2270%22%20fill%3D%22%23E3A82B%22%20opacity%3D%22.85%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%228%22%20opacity%3D%22.3%22%3E%3Cpath%20d%3D%22M0%20330c100-50%20200%2050%20300%200s200-50%20300%200%20150%2040%20200%2010%22%2F%3E%3Cpath%20d%3D%22M0%20400c100-50%20200%2050%20300%200s200-50%20300%200%20150%2040%20200%2010%22%2F%3E%3Cpath%20d%3D%22M0%20470c100-50%20200%2050%20300%200s200-50%20300%200%20150%2040%20200%2010%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M0%20530h800v70H0z%22%20fill%3D%22%23000%22%20opacity%3D%22.18%22%2F%3E%3C%2Fsvg%3E" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105">
+            <span class="absolute inset-0 bg-gradient-to-t from-deep/90 to-deep/10"></span>
+            <span class="relative">
+              <span class="text-ochre"><svg viewBox="0 0 24 24" class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></span>
+              <span class="mt-2 block text-sm font-semibold leading-snug sm:text-base">Protection</span>
+              <span class="mt-0.5 block text-[11px] font-semibold uppercase tracking-wider text-white/70" data-en="2 projects">2 projets</span>
+            </span>
+          </a>
+
+          <!-- Domaine : Environnement -->
+          <a href="domaines.html#env" class="group relative flex min-h-[9rem] flex-col justify-end overflow-hidden bg-deep p-4 text-white">
+            <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20800%20600%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22hsl%2895%2C45%25%2C26%25%29%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22hsl%28135%2C50%25%2C44%25%29%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22800%22%20height%3D%22600%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Ccircle%20cx%3D%22640%22%20cy%3D%22150%22%20r%3D%2270%22%20fill%3D%22%23E3A82B%22%20opacity%3D%22.85%22%2F%3E%3Cg%20fill%3D%22%23fff%22%3E%3Crect%20x%3D%22180%22%20y%3D%22300%22%20width%3D%22440%22%20height%3D%22230%22%20opacity%3D%22.2%22%2F%3E%3Cpath%20d%3D%22M150%20300l250-110%20250%20110z%22%20opacity%3D%22.28%22%2F%3E%3Crect%20x%3D%22370%22%20y%3D%22410%22%20width%3D%2260%22%20height%3D%22120%22%20opacity%3D%22.35%22%2F%3E%3Crect%20x%3D%22230%22%20y%3D%22350%22%20width%3D%2260%22%20height%3D%2260%22%20opacity%3D%22.3%22%2F%3E%3Crect%20x%3D%22510%22%20y%3D%22350%22%20width%3D%2260%22%20height%3D%2260%22%20opacity%3D%22.3%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M0%20530h800v70H0z%22%20fill%3D%22%23000%22%20opacity%3D%22.18%22%2F%3E%3C%2Fsvg%3E" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105">
+            <span class="absolute inset-0 bg-gradient-to-t from-deep/90 to-deep/10"></span>
+            <span class="relative">
+              <span class="text-ochre"><svg viewBox="0 0 24 24" class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19C5 10 10 5 20 4c0 10-5 15-15 15zM5 19l8-8"/></svg></span>
+              <span class="mt-2 block text-sm font-semibold leading-snug sm:text-base" data-en="Environment">Environnement</span>
+              <span class="mt-0.5 block text-[11px] font-semibold uppercase tracking-wider text-white/70" data-en="No project">Aucun projet</span>
+            </span>
+          </a>
+
+          <!-- Domaine : Formation professionnelle -->
+          <a href="domaines.html#form" class="group relative flex min-h-[9rem] flex-col justify-end overflow-hidden bg-deep p-4 text-white">
+            <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20800%20600%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22hsl%2850%2C45%25%2C26%25%29%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22hsl%2890%2C50%25%2C44%25%29%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22800%22%20height%3D%22600%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Ccircle%20cx%3D%22640%22%20cy%3D%22150%22%20r%3D%2270%22%20fill%3D%22%23E3A82B%22%20opacity%3D%22.85%22%2F%3E%3Cg%20fill%3D%22%23fff%22%3E%3Crect%20x%3D%2270%22%20y%3D%22300%22%20width%3D%22130%22%20height%3D%22230%22%20opacity%3D%22.16%22%2F%3E%3Crect%20x%3D%22220%22%20y%3D%22230%22%20width%3D%22150%22%20height%3D%22300%22%20opacity%3D%22.22%22%2F%3E%3Crect%20x%3D%22390%22%20y%3D%22330%22%20width%3D%22110%22%20height%3D%22200%22%20opacity%3D%22.14%22%2F%3E%3Crect%20x%3D%22520%22%20y%3D%22270%22%20width%3D%22180%22%20height%3D%22260%22%20opacity%3D%22.2%22%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%22M0%20530h800v70H0z%22%20fill%3D%22%23000%22%20opacity%3D%22.18%22%2F%3E%3C%2Fsvg%3E" alt="" loading="lazy" class="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105">
+            <span class="absolute inset-0 bg-gradient-to-t from-deep/90 to-deep/10"></span>
+            <span class="relative">
+              <span class="text-ochre"><svg viewBox="0 0 24 24" class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4l5 5-3 3-5-5zM13 8L4 17l3 3 9-9"/></svg></span>
+              <span class="mt-2 block text-sm font-semibold leading-snug sm:text-base" data-en="Vocational training">Formation professionnelle</span>
+              <span class="mt-0.5 block text-[11px] font-semibold uppercase tracking-wider text-white/70" data-en="6 projects">6 projets</span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------------------------------------------------------------------
+         SECTION 7 : PROCESSUS DE PARTENARIAT EN 3 ÉTAPES (#devenir-partenaire)
+         --------------------------------------------------------------------- -->
+    <section id="devenir-partenaire" aria-labelledby="t-stp" class="scroll-mt-24 bg-deep py-16 text-white md:py-24">
+      <div class="mx-auto max-w-7xl px-5 lg:px-8">
+        <div class="flex flex-wrap items-end justify-between gap-6" data-r>
+          <div class="max-w-3xl">
+            <p class="text-xs font-semibold uppercase tracking-wider text-ochre" data-en="Become a partner">Devenir partenaire</p>
+            <h2 class="mt-3 font-serif text-3xl font-semibold leading-tight md:text-5xl text-white" data-en="A partnership in three steps" id="t-stp">Un partenariat en trois étapes</h2>
+          </div>
+          <a class="bg-ochre px-7 py-4 text-center font-semibold text-deep transition hover:bg-white" href="mailto:oaatrdc2000@gmail.com?subject=Devenir%20partenaire%20de%20l%E2%80%99OAAT&amp;body=Bonjour%2C%0A%0ANous%20souhaitons%20%C3%A9tudier%20un%20partenariat%20avec%20l%E2%80%99OAAT.%0A%0AMerci%20d%E2%80%99avance%2C" data-href-fr="mailto:oaatrdc2000@gmail.com?subject=Devenir%20partenaire%20de%20l%E2%80%99OAAT&amp;body=Bonjour%2C%0A%0ANous%20souhaitons%20%C3%A9tudier%20un%20partenariat%20avec%20l%E2%80%99OAAT.%0A%0AMerci%20d%E2%80%99avance%2C" data-href-en="mailto:oaatrdc2000@gmail.com?subject=Become%20an%20OAAT%20partner&amp;body=Hello%2C%0A%0AWe%20would%20like%20to%20explore%20a%20partnership%20with%20OAAT.%0A%0AThank%20you%2C" data-en="Become a partner">Devenir partenaire</a>
+        </div>
+
+        <ol class="mt-12 grid gap-10 md:grid-cols-3">
+          <li class="relative border-t-2 border-ochre pt-6" data-r>
+            <span class="font-serif text-5xl font-semibold text-ochre">01</span>
+            <h3 class="mt-4 font-serif text-2xl font-semibold" data-en="Choose a project">Choisir un projet</h3>
+            <p class="mt-3 leading-relaxed text-white/75" data-en="Browse the available projects and identify the one that matches your priorities.">Parcourez les projets disponibles et identifiez celui qui correspond à vos priorités.</p>
+          </li>
+          <li class="relative border-t-2 border-ochre pt-6" data-r>
+            <span class="font-serif text-5xl font-semibold text-ochre">02</span>
+            <h3 class="mt-4 font-serif text-2xl font-semibold" data-en="Contact OAAT">Contacter l’OAAT</h3>
+            <p class="mt-3 leading-relaxed text-white/75" data-en="Write to us: we send you the detailed sheet and answer your questions.">Écrivez-nous : nous vous transmettons la fiche détaillée et répondons à vos questions.</p>
+          </li>
+          <li class="relative border-t-2 border-ochre pt-6" data-r>
+            <span class="font-serif text-5xl font-semibold text-ochre">03</span>
+            <h3 class="mt-4 font-serif text-2xl font-semibold" data-en="Define the terms">Étudier les modalités</h3>
+            <p class="mt-3 leading-relaxed text-white/75" data-en="Together we define the funding and implementation terms.">Nous étudions ensemble les modalités de financement et de mise en œuvre.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ---------------------------------------------------------------------
+         SECTION 8 : ACTUALITÉS DU TERRAIN (#actualites)
+         --------------------------------------------------------------------- -->
+    <section id="actualites" aria-labelledby="t-act" class="py-16 md:py-24">
+      <div class="mx-auto max-w-7xl px-5 lg:px-8">
+        <div class="flex flex-wrap items-end justify-between gap-6" data-r>
+          <div class="max-w-3xl">
+            <p class="text-xs font-semibold uppercase tracking-wider text-lake" data-en="News">Actualités</p>
+            <h2 class="mt-3 font-serif text-3xl font-semibold leading-tight md:text-5xl text-ink" data-en="From the field" id="t-act">Du terrain</h2>
+          </div>
+          <a href="actualites.html" class="text-sm font-semibold text-lake bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_2px] bg-[position:0_100%] bg-no-repeat pb-0.5 transition-[background-size] duration-300 hover:bg-[length:100%_2px]"><span data-en="All news">Toutes les actualités</span> →</a>
+        </div>
+
+        <div class="mt-10 grid gap-8 sm:grid-cols-3">
+          <!-- Actualité 1 : École Karhale -->
+          <a data-r href="actualites.html#a2" class="group flex flex-col">
+            <div class="overflow-hidden bg-mist">
+              <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20800%20500%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22hsl%28215%2C45%25%2C26%25%29%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22hsl%28255%2C50%25%2C44%25%29%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22800%22%20height%3D%22500%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Cpath%20d%3D%22M0%20380c120-60%20200%2040%20340-10s220-80%20460%200v130H0z%22%20fill%3D%22%23fff%22%20opacity%3D%22.1%22%2F%3E%3Cpath%20d%3D%22M0%20430c150-50%20260%2030%20400-10s250-40%20400%2010v70H0z%22%20fill%3D%22%23fff%22%20opacity%3D%22.12%22%2F%3E%3Ctext%20x%3D%22400%22%20y%3D%22245%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.85%22%20font-family%3D%22sans-serif%22%20font-size%3D%2224%22%20text-anchor%3D%22middle%22%3EProjets%20%C2%B7%202024%3C%2Ftext%3E%3Ctext%20x%3D%22400%22%20y%3D%22278%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.6%22%20font-family%3D%22sans-serif%22%20font-size%3D%2215%22%20text-anchor%3D%22middle%22%3Eimage%20fictive%3C%2Ftext%3E%3C%2Fsvg%3E" alt="" loading="lazy" class="aspect-[4/3] w-full object-cover transition duration-700 group-hover:scale-105">
+            </div>
+            <p class="mt-4 text-xs font-semibold uppercase tracking-wider text-ink/55">2024</p>
+            <h3 class="mt-2 font-serif text-lg font-semibold leading-snug text-ink transition group-hover:text-lake" data-en="Karhale: a two-level school for 2,500 pupils">Karhale : une école à deux niveaux pour 2 500 élèves</h3>
+          </a>
+
+          <!-- Actualité 2 : Foyer Saké -->
+          <a data-r href="actualites.html#a3" class="group flex flex-col">
+            <div class="overflow-hidden bg-mist">
+              <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20800%20500%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22hsl%28330%2C45%25%2C26%25%29%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22hsl%28370%2C50%25%2C44%25%29%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22800%22%20height%3D%22500%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Cpath%20d%3D%22M0%20380c120-60%20200%2040%20340-10s220-80%20460%200v130H0z%22%20fill%3D%22%23fff%22%20opacity%3D%22.1%22%2F%3E%3Cpath%20d%3D%22M0%20430c150-50%20260%2030%20400-10s250-40%20400%2010v70H0z%22%20fill%3D%22%23fff%22%20opacity%3D%22.12%22%2F%3E%3Ctext%20x%3D%22400%22%20y%3D%22245%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.85%22%20font-family%3D%22sans-serif%22%20font-size%3D%2224%22%20text-anchor%3D%22middle%22%3EProjets%20%C2%B7%202024%3C%2Ftext%3E%3Ctext%20x%3D%22400%22%20y%3D%22278%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.6%22%20font-family%3D%22sans-serif%22%20font-size%3D%2215%22%20text-anchor%3D%22middle%22%3Eimage%20fictive%3C%2Ftext%3E%3C%2Fsvg%3E" alt="" loading="lazy" class="aspect-[4/3] w-full object-cover transition duration-700 group-hover:scale-105">
+            </div>
+            <p class="mt-4 text-xs font-semibold uppercase tracking-wider text-ink/55">2024</p>
+            <h3 class="mt-2 font-serif text-lg font-semibold leading-snug text-ink transition group-hover:text-lake" data-en="Saké: a social home for 200 young mothers">Saké : un foyer social pour 200 jeunes filles mères</h3>
+          </a>
+
+          <!-- Actualité 3 : Pisciculture Karhongo -->
+          <a data-r href="actualites.html#a4" class="group flex flex-col">
+            <div class="overflow-hidden bg-mist">
+              <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20800%20500%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22hsl%28170%2C45%25%2C26%25%29%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22hsl%28210%2C50%25%2C44%25%29%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22800%22%20height%3D%22500%22%20fill%3D%22url%28%23g%29%22%2F%3E%3Cpath%20d%3D%22M0%20380c120-60%20200%2040%20340-10s220-80%20460%200v130H0z%22%20fill%3D%22%23fff%22%20opacity%3D%22.1%22%2F%3E%3Cpath%20d%3D%22M0%20430c150-50%20260%2030%20400-10s250-40%20400%2010v70H0z%22%20fill%3D%22%23fff%22%20opacity%3D%22.12%22%2F%3E%3Ctext%20x%3D%22400%22%20y%3D%22245%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.85%22%20font-family%3D%22sans-serif%22%20font-size%3D%2224%22%20text-anchor%3D%22middle%22%3EPartenariats%20%C2%B7%202023%3C%2Ftext%3E%3Ctext%20x%3D%22400%22%20y%3D%22278%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.6%22%20font-family%3D%22sans-serif%22%20font-size%3D%2215%22%20text-anchor%3D%22middle%22%3Eimage%20fictive%3C%2Ftext%3E%3C%2Fsvg%3E" alt="" loading="lazy" class="aspect-[4/3] w-full object-cover transition duration-700 group-hover:scale-105">
+            </div>
+            <p class="mt-4 text-xs font-semibold uppercase tracking-wider text-ink/55">2023</p>
+            <h3 class="mt-2 font-serif text-lg font-semibold leading-snug text-ink transition group-hover:text-lake" data-en="Fish farming in Karhongo: 560 fish sellers supported with FAO">Pisciculture à Karhongo : 560 vendeuses de poisson accompagnées avec la FAO</h3>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------------------------------------------------------------------
+         SECTION 9 : DOSSIER PARTENAIRE / DOCUMENTS (#documents)
+         --------------------------------------------------------------------- -->
+    <section id="documents" aria-labelledby="t-doc" class="bg-mist py-16 md:py-24">
+      <div class="mx-auto max-w-7xl px-5 lg:px-8 grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] lg:gap-20">
+        <!-- Colonne gauche : Introduction -->
+        <div data-r>
+          <p class="text-xs font-semibold uppercase tracking-wider text-lake" data-en="Partner pack">Dossier partenaire</p>
+          <h2 class="mt-3 font-serif text-3xl font-semibold leading-tight md:text-5xl text-ink" data-en="The documents you need to decide" id="t-doc">Les documents pour décider</h2>
+          <p class="mt-5 text-[17px] leading-relaxed text-ink/75" data-en="Presentation of the organisation, available projects and portfolio of achievements, to read before contacting us.">Présentation de l’organisation, projets disponibles et portefeuille de réalisations, à consulter avant de nous contacter.</p>
+          <a href="documents.html" class="mt-6 inline-block font-semibold text-lake bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_2px] bg-[position:0_100%] bg-no-repeat pb-0.5 transition-[background-size] duration-300 hover:bg-[length:100%_2px]"><span data-en="All documents">Tous les documents</span> →</a>
+        </div>
+
+        <!-- Colonne droite : Liste des documents -->
+        <div class="bg-deep p-6 text-white md:p-8">
+          <!-- Document 1 -->
+          <a href="documents.html" class="group flex items-center gap-5 border-t border-white/15 py-5" data-r>
+            <img src="data:image/jpeg;base64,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

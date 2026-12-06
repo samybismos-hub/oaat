@@ -134,7 +134,7 @@ class DocumentResourceTest extends TestCase
             ->assertCanNotSeeTableRecords([$rapport]);
     }
 
-    public function test_le_formulaire_contient_le_titre_bilingue_le_fichier_la_nature_et_la_date(): void
+    public function test_le_formulaire_contient_le_titre_bilingue_le_fichier_la_nature_le_theme_et_la_date(): void
     {
         $document = $this->makeDocument();
 
@@ -144,6 +144,7 @@ class DocumentResourceTest extends TestCase
             ->assertFormFieldExists('title.en')
             ->assertFormFieldExists('file')
             ->assertFormFieldExists('type')
+            ->assertFormFieldExists('theme')
             ->assertFormFieldExists('published_at')
             ->assertSee('Titre du document')
             ->assertSee('Fichier & classement');
