@@ -23,6 +23,10 @@ return [
         'max_projects_listed'  => 3,
     ],
 
+    'documents' => [
+        'per_page' => 9,
+    ],
+
     'domaine_page' => [
         'tints' => [
             'sante'                     => 350,

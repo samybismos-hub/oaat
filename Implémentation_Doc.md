@@ -44,6 +44,22 @@ Table `documents` : `id`, `title` (JSON, traduisible FR/EN), `type`
 - Tests : `DocumentIndexTest` (8 ✓), `DocumentResourceTest` (8 ✓).
 - Bug corrigé : `_hero_simple` exige `$crumb` (repli si titre vide).
 
+### Phase 3 — partials + page ✅
+- `partials/_documents_filters.blade.php` : barre `#sn` sticky (`top-[60px]`,
+  comme actualités/partenaires) + onglets `#tt` `.tb[data-c]` + `.cnt`
+  (libellés/compteurs depuis `$categories`, onglet « Tous » actif, cases à 0
+  `disabled` + `opacity-40 pointer-events-none`).
+- `partials/_documents_feed.blade.php` : outils (`#q`, `#th` depuis `$themes`,
+  `#rs`, `#rc`, `#so`, `.vb` grille/tableau), `#dl[data-view="grid"][data-ps]`
+  + `.th`, `@forelse` `article.doc#d{id}` (data-id/type/theme/sz/title/q,
+  aperçu placeholder SVG portant le format, `.cp`, actions download/online),
+  `#em` (+ `.emc`), `#dpg` (`#dpr`, `#dpp`, `@for` `.dpn[data-p]`, `#dpx`).
+- `pages/documents-index.blade.php` : `#sf` = `@include` filtres + feed ; héro conservé.
+- `DocumentController` : ajout `published_label` (date localisée Carbon),
+  `file_format_label`, `file_size_label` (Ko/Mo), `$perPage`, `$totalPages`.
+- `config/oaat.php` : `documents.per_page = 9` (pagination dynamique §19.3).
+- Tests : `DocumentIndexTest` 8 ✓ / 68 assertions (assertions du contrat DOM).
+
 ## 5. Décisions prises
 - Catégories = valeurs de l'enum `DocumentType` (`rapport`, `attestation`,
   `etude`, `politique`, `formulaire`, `autre`) — **pas** les codes de la
@@ -60,5 +76,6 @@ Table `documents` : `id`, `title` (JSON, traduisible FR/EN), `type`
 - `pages` : non prévu (la maquette ne l'affiche que pour un seul document).
 
 ## 7. Étapes suivantes
-- Phase 3 : partials `_documents_filters` + `_documents_feed`.
-- Phase 4 : JS `oaat.js §29`.
+- ✅ Phase 3 : partials `_documents_filters` + `_documents_feed` + page (fait).
+- Phase 4 : JS `oaat.js §29` (filtres q/type/th, tri, pagination PS, vue
+  grille/tableau via `oaat-docview`, lien direct `#dN`).

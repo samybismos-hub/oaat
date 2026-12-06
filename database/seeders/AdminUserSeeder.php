@@ -17,7 +17,7 @@ class AdminUserSeeder extends Seeder
             ['email' => 'admin@oaat.test'], // Évite les doublons
             [
                 'name' => 'Admin',
-                'password' => Hash::make('Oaat2026'), // Assurez-vous de changer le mot de passe par défaut // À adapter selon votre logique de rôles
+                'password' => Hash::make('2026Admin'), // Assurez-vous de changer le mot de passe par défaut // À adapter selon votre logique de rôles
             ]
         );
     }

@@ -6,23 +6,31 @@
     Contrat DOM : cf. Implémentation_Doc.md §3.
 
     Variables (depuis DocumentController@index) :
-        $documents  Collection(Document) — publiés, triés par date desc
-        $categories array[{value, label, labelEn, count}] — DocumentType cases
-        $compteurs  ['total' => int, 'years' => int, 'annee_debut' => ?int, 'annee_fin' => ?int]
-        $years      Collection d'années (triées)
-        $settings   Setting::current()
-        $page       Page|? — slug 'documents'
-        $locale     string
+        $documents   Collection(Document) — publiés, triés par date desc
+        $categories  array[{value, label, labelEn, count}] — DocumentType cases
+        $themes      array[{value, label, labelEn, count}] — DocumentTheme cases
+        $compteurs   ['total' => int, 'years' => int, 'annee_debut' => ?int, 'annee_fin' => ?int]
+        $years       Collection d'années (triées)
+        $perPage     int — taille de page (config oaat.documents.per_page)
+        $totalPages  int — nombre de pages (calculé contrôleur)
+        $settings    Setting::current()
+        $page        Page|? — slug 'documents'
+        $locale      string
 
     Contrats DOM (JS §29) :
-        #feed     Grille/tableau des documents
-        #tt       Tabs des catégories (DocumentType)
-        #q        Champ de recherche
-        #so       Select de tri (rec, az)
-        #dpg      Pagination
-        #dl       Commutation grille/tableau
-        #em       État vide
-        #rc       Compteur
+        #sf      conteneur des filtres + liste
+        #sn/#tt  onglets de catégories (DocumentType) + compteur .cnt
+        #liste   section outils + liste
+        #q       champ de recherche
+        #th      select thème (DocumentTheme)
+        #rs      bouton réinitialiser (révélé par le JS)
+        #rc      compteur de résultats
+        #so      select de tri (rec, az, type, big)
+        .vb      bascule grille/tableau (data-v)
+        #dl      grille/tableau (data-view, data-ps)
+        .th      en-tête de tableau
+        #em      état vide (+ .emc)
+        #dpg     pagination (#dpr, #dpp, .dpn[data-p], #dpx)
 --}}
 @php
     $locale ??= 'fr';
@@ -56,10 +64,29 @@
         't'      => $t,
     ])
 
-    {{-- ═══════ CORPS : place holder (Phase 3 — partial _documents_feed) ═══ --}}
-    <section id="feed" class="mx-auto max-w-7xl px-5 py-16 lg:px-8 lg:py-24">
-        <p class="text-ink/60 text-center">{{ $t('Chargement des documents…', 'Loading documents…') }}</p>
-    </section>
+    {{-- ═══════ CORPS : onglets catégories (#sn) + outils & liste (#liste) ═══ --}}
+    <div id="sf">
+        
+
+        {{-- Onglets de catégories (barre sticky #sn / #tt) --}}
+        @include('partials._documents_filters', [
+            'categories' => $categories,
+            'compteurs'  => $compteurs,
+            'locale'     => $locale,
+        ])
+
+        {{-- Outils, grille/tableau (#dl), état vide (#em), pagination (#dpg) --}}
+        @include('partials._documents_feed', [
+            'documents'  => $documents,
+            'themes'     => $themes,
+            'compteurs'  => $compteurs,
+            'perPage'    => $perPage,
+            'totalPages' => $totalPages,
+            'locale'     => $locale,
+        ])
+
+
+    </div>
 
     {{-- Champ invisible pour la copie de lien (JS §18) --}}
     <input id="cpi" class="sr-only" tabindex="-1" aria-hidden="true" readonly>

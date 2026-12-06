@@ -1,0 +1,144 @@
+            
+
+          
+
+            <!-- DOCUMENT 2 -->
+            <article id="d2" class="doc group/d relative flex scroll-mt-40 flex-col border border-line bg-white transition duration-300 hover:border-lake/60 hover:shadow-lg md:group-data-[view=table]/g:grid md:group-data-[view=table]/g:grid-cols-[minmax(0,1fr)_11rem_5rem_9rem_16rem] md:group-data-[view=table]/g:items-center md:group-data-[view=table]/g:gap-6 md:group-data-[view=table]/g:px-5 md:group-data-[view=table]/g:py-4 md:group-data-[view=table]/g:border-x-0 md:group-data-[view=table]/g:border-t-0 md:group-data-[view=table]/g:shadow-none md:group-data-[view=table]/g:hover:shadow-none md:group-data-[view=table]/g:hover:bg-mist" data-id="2" data-type="pres" data-theme="inst" data-sz="0" data-title="depliant de l’ong oaat" data-q="depliant de l’ong oaat oaat ngo leaflet depliant de presentation de l’ong oaat. presentation leaflet of the oaat ngo. presentation et communication presentation and communication rtf">
+              <a href="documents/2%20DEPLIANT%20%20DE%20L%27ONG%20OAAT.rtf" tabindex="-1" aria-hidden="true" class="cv flex h-72 shrink-0 justify-center overflow-hidden bg-mist px-6 pt-6 md:group-data-[view=table]/g:hidden">
+                <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20300%20400%22%3E%3Crect%20width%3D%22300%22%20height%3D%22400%22%20fill%3D%22%23fff%22%2F%3E%3Crect%20width%3D%22300%22%20height%3D%22130%22%20fill%3D%22hsl%28215%2C45%25%2C28%25%29%22%2F%3E%3Crect%20x%3D%2224%22%20y%3D%2226%22%20width%3D%2226%22%20height%3D%2226%22%20fill%3D%22%23E3A82B%22%2F%3E%3Ctext%20x%3D%2262%22%20y%3D%2246%22%20font-family%3D%22sans-serif%22%20font-size%3D%2215%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%3EOAAT%3C%2Ftext%3E%3Ctext%20x%3D%2224%22%20y%3D%22104%22%20font-family%3D%22sans-serif%22%20font-size%3D%2213%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.9%22%3EPr%C3%A9sentation%20et%20communication%3C%2Ftext%3E%3Ctext%20x%3D%2224%22%20y%3D%22190%22%20font-family%3D%22sans-serif%22%20font-size%3D%2218%22%20font-weight%3D%22700%22%20fill%3D%22%2312263F%22%3ED%C3%A9pliant%20de%20l%E2%80%99ONG%3C%2Ftext%3E%3Ctext%20x%3D%2224%22%20y%3D%22216%22%20font-family%3D%22sans-serif%22%20font-size%3D%2218%22%20font-weight%3D%22700%22%20fill%3D%22%2312263F%22%3EOAAT%3C%2Ftext%3E%3Crect%20x%3D%2224%22%20y%3D%22352%22%20width%3D%2246%22%20height%3D%2224%22%20fill%3D%22%23EEF2F7%22%2F%3E%3Ctext%20x%3D%2247%22%20y%3D%22369%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20fill%3D%22%2317508F%22%3ERTF%3C%2Ftext%3E%3C%2Fsvg%3E" alt="" loading="lazy" class="h-full w-auto max-w-none border border-line object-cover object-top shadow-md transition duration-500 group-hover/d:-translate-y-1">
+              </a>
+              <button type="button" class="cp absolute right-3 top-3 z-10 grid h-9 w-9 place-items-center border border-line bg-white/95 text-ink/60 transition hover:text-lake focus:opacity-100 md:opacity-0 md:group-hover/d:opacity-100 md:group-data-[view=table]/g:hidden" data-id="2" aria-label="Copier le lien" data-en-aria="Copy link" title="Copier le lien" data-en-title="Copy link">
+                <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 007.07 0l3-3a5 5 0 00-7.07-7.07l-1.5 1.5M14 11a5 5 0 00-7.07 0l-3 3a5 5 0 007.07 7.07l1.5-1.5"/></svg>
+              </button>
+              <div class="flex grow flex-col p-6 md:group-data-[view=table]/g:contents">
+                <p class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold uppercase tracking-wider md:group-data-[view=table]/g:contents">
+                  <span class="text-lake md:group-data-[view=table]/g:order-2"><span data-en="Presentation and communication">Présentation et communication</span></span>
+                  <span class="hidden text-ink/50 md:group-data-[view=table]/g:order-3 md:group-data-[view=table]/g:inline">—</span>
+                </p>
+                <div class="mt-3 md:group-data-[view=table]/g:order-1 md:group-data-[view=table]/g:mt-0">
+                  <h3 class="font-serif text-xl font-semibold leading-snug text-ink md:group-data-[view=table]/g:text-base" data-en="OAAT NGO leaflet" data-ttl>Dépliant de l’ONG OAAT</h3>
+                  <p class="mt-3 text-[15px] leading-relaxed text-ink/70 md:group-data-[view=table]/g:hidden" data-en="Presentation leaflet of the OAAT NGO.">Dépliant de présentation de l’ONG OAAT.</p>
+                </div>
+                <p class="mt-4 flex flex-wrap items-center gap-x-2 text-xs text-ink/60 md:group-data-[view=table]/g:mt-0 md:group-data-[view=table]/g:order-4">
+                  <span>RTF</span><span class="md:group-data-[view=table]/g:hidden" aria-hidden="true">·</span>
+                  <span class="md:group-data-[view=table]/g:hidden" data-en="French">Français</span>
+                </p>
+                <div class="mt-auto flex flex-wrap items-center gap-x-5 gap-y-3 pt-5 md:group-data-[view=table]/g:flex-nowrap md:group-data-[view=table]/g:gap-x-3 md:group-data-[view=table]/g:order-5 md:group-data-[view=table]/g:mt-0 md:group-data-[view=table]/g:pt-0 md:group-data-[view=table]/g:justify-end">
+                  <a href="documents/2%20DEPLIANT%20%20DE%20L%27ONG%20OAAT.rtf" download type="application/rtf" class="inline-flex items-center gap-2 bg-lake px-5 py-3 text-sm font-semibold text-white transition hover:bg-deep md:group-data-[view=table]/g:border md:group-data-[view=table]/g:border-lake md:group-data-[view=table]/g:bg-white md:group-data-[view=table]/g:!text-lake md:group-data-[view=table]/g:px-3 md:group-data-[view=table]/g:py-2 md:group-data-[view=table]/g:hover:!text-white md:group-data-[view=table]/g:hover:!bg-lake">
+                    <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>
+                    <span data-en="Download">Télécharger</span>
+                  </a>
+                  <a href="documents/4%20Identification%20Nationale.pdf" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-lake underline-offset-4 hover:underline">
+                    <span data-en="See online">Voir en ligne</span> <span class="sr-only" data-en="(opens in a new tab)">(nouvel onglet)</span>→
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- DOCUMENT 3 -->
+            <article id="d3" class="doc group/d relative flex scroll-mt-40 flex-col border border-line bg-white transition duration-300 hover:border-lake/60 hover:shadow-lg md:group-data-[view=table]/g:grid md:group-data-[view=table]/g:grid-cols-[minmax(0,1fr)_11rem_5rem_9rem_16rem] md:group-data-[view=table]/g:items-center md:group-data-[view=table]/g:gap-6 md:group-data-[view=table]/g:px-5 md:group-data-[view=table]/g:py-4 md:group-data-[view=table]/g:border-x-0 md:group-data-[view=table]/g:border-t-0 md:group-data-[view=table]/g:shadow-none md:group-data-[view=table]/g:hover:shadow-none md:group-data-[view=table]/g:hover:bg-mist" data-id="3" data-type="legal" data-theme="conf" data-sz="0" data-title="identification nationale" data-q="identification nationale national identification document d’identification nationale de l’organisation. national identification document of the organisation. reconnaissance officielle official recognition pdf">
+              <a href="documents/4%20Identification%20Nationale.pdf" tabindex="-1" aria-hidden="true" class="cv flex h-72 shrink-0 justify-center overflow-hidden bg-mist px-6 pt-6 md:group-data-[view=table]/g:hidden">
+                <img src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20300%20400%22%3E%3Crect%20width%3D%22300%22%20height%3D%22400%22%20fill%3D%22%23fff%22%2F%3E%3Crect%20width%3D%22300%22%20height%3D%22130%22%20fill%3D%22hsl%2830%2C45%25%2C28%25%29%22%2F%3E%3Crect%20x%3D%2224%22%20y%3D%2226%22%20width%3D%2226%22%20height%3D%2226%22%20fill%3D%22%23E3A82B%22%2F%3E%3Ctext%20x%3D%2262%22%20y%3D%2246%22%20font-family%3D%22sans-serif%22%20font-size%3D%2215%22%20font-weight%3D%22700%22%20fill%3D%22%23fff%22%3EOAAT%3C%2Ftext%3E%3Ctext%20x%3D%2224%22%20y%3D%22104%22%20font-family%3D%22sans-serif%22%20font-size%3D%2213%22%20fill%3D%22%23fff%22%20fill-opacity%3D%22.9%22%3EReconnaissance%20officielle%3C%2Ftext%3E%3Ctext%20x%3D%2224%22%20y%3D%22190%22%20font-family%3D%22sans-serif%22%20font-size%3D%2218%22%20font-weight%3D%22700%22%20fill%3D%22%2312263F%22%3EIdentification%3C%2Ftext%3E%3Ctext%20x%3D%2224%22%20y%3D%22216%22%20font-family%3D%22sans-serif%22%20font-size%3D%2218%22%20font-weight%3D%22700%22%20fill%3D%22%2312263F%22%3Enationale%3C%2Ftext%3E%3Crect%20x%3D%2224%22%20y%3D%22352%22%20width%3D%2246%22%20height%3D%2224%22%20fill%3D%22%23EEF2F7%22%2F%3E%3Ctext%20x%3D%2247%22%20y%3D%22369%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-size%3D%2212%22%20font-weight%3D%22700%22%20fill%3D%22%2317508F%22%3EPDF%3C%2Ftext%3E%3C%2Fsvg%3E" alt="" loading="lazy" class="h-full w-auto max-w-none border border-line object-cover object-top shadow-md transition duration-500 group-hover/d:-translate-y-1">
+              </a>
+              <button type="button" class="cp absolute right-3 top-3 z-10 grid h-9 w-9 place-items-center border border-line bg-white/95 text-ink/60 transition hover:text-lake focus:opacity-100 md:opacity-0 md:group-hover/d:opacity-100 md:group-data-[view=table]/g:hidden" data-id="3" aria-label="Copier le lien" data-en-aria="Copy link" title="Copier le lien" data-en-title="Copy link">
+                <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 007.07 0l3-3a5 5 0 00-7.07-7.07l-1.5 1.5M14 11a5 5 0 00-7.07 0l-3 3a5 5 0 007.07 7.07l1.5-1.5"/></svg>
+              </button>
+              <div class="flex grow flex-col p-6 md:group-data-[view=table]/g:contents">
+                <p class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold uppercase tracking-wider md:group-data-[view=table]/g:contents">
+                  <span class="text-lake md:group-data-[view=table]/g:order-2"><span data-en="Official recognition">Reconnaissance officielle</span></span>
+                  <span class="hidden text-ink/50 md:group-data-[view=table]/g:order-3 md:group-data-[view=table]/g:inline">—</span>
+                </p>
+                <div class="mt-3 md:group-data-[view=table]/g:order-1 md:group-data-[view=table]/g:mt-0">
+                  <h3 class="font-serif text-xl font-semibold leading-snug text-ink md:group-data-[view=table]/g:text-base" data-en="National identification" data-ttl>Identification nationale</h3>
+                  <p class="mt-3 text-[15px] leading-relaxed text-ink/70 md:group-data-[view=table]/g:hidden" data-en="National identification document of the organisation.">Document d’identification nationale de l’organisation.</p>
+                </div>
+                <p class="mt-4 flex flex-wrap items-center gap-x-2 text-xs text-ink/60 md:group-data-[view=table]/g:mt-0 md:group-data-[view=table]/g:order-4">
+                  <span>PDF</span><span class="md:group-data-[view=table]/g:hidden" aria-hidden="true">·</span>
+                  <span class="md:group-data-[view=table]/g:hidden" data-en="French">Français</span>
+                </p>
+                <div class="mt-auto flex flex-wrap items-center gap-x-5 gap-y-3 pt-5 md:group-data-[view=table]/g:flex-nowrap md:group-data-[view=table]/g:gap-x-3 md:group-data-[view=table]/g:order-5 md:group-data-[view=table]/g:mt-0 md:group-data-[view=table]/g:pt-0 md:group-data-[view=table]/g:justify-end">
+                  <a href="documents/4%20Identification%20Nationale.pdf" download type="application/pdf" class="inline-flex items-center gap-2 bg-lake px-5 py-3 text-sm font-semibold text-white transition hover:bg-deep md:group-data-[view=table]/g:border md:group-data-[view=table]/g:border-lake md:group-data-[view=table]/g:bg-white md:group-data-[view=table]/g:!text-lake md:group-data-[view=table]/g:px-3 md:group-data-[view=table]/g:py-2 md:group-data-[view=table]/g:hover:!text-white md:group-data-[view=table]/g:hover:!bg-lake">
+                    <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>
+                    <span data-en="Download">Télécharger</span>
+                  </a>
+                  <a href="documents/4%20Identification%20Nationale.pdf" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-lake underline-offset-4 hover:underline">
+                    <span data-en="See online">Voir en ligne</span> <span class="sr-only" data-en="(opens in a new tab)">(nouvel onglet)</span>→
+                  </a>
+                </div>
+              </div>
+            </article>
+            
+
+          </div> <!-- FIN LISTE -->
+
+          <!-- ÉTAT VIDE (No results) -->
+          <div id="em" class="hidden border border-dashed border-line px-6 py-14 text-center">
+            <p class="font-serif text-2xl text-ink">
+              <span data-en="No document matches these criteria.">Aucun document ne correspond à ces critères.</span>
+            </p>
+            <button type="button" class="emc mt-5 bg-lake px-6 py-3 font-semibold text-white transition hover:bg-deep" data-en="Reset filters">Réinitialiser les filtres</button>
+          </div>
+
+          <!-- PAGINATION -->
+          <nav id="dpg" aria-label="Pagination" class="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6 print:hidden">
+            <p id="dpr" class="text-sm text-ink/60" aria-live="polite"></p>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" id="dpp" class="h-10 border border-line px-4 text-sm font-semibold text-ink transition hover:border-lake hover:text-lake disabled:pointer-events-none">
+                <span data-en="← Previous">← Précédent</span>
+              </button>
+              <!-- Boutons de pages générés via JS -->
+              <button type="button" class="dpn h-10 w-10 border text-sm font-semibold transition" data-p="1" aria-label="Page 1">1</button>
+              <button type="button" class="dpn h-10 w-10 border text-sm font-semibold transition" data-p="2" aria-label="Page 2">2</button>
+              <!-- ... -->
+              <button type="button" id="dpx" class="h-10 border border-line px-4 text-sm font-semibold text-ink transition hover:border-lake hover:text-lake disabled:pointer-events-none">
+                <span data-en="Next →">Suivant →</span>
+              </button>
+            </div>
+          </nav>
+
+        </div>
+      </section>
+    </div>
+
+    <!-- AUTRES RESSOURCES (GRID) -->
+    <section class="border-t border-line bg-mist py-16">
+      <div class="mx-auto max-w-7xl px-5 lg:px-8">
+        <h2 class="font-serif text-3xl font-semibold text-ink" data-en="More resources">Autres ressources</h2>
+        <div class="mt-8 grid gap-6 md:grid-cols-3">
+          <!-- Carte Projets -->
+          <a href="projets.html" class="group flex flex-col border border-line bg-white p-6 transition duration-300 hover:border-lake hover:shadow-md">
+            <p class="text-xs font-semibold uppercase tracking-wider text-lake"><span data-en="Projects">Projets</span></p>
+            <h3 class="mt-3 font-serif text-xl font-semibold text-ink" data-en="Projects online">Les projets en ligne</h3>
+            <p class="mt-2 grow text-[15px] leading-relaxed text-ink/70" data-en="Thirty-five sheets: 29 completed projects and 6 projects to fund.">Trente-cinq fiches : 29 projets réalisés et 6 projets à financer.</p>
+            <span class="mt-4 text-sm font-semibold text-lake"><span data-en="Browse the projects">Parcourir les projets</span> <span class="inline-block transition group-hover:translate-x-1">→</span></span>
+          </a>
+          <!-- Carte Galerie -->
+          <a href="galerie.html" class="group flex flex-col border border-line bg-white p-6 transition duration-300 hover:border-lake hover:shadow-md">
+            <p class="text-xs font-semibold uppercase tracking-wider text-lake"><span data-en="Gallery">Galerie</span></p>
+            <h3 class="mt-3 font-serif text-xl font-semibold text-ink" data-en="Photographs and media">Photographies et médias</h3>
+            <p class="mt-2 grow text-[15px] leading-relaxed text-ink/70" data-en="OAAT’s media library, with search and filters.">La médiathèque de l’OAAT, avec recherche et filtres.</p>
+            <span class="mt-4 text-sm font-semibold text-lake"><span data-en="Open the gallery">Ouvrir la galerie</span> <span class="inline-block transition group-hover:translate-x-1">→</span></span>
+          </a>
+          <!-- Carte Actualités -->
+          <a href="actualites.html" class="group flex flex-col border border-line bg-white p-6 transition duration-300 hover:border-lake hover:shadow-md">
+            <p class="text-xs font-semibold uppercase tracking-wider text-lake"><span data-en="News">Actualités</span></p>
+            <h3 class="mt-3 font-serif text-xl font-semibold text-ink" data-en="Newsroom">Salle de presse</h3>
+            <p class="mt-2 grow text-[15px] leading-relaxed text-ink/70" data-en="Press releases, project news and newsletter.">Communiqués, nouvelles des projets et lettre d’information.</p>
+            <span class="mt-4 text-sm font-semibold text-lake"><span data-en="Read the news">Lire les actualités</span> <span class="inline-block transition group-hover:translate-x-1">→</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION APPEL À L'ACTION (AIDE) -->
+    <section id="aide" class="scroll-mt-32 border-t border-line bg-white py-16">
+      <div class="mx-auto grid max-w-7xl gap-8 px-5 lg:grid-cols-[1fr_auto] lg:items-center lg:px-8">
+        <div>
+          <h2 class="font-serif text-3xl font-semibold text-ink" data-en="Can’t find a document?">Un document est introuvable ?</h2>
+          <p class="mt-4 max-w-[68ch] text-[17px] leading-relaxed text-ink/75" data-en="Reports, agreements, certified copies of legal documents or photographs: write to us stating your need and intended use.">
+            Rapports, conventions, copies certifiées conformes des pièces légales ou photographies : écrivez-nous en précisant votre besoin et l’usage prévu.
+          </p>
+        </div>
+        <a class="bg-lake px-7 py-3.5 text-center font-semibold text-white transition hover:bg-deep" href="mailto:oaatrdc2000@gmail.com" data-en="Write to us">Nous écrire</a>
+      </div>
+    </section>

@@ -100,6 +100,10 @@ class DocumentController
             'annee_fin'   => $years->last() ?? null,
         ];
 
+        // Config pagination (PATTERNS §19.3 — aucun nombre de pages en dur)
+        $perPage    = (int) config('oaat.documents.per_page', 9);
+        $totalPages = max(1, (int) ceil(($compteurs['total'] ?? 0) / $perPage));
+
         // ── 4. Pré-calculs par document (la vue ne calcule rien) ────────────
         foreach ($documents as $d) {
             // Titres localisés (avec repli — PATTERNS §5)
@@ -139,12 +143,26 @@ class DocumentController
 
             // Année d'affichage (depuis published_at)
             $d->display_year = $d->published_at?->year;
+
+            // Libellés prêts pour la vue (PATTERNS §2 : la vue ne calcule rien)
+            $d->file_format_label = strtoupper($d->file_extension);
+            $d->file_size_label = $d->file_size > 0
+                ? ($d->file_size >= 1048576
+                    ? number_format($d->file_size / 1048576, 1, $locale === 'en' ? '.' : ',', ' ')
+                        . ($locale === 'en' ? ' MB' : ' Mo')
+                    : number_format($d->file_size / 1024, 0, $locale === 'en' ? '.' : ',', ' ')
+                        . ($locale === 'en' ? ' KB' : ' Ko'))
+                : '';
+
+            // Date localisée (locale portée par l'instance Carbon : mois FR/EN)
+            $d->published_label = $d->published_at?->locale($locale)->isoFormat('MMMM YYYY');
         }
 
         // ── 5. Rendu ────────────────────────────────────────────────────────
         return view('pages.documents-index', compact(
             'locale', 'settings', 'page',
             'documents', 'categories', 'themes', 'compteurs', 'years',
+            'perPage', 'totalPages',
         ));
     }
 }

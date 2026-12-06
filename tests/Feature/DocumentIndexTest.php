@@ -98,8 +98,21 @@ class DocumentIndexTest extends TestCase
     {
         $this->makeDocument();
 
-        $this->get('/fr/documents')->assertOk();
-        $this->get('/en/documents')->assertOk();
+        $fr = $this->get('/fr/documents')->assertOk()->getContent();
+        $en = $this->get('/en/documents')->assertOk()->getContent();
+
+        // Contrat DOM des partials (JS §29) : ids, data-* et valeurs dynamiques.
+        foreach ([
+            'id="dl"', 'data-view="grid"', 'data-ps="9"',
+            'id="tt"', 'class="doc ', 'data-type="rapport"', 'data-theme="inst"',
+            'id="q"', 'id="th"', 'id="so"', 'id="em"', 'id="dpg"',
+        ] as $needle) {
+            $this->assertStringContainsString($needle, $fr, "Jeton DOM absent en FR : {$needle}");
+        }
+
+        // Libellés localisés (thèmes dynamiques via DocumentTheme).
+        $this->assertStringContainsString('Tous les thèmes', $fr);
+        $this->assertStringContainsString('All themes', $en);
     }
 
     public function test_le_controleur_prepare_les_categories_de_l_enum_avec_leurs_compteurs(): void
