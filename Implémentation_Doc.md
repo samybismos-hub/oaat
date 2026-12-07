@@ -60,6 +60,38 @@ Table `documents` : `id`, `title` (JSON, traduisible FR/EN), `type`
 - `config/oaat.php` : `documents.per_page = 9` (pagination dynamique §19.3).
 - Tests : `DocumentIndexTest` 8 ✓ / 68 assertions (assertions du contrat DOM).
 
+### Phase 4 — JS `oaat.js §29` ✅
+- `public/js/oaat.js` §29 (dernier bloc, après §28) : indexation des `article.doc`
+  (data-id/type/theme/sz/title/q) et état `dS` (q/type/th/sort/view/p).
+- Filtres : recherche `#q` (`nz()` — sans accent, comme `data-q`), thème `#th`,
+  onglets `#tt .tb[data-c]` (recalcul des `.cnt`, désactivation à 0) ; tri `#so`
+  (`rec`/`az`/`type`/`big` — ordre des types = ordre des onglets serveur) ; bascule
+  de vue `.vb` mémorisée dans `localStorage['oaat-docview']` ; `#rs` et `.emc`.
+- Pagination : `PS` lu dans `#dl[data-ps]` (config, PATTERNS §19.3), `#dpr`, `.dpn`,
+  `#dpp`/`#dpx` (disabled + `opacity-40`) ; vue tableau et en-tête `.th` réservés à
+  ≥ 1024 px (revérifié au `resize`).
+- Lien direct `#dN` : au chargement et sur `hashchange` (page recalculée + anneau
+  `ring-4 ring-ochre/50` pendant 2800 ms) ; `.cp` recopie `…#d{id}` (prime sur §18
+  dont le fragment serait `#{id}` seul).
+- Aucun `data-en` ajouté : libellés via `L(fr, en)` (PATTERNS §19.4).
+- Tests : `DocumentIndexTest` = 9 ✓ (dont le verrouillage du contrat §29).
+
+### Phase 5 — héro + sections de fin de maquette ✅
+- `partials/_documents_hero.blade.php` (nouveau) : bloc clair de la maquette
+  (`Documents.html` l.180-204) — fil d'Ariane `Accueil › Documents`, ligne
+  d'aperçu (« Centre de documentation · N documents · formats présents »), `h1`
+  et chapeau à filet ochre. **Remplace** `_hero_simple` (le héro sombre + ses
+  2 compteurs ne sont pas dans la maquette).
+- `partials/_documents_extra.blade.php` (nouveau) : les **deux sections de fin**
+  regroupées dans un seul partial — « Autres ressources » (l.416-444 : 3 cartes
+  vers `projets.index`, `galerie.index`, `actualites.index`) et « Un document est
+  introuvable ? » (l.446-457 : ancre `#aide`, bouton `mailto:` alimenté par
+  `Setting::email`, repli maquette).
+- `DocumentController` : `$formatsLabel` (extensions réellement présentes — la
+  maquette annonce « PDF, RTF, JPG ») et `$compteursProjets` (un seul comptage
+  SQL groupé par statut → carte Projets).
+- Aucun `data-en` ajouté (§19.4) ; textes via `$t()`.
+
 ## 5. Décisions prises
 - Catégories = valeurs de l'enum `DocumentType` (`rapport`, `attestation`,
   `etude`, `politique`, `formulaire`, `autre`) — **pas** les codes de la
@@ -77,5 +109,10 @@ Table `documents` : `id`, `title` (JSON, traduisible FR/EN), `type`
 
 ## 7. Étapes suivantes
 - ✅ Phase 3 : partials `_documents_filters` + `_documents_feed` + page (fait).
-- Phase 4 : JS `oaat.js §29` (filtres q/type/th, tri, pagination PS, vue
-  grille/tableau via `oaat-docview`, lien direct `#dN`).
+- ✅ Phase 4 : JS `oaat.js §29` (fait) — filtres q/type/th, tri, pagination `PS`
+  lue dans `#dl[data-ps]`, vue grille/tableau via `oaat-docview`, lien direct `#dN`.
+- ✅ Phase 5 : héro `_documents_hero` + bas de page `_documents_extra` (fait) —
+  toutes les sections de la maquette `Documents.html` sont désormais présentes.
+- Reste (hors maquette) : colonne `description` (ajout à la demande du client).
+- Bonus Phase 4 : correction du défaut documenté P8 (`§27` partenaires lisait encore
+  `PS=4` en dur au lieu de `#gr[data-ps]`).

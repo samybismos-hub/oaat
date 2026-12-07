@@ -17,7 +17,7 @@
     // Diapo 1 — 100 % éditable depuis « Pages du site » (page slug « accueil »).
     $slide1Title = trim((string) ($page?->getTranslation('title', $locale) ?? ''));
     $slide1Body  = trim(strip_tags((string) ($page?->getTranslation('body', $locale) ?? '')));
-    $slide1Intro = \Illuminate\Support\Str::limit($slide1Body, 160);
+    $slide1Intro = $slide1Body  //\Illuminate\Support\Str::limit($slide1Body, 160);
 @endphp
 <section id="accueil"
          class="group relative h-[80vh] min-h-[560px] overflow-hidden bg-deep text-white"

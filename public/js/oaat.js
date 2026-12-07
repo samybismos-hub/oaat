@@ -384,7 +384,9 @@ if(ctEl&&feed){
 /* 27 Partenaires — Filtres, pagination, recherche (#pt/#q/#pgn/#em) */
 const pt=$('#pt'),CARDS=$$('.pc');
 if(pt&&CARDS.length){
-  const TBS=$$('.tb',pt),PNS=$$('#pgn .pn'),PS=4,gr=$('#gr'),em2=$('#em'),q2=$('#q'),pp=$('#pp'),pnx=$('#pnx'),rc2=$('#rc'),rr=$('#rr');
+  const TBS=$$('.tb',pt),PNS=$$('#pgn .pn'),gr=$('#gr'),em2=$('#em'),q2=$('#q'),pp=$('#pp'),pnx=$('#pnx'),rc2=$('#rc'),rr=$('#rr');
+  /* PS lu dans la config exposée par le serveur (#gr[data-ps]) — PATTERNS §19.3 */
+  const PS=Math.max(1,+((gr&&gr.dataset.ps)||4));
   let ct='',qs='',pg=1;
   const ok2=(e,k)=>(!k||e.dataset.c==k)&&(!qs||(e.dataset.q||'').includes(qs));
   const apply2=()=>{
@@ -417,5 +419,75 @@ if(lngEl){
   const setL=(l,say,fade)=>{try{localStorage.setItem('oaat-lang',l)}catch(e){}document.documentElement.lang=l;document.title=TT[l]||document.title;$$('#lng button').forEach(b=>{const on=b.dataset.l==l;b.classList.toggle('text-ochre',on);b.classList.toggle('font-bold',on);b.setAttribute('aria-pressed',on)});const m=$('main'),go=()=>{tr2();apply2();if(m)m.classList.remove('opacity-0')};if(fade&&m){m.classList.add('opacity-0');setTimeout(go,150)}else go();if(say)toast(l=='en'?'Language: English':'Langue : Français')};
   $$('#lng button').forEach(b=>b.onclick=()=>b.dataset.l!=document.documentElement.lang&&setL(b.dataset.l,1));
   setL(document.documentElement.lang||'fr',0,false)
+}
+
+/* 29 Page documents — Filtres (recherche/type/thème), tri, pagination et vue
+   grille/tableau. Migré du moteur de recherche de Documents.html (maquette).
+   Le JS ne crée aucun HTML : il filtre, trie et pagine les <article class="doc">
+   servis par PHP (data-id/type/theme/sz/title/q — cf. Implémentation_Doc.md §3).
+   Ne s'actionne que si la liste #dl et les onglets #tt sont présents. */
+const dLST=$('#dl'),dTBS=$$('#tt .tb');
+if(dLST&&dTBS.length){
+  /* 29.1 Indexation des documents du rendu serveur */
+  const dIT=$$('article.doc',dLST).map((el,i)=>{const d=el.dataset;return{el,i,id:+d.id,type:d.type||'',th:d.theme||'',q:d.q||'',tt:d.title||'',sz:+d.sz||0}});
+  /* Taille de page lue dans la config exposée par le serveur (#dl[data-ps]) */
+  const dPS=Math.max(1,+dLST.dataset.ps||9);
+  const dS={q:'',type:'',th:'',sort:'rec',view:'grid',p:1};
+  const dQR=$('#q'),dTH=$('#th'),dSO=$('#so'),dRS=$('#rs'),dRC=$('#rc'),dEM=$('#em'),dPG=$('#dpg'),dPR=$('#dpr'),dPP=$('#dpp'),dPX=$('#dpx'),dVB=$$('.vb');
+  const dPN=$$('#dpg .dpn');
+  /* Ordre de tri « type » = ordre des onglets rendus par le serveur (DocumentType) */
+  const dTORD=dTBS.map(b=>b.dataset.c).filter(Boolean);
+  const dStore=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}};
+  const dSorts={rec:(a,b)=>a.i-b.i,az:(a,b)=>a.tt.localeCompare(b.tt),big:(a,b)=>b.sz-a.sz||a.i-b.i,type:(a,b)=>dTORD.indexOf(a.type)-dTORD.indexOf(b.type)||a.i-b.i};
+  const dMatch=(it,skip)=>((skip=='q'||!dS.q||dS.q.split(' ').every(w=>it.q.includes(w)))&&(skip=='type'||!dS.type||it.type==dS.type)&&(skip=='th'||!dS.th||it.th==dS.th));
+  /* 29.2 Tri du DOM (l'en-tête .th reste le premier enfant de #dl) */
+  const dSetSort=()=>dLST.append(...[...dIT].sort(dSorts[dS.sort]).map(i=>i.el));
+  /* 29.3 Rafraîchissement global : visibilité, onglets, vue, compteurs, pagination */
+  const dTable=()=>dS.view=='table'&&innerWidth>=1024;
+  const dRefresh=()=>{
+    const vis=[...dIT].sort(dSorts[dS.sort]).filter(it=>dMatch(it)),pages=Math.max(1,Math.ceil(vis.length/dPS));
+    if(dS.p>pages)dS.p=pages;
+    dIT.forEach(it=>{const i=vis.indexOf(it);it.el.classList.toggle('!hidden',i<(dS.p-1)*dPS||i>=dS.p*dPS)});
+    dTBS.forEach(b=>{const k=b.dataset.c,cn=$('.cnt',b);if(cn)cn.textContent=dIT.filter(it=>dMatch(it,'type')&&(!k||it.type==k)).length;sw(b,k==dS.type,'border-lake text-lake','border-transparent text-ink/70');b.setAttribute('aria-selected',k==dS.type?'true':'false');const off=!!k&&cn&&cn.textContent=='0';b.disabled=off;b.classList.toggle('opacity-40',off);b.classList.toggle('pointer-events-none',off)});
+    const tv=dTable();
+    dLST.dataset.view=tv?'table':'grid';
+    sw(dLST,tv,'flex flex-col','grid gap-6 sm:grid-cols-2 lg:grid-cols-3 [grid-auto-flow:dense]');
+    dVB.forEach(b=>{const on=b.dataset.v==(tv?'table':'grid');sw(b,on,'bg-mist text-lake','text-ink/60');b.setAttribute('aria-pressed',on?'true':'false')});
+    if(dEM)dEM.classList.toggle('hidden',vis.length>0);
+    if(dSO)dSO.value=dS.sort;
+    if(dTH)dTH.value=dS.th;
+    const n=vis.length,f=n?(dS.p-1)*dPS+1:0,l=Math.min(n,dS.p*dPS);
+    if(dRC)dRC.textContent=n+' '+L(n>1?'documents':'document',n>1?'documents':'document');
+    if(dRS)dRS.classList.toggle('hidden',!(dS.q||dS.type||dS.th));
+    $$('.th',dLST).forEach(h=>h.classList.toggle('!hidden',!tv||!n));
+    if(dPR)dPR.textContent=n?L('Affichage de ','Showing ')+f+'–'+l+L(' sur ',' of ')+n:'';
+    if(dPG)dPG.classList.toggle('hidden',pages<2);
+    dPN.forEach((b,i)=>{b.classList.toggle('hidden',i>=pages);const on=i+1==dS.p;sw(b,on,'border-lake bg-lake text-white','border-line text-ink hover:border-lake hover:text-lake');b.setAttribute('aria-current',on?'page':'false')});
+    [[dPP,dS.p<=1],[dPX,dS.p>=pages]].forEach(([b,d])=>{if(!b)return;b.disabled=d;b.classList.toggle('opacity-40',d)});
+  };
+  /* 29.4 Commandes : onglets, recherche, thème, tri, vue, réinitialisation, pagination */
+  const dGo=p=>{dS.p=p;dRefresh();dLST.scrollIntoView({behavior:rm?'auto':'smooth',block:'start'})};
+  const dClear=()=>{dS.q='';dS.type='';dS.th='';if(dQR)dQR.value='';dS.p=1;dRefresh()};
+  const dTT=$('#tt');
+  if(dTT)dTT.onclick=e=>{const b=e.target.closest('.tb');if(!b||b.disabled)return;dS.type=b.dataset.c;dS.p=1;dRefresh();b.scrollIntoView({inline:'center',block:'nearest',behavior:rm?'auto':'smooth'})};
+  if(dQR)dQR.oninput=e=>{dS.q=nz(e.target.value.trim());dS.p=1;dRefresh()};
+  if(dTH)dTH.onchange=e=>{dS.th=e.target.value;dS.p=1;dRefresh()};
+  if(dSO)dSO.onchange=e=>{dS.sort=e.target.value;dS.p=1;dSetSort();dRefresh()};
+  if(dRS)dRS.onclick=dClear;
+  $$('.emc').forEach(b=>b.onclick=dClear);
+  dVB.forEach(b=>b.onclick=()=>{dS.view=b.dataset.v;dStore('oaat-docview',dS.view);dRefresh()});
+  if(dPG)dPG.onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;if(b.id=='dpp')dGo(dS.p-1);else if(b.id=='dpx')dGo(dS.p+1);else if(b.dataset.p)dGo(+b.dataset.p)};
+  /* La vue tableau et l'en-tête .th ne s'appliquent qu'à partir de 1024px */
+  addEventListener('resize',()=>dRefresh());
+  /* 29.5 Copier le lien direct du document (#dN) — prime sur le §18 générique */
+  $$('.cp',dLST).forEach(b=>b.onclick=()=>{const u=location.href.split('#')[0]+'#d'+b.dataset.id,i=$('#cpi'),ok=()=>toast(L('Lien copié dans le presse-papiers.','Link copied to the clipboard.')),fb=()=>{if(i){i.value=u;i.select();try{document.execCommand('copy')}catch(e){}}ok()};navigator.clipboard?navigator.clipboard.writeText(u).then(ok,fb):fb()});
+  /* 29.6 Raccourcis clavier (mêmes conventions que les autres pages) */
+  addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const tg=e.target.tagName;if(tg=='INPUT'||tg=='SELECT'||tg=='TEXTAREA'){if(e.key=='Escape')e.target.blur();return}if(e.key=='/'&&dQR){e.preventDefault();dQR.focus()}});
+  /* 29.7 Lien direct #dN (au chargement et à chaque changement de hash) */
+  let dH0=location.hash;
+  const dHash=()=>{const h=dH0||location.hash;dH0='';const mm=h.match(/^#d(\d+)$/);if(!mm)return;const it=dIT.find(i=>i.id==+mm[1]);if(!it)return;dClear();dS.p=Math.floor([...dIT].sort(dSorts[dS.sort]).indexOf(it)/dPS)+1;dRefresh();setTimeout(()=>{it.el.scrollIntoView({block:'center',behavior:rm?'auto':'smooth'});sw(it.el,true,'ring-4 ring-ochre/50');setTimeout(()=>sw(it.el,false,'ring-4 ring-ochre/50'),2800)},rm?0:450)};
+  /* 29.8 Initialisation : vue mémorisée (oaat-docview), tri, lien direct */
+  const dV=dStore('oaat-docview');if(dV=='table'||dV=='grid')dS.view=dV;
+  dSetSort();dRefresh();dHash();addEventListener('hashchange',dHash);
 }
 });

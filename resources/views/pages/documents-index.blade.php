@@ -1,7 +1,9 @@
 {{--
     pages/documents-index.blade.php — Page « Documents & publications ».
     ───────────────────────────────────────────────────────────────────────────
-    Assemble les partials _hero_simple, _documents_filters, _documents_feed.
+    Assemble les partials _documents_hero, _documents_filters, _documents_feed
+    et _documents_extra (les deux sections de fin de maquette : « Autres
+    ressources » et « Un document est introuvable ? »).
     Le JS (oaat.js §29) est poussé dans la stack `scripts`.
     Contrat DOM : cf. Implémentation_Doc.md §3.
 
@@ -13,6 +15,8 @@
         $years       Collection d'années (triées)
         $perPage     int — taille de page (config oaat.documents.per_page)
         $totalPages  int — nombre de pages (calculé contrôleur)
+        $formatsLabel      string — extensions présentes (« PDF, RTF, JPG »)
+        $compteursProjets  ['total' => int, 'realises' => int, 'a_financer' => int]
         $settings    Setting::current()
         $page        Page|? — slug 'documents'
         $locale      string
@@ -52,16 +56,12 @@
 
 @section('content')
 
-    {{-- ═══════ HÉRO : titre, compteurs ══════════════════════════════════════ --}}
-    @include('partials._hero_simple', [
-        'page'   => $page,
-        'crumb'  => $t('Documents', 'Documents'),
-        'stats'  => [
-            ['valeur' => $compteurs['total'] ?? 0, 'fr' => 'documents', 'en' => 'documents'],
-            ['valeur' => $compteurs['years'] ?? 0, 'fr' => 'ans de parution', 'en' => 'years of publication'],
-        ],
-        'locale' => $locale,
-        't'      => $t,
+    {{-- ═══════ HÉRO : fil d'Ariane, titre, formats présents ═════════════════ --}}
+    @include('partials._documents_hero', [
+        'compteurs'    => $compteurs,
+        'formatsLabel' => $formatsLabel,
+        'locale'       => $locale,
+        't'            => $t,
     ])
 
     {{-- ═══════ CORPS : onglets catégories (#sn) + outils & liste (#liste) ═══ --}}
@@ -90,6 +90,14 @@
 
     {{-- Champ invisible pour la copie de lien (JS §18) --}}
     <input id="cpi" class="sr-only" tabindex="-1" aria-hidden="true" readonly>
+
+    {{-- ═══════ BAS DE PAGE : autres ressources + document introuvable ═══════ --}}
+    @include('partials._documents_extra', [
+        'compteursProjets' => $compteursProjets,
+        'settings'         => $settings,
+        'locale'           => $locale,
+        't'                => $t,
+    ])
 
 @stop
 

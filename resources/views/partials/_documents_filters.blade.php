@@ -12,7 +12,7 @@
         $locale      string
         $t           helper
 --}}
-<div id="sn" class="sticky top-[60px] z-30 border-b border-line bg-white/95 backdrop-blur print:static">
+<div id="sn" class="sticky top-[73px] z-30 border-b border-line bg-white/95 backdrop-blur print:static">
     <div class="mx-auto max-w-7xl px-5 lg:px-8">
         <div id="tt" role="tablist" aria-label="{{ $t('Catégories de documents', 'Document categories') }}"
              class="flex flex-nowrap overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
@@ -30,3 +30,4 @@
         </div>
     </div>
 </div>
+

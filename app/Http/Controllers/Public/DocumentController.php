@@ -4,8 +4,10 @@ namespace App\Http\Controllers\Public;
 
 use App\Enums\DocumentTheme;
 use App\Enums\DocumentType;
+use App\Enums\ProjectStatus;
 use App\Models\Document;
 use App\Models\Page;
+use App\Models\Project;
 use App\Models\Setting;
 use Illuminate\Support\Str;
 
@@ -15,6 +17,7 @@ use Illuminate\Support\Str;
  * PATTERNS §15 — squelette type :
  *   1. Données de base         2. Catégories + thèmes (compteurs SQL)
  *   3. Années + compteurs      4. Pré-calculs par document
+ *   4bis. Formats du héro      4ter. Cartes « Autres ressources »
  *   5. Rendu
  *
  * @see resources/views/pages/documents-index.blade.php
@@ -158,11 +161,41 @@ class DocumentController
             $d->published_label = $d->published_at?->locale($locale)->isoFormat('MMMM YYYY');
         }
 
+        // ── 4bis. Formats réellement présents (ligne d'aperçu du héro) ──────
+        // La maquette annonce « PDF, RTF, JPG » : on affiche à la place les
+        // extensions réellement présentes, dans l'ordre des documents.
+        $formatsLabel = $documents
+            ->pluck('file_extension')
+            ->filter()
+            ->map(fn ($ext) => strtoupper((string) $ext))
+            ->unique()
+            ->implode(', ');
+
+        // ── 4ter. Cartes « Autres ressources » (bas de page) ────────────────
+        // Un seul comptage SQL groupé par statut (PATTERNS §9). « réalisés »
+        // regroupe les projets terminés et en cours, comme la page Projets.
+        $projetsParStatut = [];
+        foreach (Project::query()
+            ->published()
+            ->selectRaw('status, count(*) as cnt')
+            ->groupBy('status')
+            ->get() as $item) {
+            if ($item->status !== null) {
+                $projetsParStatut[$item->status->value] = (int) $item->cnt;
+            }
+        }
+
+        $compteursProjets = [
+            'total'      => array_sum($projetsParStatut),
+            'realises'   => ($projetsParStatut[ProjectStatus::Completed->value] ?? 0)
+                + ($projetsParStatut[ProjectStatus::Ongoing->value] ?? 0),
+            'a_financer' => $projetsParStatut[ProjectStatus::AwaitingFunding->value] ?? 0,
+        ];
         // ── 5. Rendu ────────────────────────────────────────────────────────
         return view('pages.documents-index', compact(
             'locale', 'settings', 'page',
             'documents', 'categories', 'themes', 'compteurs', 'years',
-            'perPage', 'totalPages',
+            'perPage', 'totalPages', 'formatsLabel', 'compteursProjets',
         ));
     }
 }

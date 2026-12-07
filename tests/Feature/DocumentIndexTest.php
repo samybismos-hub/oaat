@@ -253,4 +253,32 @@ class DocumentIndexTest extends TestCase
         // data-title : titre normalisé sans accent.
         $this->assertSame("presentation de l'oaat", $doc->titleSlug);
     }
+
+    /**
+     * Le moteur côté client (oaat.js §29) ne peut pas être exécuté par PHPUnit :
+     * on verrouille donc son contrat — le bloc §29 existe et s'appuie sur les
+     * sélecteurs servis par les partials (filtres, tri, pagination, vue, lien #dN).
+     */
+    public function test_le_script_public_contient_le_moteur_de_filtrage_des_documents(): void
+    {
+        $js = file_get_contents(public_path('js/oaat.js'));
+
+        $this->assertNotFalse($js, 'public/js/oaat.js est introuvable.');
+        $this->assertStringContainsString('/* 29 Page documents', $js);
+
+        // Sélecteurs du contrat DOM (Partial _documents_filters / _documents_feed).
+        foreach (['#dl', '#tt .tb', 'article.doc', '#dpg', '#dpr', '#dpp', '#dpx', '#em', '.cp', 'oaat-docview'] as $needle) {
+            $this->assertStringContainsString($needle, $js, "Le JS §29 ne référence pas : {$needle}");
+        }
+
+        // Pagination dynamique (PATTERNS §19.3) : la taille de page vient du DOM.
+        $this->assertStringContainsString('+dLST.dataset.ps', $js);
+
+        // Copie du lien direct : le fragment #dN n'est pas le #N générique du §18.
+        $this->assertStringContainsString("'#d'+b.dataset.id", $js);
+
+        // Lien direct #dN (chargement + hashchange).
+        $this->assertStringContainsString('/^#d(\\d+)$/', $js);
+        $this->assertStringContainsString("addEventListener('hashchange'", $js);
+    }
 }

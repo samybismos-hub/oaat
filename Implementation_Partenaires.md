@@ -90,7 +90,7 @@
 | **P5** | Projets associés dans la carte partenaire | Vue + Contrôleur | ✅ FAIT — eager loading, take(maxProjectsListed), projetsRestants |
 | **P6** | Période/budget cumulé par partenaire | Contrôleur | ✅ FAIT — annee_min/max, budget, budgetLabel dans $statsPart |
 | **P7** | Lien actif navigation header | `_header.blade.php` | Faible |
-| **P8** | PS=4 hardcodé → lire `data-ps` de `#gr` | `oaat.js:387` | Faible |
+| **P8** | PS=4 hardcodé → lire `data-ps` de `#gr` | `oaat.js:387` | ✅ FAIT (Phase 4 Documents) — `PS=Math.max(1,+((gr&&gr.dataset.ps)||4))` |
 | **P9** | Test Feature `PartenairePageTest` | `tests/Feature/` | Moyenne |
 
 ### Priorité 🟢 Améliorations
@@ -364,7 +364,9 @@ Le contrôleur `PartenaireController@index` pré-calcule déjà toutes les clés
 **À faire** : Mettre à jour `PartnerSeeder` pour assigner `category` aux partenaires selon le tableau §9.
 
 ### 11.7 — PS=4 → lire `data-ps` (P8)
-**À faire** : Dans `oaat.js:387`, remplacer `PS=4` par `PS=+(gr?.dataset.ps||4)`.
+✅ **FAIT** (`oaat.js §27`) : `const PS=Math.max(1,+((gr&&gr.dataset.ps)||4));`
+Le nombre de pages côté client coïncide désormais avec les boutons `.pn` rendus par
+le serveur depuis `config('oaat.partenaires.per_page')` (PATTERNS §19.3).
 
 
 ## 12. Checklist correction
