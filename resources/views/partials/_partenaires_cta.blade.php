@@ -11,10 +11,9 @@
                 <h2 class="mt-3 font-serif text-3xl font-semibold leading-tight text-white md:text-5xl" data-en="A partnership in three steps" id="t-stp">{{ $t('Un partenariat en trois étapes', 'A partnership in three steps') }}</h2>
             </div>
             <a class="bg-ochre px-7 py-4 text-center font-semibold text-deep transition hover:bg-white"
-               href="mailto:oaatrdc2000@gmail.com?subject={{ $t('Devenir%20partenaire%20de%20l%E2%80%99OAAT', 'Become%20an%20OAAT%20partner') }}&amp;body={{ $t('Bonjour%2C%0A%0ANous%20souhaitons%20%C3%A9tudier%20un%20partenariat%20avec%20l%E2%80%99OAAT.%0A%0AMerci%20d%E2%80%99avance%2C', 'Hello%2C%0A%0AWe%20would%20like%20to%20explore%20a%20partnership%20with%20OAAT.%0A%0AThank%20you%2C') }}"
-               data-href-fr="mailto:oaatrdc2000@gmail.com?subject=Devenir%20partenaire%20de%20l%E2%80%99OAAT&amp;body=Bonjour%2C%0A%0ANous%20souhaitons%20%C3%A9tudier%20un%20partenariat%20avec%20l%E2%80%99OAAT.%0A%0AMerci%20d%E2%80%99avance%2C"
-               data-href-en="mailto:oaatrdc2000@gmail.com?subject=Become%20an%20OAAT%20partner&amp;body=Hello%2C%0A%0AWe%20would%20like%20to%20explore%20a%20partnership%20with%20OAAT.%0A%0AThank%20you%2C"
-               data-en="Become a partner">{{ $t('Devenir partenaire', 'Become a partner') }}</a>
+               href="{{ route('contact', ['locale'=> $locale, 'objet'=> 'p']) }}">
+               {{ $t('Devenir partenaire', 'Become a partner') }}
+            </a>
         </div>
 
         <!-- Étapes -->

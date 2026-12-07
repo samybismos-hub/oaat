@@ -88,6 +88,6 @@
             </p>
         </div>
         <a class="bg-lake px-7 py-3.5 text-center font-semibold text-white transition hover:bg-deep"
-           href="mailto:{{ $mailto }}">{{ $t('Nous écrire', 'Write to us') }}</a>
+           href="{{ route('contact', ['locale' => $locale, 'objet' => 'i']) }}">{{ $t('Nous écrire', 'Write to us') }}</a>
     </div>
 </section>
