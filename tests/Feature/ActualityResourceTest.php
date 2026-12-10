@@ -154,6 +154,12 @@ class ActualityResourceTest extends TestCase
             ->assertFormFieldExists('title.en')
             ->assertFormFieldExists('body.fr')
             ->assertFormFieldExists('body.en')
+            
+            ->assertFormFieldExists('photo_caption.fr')
+            ->assertFormFieldExists('photo_caption.en')
+            ->assertFormFieldExists('photo_credit.fr')
+            ->assertFormFieldExists('photo_credit.en')
+
             ->assertFormFieldExists('cover')
             ->assertFormFieldExists('published_at')
             ->assertFormFieldExists('slug')
@@ -182,6 +188,8 @@ class ActualityResourceTest extends TestCase
             ->fillForm([
                 'title.fr' => 'Nos actions à Kindu',
                 'title.en' => 'Our actions in Kindu',
+                'summary.fr' => 'Un programme de sécurité alimentaire pour les communautés de Kindu.',
+                'summary.en' => 'A food security programme for the communities of Kindu.',
                 'body.fr' => '<p>Un programme de sécurité alimentaire.</p>',
                 'published_at' => '2026-03-01 08:30:00',
             ])
@@ -194,6 +202,7 @@ class ActualityResourceTest extends TestCase
         $this->assertNotNull($actuality, "L'actualité aurait dû être créée.");
         $this->assertSame('Nos actions à Kindu', $actuality->getTranslation('title', 'fr'));
         $this->assertSame('Our actions in Kindu', $actuality->getTranslation('title', 'en'));
+        $this->assertSame('Un programme de sécurité alimentaire pour les communautés de Kindu.', $actuality->getTranslation('summary', 'fr'));
         $this->assertNotNull($actuality->published_at);
     }
 

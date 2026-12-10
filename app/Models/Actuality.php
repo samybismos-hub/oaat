@@ -14,8 +14,8 @@ use Spatie\MediaLibrary\MediaCollections\Models\Media;
 use Spatie\Translatable\Attributes\Translatable;
 use Spatie\Translatable\HasTranslations;
 
-#[Fillable(['title', 'slug', 'summary', 'body', 'category', 'published_at', 'is_featured'])]
-#[Translatable('title', 'summary', 'body')]
+#[Fillable(['title', 'slug', 'summary', 'body', 'category', 'published_at', 'is_featured', 'photo_caption', 'photo_credit'])]
+#[Translatable('title', 'summary', 'body', 'photo_caption', 'photo_credit')]
 class Actuality extends Model implements HasMedia
 {
     use HasFactory, HasTranslations, InteractsWithMedia;
@@ -64,6 +64,29 @@ class Actuality extends Model implements HasMedia
     {
         return trim($this->getTranslation('summary', $locale) ?? '');
     }
+
+    /**
+     * Légende de la photo de couverture, dans la langue demandée, avec repli sur
+     * le français. Saisie par l'administrateur (jamais un texte de la maquette).
+     */
+    public function photoCaptionLabel(string $locale = 'fr'): string
+    {
+        $value = $this->getTranslation('photo_caption', $locale) ?? '';
+
+        return trim(is_string($value) ? $value : '');
+    }
+
+    /**
+     * Crédit de la photo de couverture (nom de l'auteur de l'image), dans la langue
+     * demandée, avec repli sur le français. Le mot « Crédit » est ajouté par la vue.
+     */
+    public function photoCreditLabel(string $locale = 'fr'): string
+    {
+        $value = $this->getTranslation('photo_credit', $locale) ?? '';//?: $this->getTranslation('photo_credit', 'fr');
+
+        return trim(is_string($value) ? $value : '');
+    }
+
 
     public function scopePublished(Builder $query): Builder
     {

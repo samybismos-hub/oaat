@@ -99,6 +99,31 @@ class Page extends Model implements HasMedia
 
         return Str::limit(trim(strip_tags(is_string($body) ? $body : '')), 155);
     }
+
+
+    /**
+     * Texte d'introduction de la page : son premier paragraphe, sans balises.
+     *
+     * Sert de texte institutionnel réutilisable — par exemple l'encadré
+     * « À propos de l'OAAT » de la fiche actualité, alimenté par la page
+     * Organisation. Repli sur le français (PATTERNS §5).
+     */
+    public function introText(string $locale): string
+    {
+        $body = (string) ($this->getTranslation('body', $locale) ?: $this->getTranslation('body', 'fr'));
+
+        // Les pages riches contiennent plusieurs sections : on ne garde que le
+        // premier paragraphe <p>…</p>. À défaut, tout le corps sans ses balises.
+        if (preg_match('#<p\b[^>]*>(.*?)</p>#is', $body, $m) === 1) {
+            $body = $m[1];
+        }
+
+        return trim(html_entity_decode(strip_tags($body), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+    }
+
+
+
+
     public function timelineFor(string $locale): array
     {
         $values = $this->getTranslation('timeline', $locale) ?? [];

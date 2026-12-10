@@ -154,3 +154,4 @@ GalerieController@index
 1. **`AlbumSeeder`** — photos + `custom_properties`
 2. **`GalerieIndexTest`** — validation des données
 3. **`PATTERNS.md` §16** — dettes D1→D5
+

@@ -231,3 +231,6 @@ Simulation pure (validation email, 1.1s, toast). Aucun endpoint. **Non inclus** 
 - **État vide** `#em` (affiché par JS)
 - Attributs JS : `data-cat`, `data-q` (normalizedQuery), `data-r`, `id=aN`, `.cp[data-id]`
 - Badge catégorie : `$actu->category->getLabelFor($locale)`
+
+
+Mise à jour : §1.1 (modèle), §1.3, __§2.2__ (la vue `show` passe en ✅), __§5.2__ (nouveau code du contrôleur), §4/§7 (photo), + nouvelle sous-section « Champs éditoriaux de la fiche actualité ».

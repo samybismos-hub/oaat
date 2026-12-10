@@ -52,6 +52,20 @@ class ActualityForm
                                     ->helperText('Un résumé de 1 à 3 phrases, saisi volontairement — pas un extrait automatique du corps. Il s\'affiche sur la page d\'accueil et dans le flux d\'actualités (liste).')
                                     ->rows(3)
                                     ->maxLength(500),
+                                
+                                \Filament\Forms\Components\Textarea::make('photo_caption.fr')
+                                    ->label('Légende de la photo (FR)')
+                                    ->rows(2)
+                                    ->maxLength(300)
+                                    ->helperText('Décrit l’image affichée en tête de l’actualité (ex. : journée de rencontre avec les partenaires, Bukavu.).'),
+
+                                TextInput::make('photo_credit.fr')
+                                    ->label('Crédit photo (FR)')
+                                    ->maxLength(120)
+                                    ->helperText('Nom de l’auteur de la photo (ex. : OAAT). Le mot « Crédit » est ajouté automatiquement.'),
+
+
+
                             ]),
 
                         Tab::make('English')
@@ -70,8 +84,19 @@ class ActualityForm
                                     ->required()
                                     ->helperText('A 1 to 3 sentence summary, voluntarily entered — not an automatic excerpt from the body. It is displayed on the homepage and in the news feed (list view).')
                                     ->rows(3)
-
                                     ->maxLength(500),
+
+                                \Filament\Forms\Components\Textarea::make('photo_caption.en')
+                                    ->label('Photo caption (EN)')
+                                    ->rows(2)
+                                    ->maxLength(300)
+                                    ->helperText('If you leave this field empty, the French caption will be used as a fallback.'),
+
+                                TextInput::make('photo_credit.en')
+                                    ->label('Photo credit (EN)')
+                                    ->maxLength(120)
+                                    ->helperText('Name of the photographer (e.g. OAAT). The word “Credit” is added automatically.'),
+
                             ]),
                     ])
                     ->columnSpanFull(),

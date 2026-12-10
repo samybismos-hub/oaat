@@ -31,9 +31,21 @@ class ActualitySeeder extends Seeder
                     'fr' => "<p>Depuis sa création, l'OAAT intervient aux côtés des communautés de l'Est de la République Démocratique du Congo dans les domaines de l'aménagement des territoires, de la sécurité alimentaire, de l'éducation, de la santé, de l'eau et de l'assainissement.</p><p>Retrouvez l'ensemble de nos domaines d'intervention et de nos projets dans les rubriques correspondantes du site.</p>",
                     'en' => '<p>Since its creation, OAAT has been working alongside communities in eastern Democratic Republic of Congo in the fields of land planning, food security, education, health, water and sanitation.</p><p>Discover all our areas of intervention and our projects in the dedicated sections of this website.</p>',
                 ],
+
                 'category' => 'publication',
                 'published_at' => null,
+
+                'photo_caption' => [
+                    'fr' => 'Journée de rencontre avec les partenaires à Bukavu.',
+                    'en' => 'Meeting day with partners in Bukavu.',
+                ],
+                'photo_credit' => [
+                    'fr' => 'OAAT',
+                    'en' => 'OAAT',
+                ],
+
             ],
+
             [
                 'slug' => 'projets-en-attente-de-financement',
                 'title' => [
@@ -50,6 +62,16 @@ class ActualitySeeder extends Seeder
                 ],
                 'category' => 'projet',
                 'published_at' => null,
+
+                'photo_caption' => [
+                    'fr' => 'Journée de rencontre avec les partenaires à Bukavu.',
+                    'en' => 'Meeting day with partners in Bukavu.',
+                ],
+                'photo_credit' => [
+                    'fr' => 'OAAT',
+                    'en' => 'OAAT',
+                ],
+
             ],
         ];
 
