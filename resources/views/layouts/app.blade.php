@@ -21,6 +21,7 @@
 
     {{-- ─── Tailwind CSS v4 (CDN) ─────────────────────────── --}}
     <script src="https://cdn.tailwindcss.com"></script>
+    <!--link rel="stylesheet" href="build/assets/app-Cd2UOiEs.css"-->
 
     {{-- ─── Configuration Tailwind : couleurs, polices, animations ─── --}}
     <script>
