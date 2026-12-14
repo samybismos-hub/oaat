@@ -2,10 +2,13 @@
 
 namespace App\Http\Controllers\Public;
 
+use App\Models\Document;
 use App\Models\Domain;
 use App\Models\Page;
+use App\Models\Partner;
 use App\Models\Project;
 use App\Models\Setting;
+use Illuminate\Support\Str;
 
 class DomaineController
 {
@@ -120,16 +123,144 @@ class DomaineController
     }
 
 
+    /**
+     * Fiche publique d'un domaine d'intervention.
+     *
+     * PATTERNS §15 — squelette type :
+     *   1. Données de base        2. Familles de la maquette (réalisés / à financer)
+     *   3. Période d'activité      4. Partenaires dédupliqués
+     *   5. Compteurs               6. Lignes & bloc « Projet à financer »
+     *   7. Documents récents       8. Autres domaines     9. Rendu
+     *
+     * @see resources/views/pages/domaines-show.blade.php
+     */
     public function show(string $locale, string $slug): mixed
     {
+        // ── 1. Données de base ──────────────────────────────────────────────
         $domaine = Domain::query()
             ->where('slug', $slug)
-            ->with('projects', fn ($q) => $q->published()->latest('published_at'))
+            ->with('projects', fn ($q) => $q->published()->with('partners')->latest('published_at'))
             ->firstOrFail();
 
-        return view('pages.domaines-show', [
-            'domaine' => $domaine,
-            'locale'  => $locale,
-        ]);
+        $settings     = Setting::current();
+        $pageDomaines = Page::query()->where('slug', 'domaines')->first();
+
+        $projets = $domaine->projects;
+
+        // ── 2. Familles de la maquette : « d » = réalisés/en cours, « w » = à financer ──
+        $realises = $projets
+            ->filter(fn (Project $p) => $p->statut_court === 'd')
+            ->sortByDesc(fn (Project $p) => $p->year() ?? 0)
+            ->values();
+
+        $aFinancer = $projets
+            ->filter(fn (Project $p) => $p->statut_court === 'w')
+            ->sortByDesc(fn (Project $p) => $p->year() ?? 0)
+            ->values();
+
+        // ── 3. Période d'activité du domaine (min–max des années) ────────────
+        $annees = $realises->concat($aFinancer)
+            ->map(fn (Project $p) => $p->year())
+            ->filter()
+            ->values();
+
+        $periode = $annees->isEmpty() ? '' : $annees->min().'–'.$annees->max();
+
+        // ── 4. Entités partenaires dédupliquées par ID (jamais de split de chaîne) :
+        // un même partenaire peut être bailleur d'un projet et exécutant d'un autre.
+        $partenaires = $projets
+            ->flatMap(fn (Project $p) => $p->partners)
+            ->unique('id')
+            ->sortBy('name')
+            ->values()
+            ->map(fn (Partner $part) => (object) [
+                'nom'       => (string) $part->name,
+                'initiales' => Str::upper(Str::substr((string) $part->name, 0, 4)),
+                'url'       => route('partenaires', ['locale' => $locale]).'#r-'.Str::slug((string) $part->name),
+            ]);
+
+        // ── 5. Compteurs de la fiche (PATTERNS §9 — jamais de count() dans la vue) ──
+        $compteurs = [
+            'realises'       => $realises->count(),
+            'a_financer'     => $aFinancer->count(),
+            'partenaires'    => $partenaires->count(),
+            'premier_projet' => $annees->isEmpty() ? null : (int) $annees->min(),
+        ];
+
+        // ── 6. Lignes « Projets réalisés » (année, titre, méta, lien vers la fiche) ──
+        $realisations = $realises->map(fn (Project $p) => (object) [
+            'url'   => route('projets.show', ['locale' => $locale, 'slug' => $p->slug]),
+            'annee' => $p->year() ?? '',
+            'titre' => (string) ($p->getTranslation('title', $locale) ?: $p->getTranslation('title', 'fr')),
+            'meta'  => collect([
+                $p->funderLabel($locale),
+                $p->budgetLabel($locale),
+                $p->beneficiariesLabel($locale),
+            ])->reject(fn ($v) => $v === '' || $v === '—')->implode(' · '),
+        ])->values();
+
+        // ── 7. « Projet à financer » mis en avant (le plus récent) ───────────
+        $projetFinance = null;
+        if ($projetAF = $aFinancer->first()) {
+            $projetFinance = (object) [
+                'url'           => route('projets.show', ['locale' => $locale, 'slug' => $projetAF->slug]),
+                'titre'         => (string) ($projetAF->getTranslation('title', $locale) ?: $projetAF->getTranslation('title', 'fr')),
+                'description'   => (string) ($projetAF->getTranslation('objectives', $locale) ?: $projetAF->getTranslation('objectives', 'fr')),
+                'budget'        => $projetAF->budgetLabel($locale),
+                'duree'         => $projetAF->durationLabel($locale),
+                'beneficiaires' => $projetAF->beneficiariesLabel($locale),
+                'bailleurs'     => $projetAF->funderLabel($locale),
+            ];
+        }
+
+        // ── 8. Documents récents — aucun lien domaine en base : on sert les trois
+        // derniers documents publiés (« Documents du domaine » de la maquette).
+        $documents = Document::query()
+            ->published()
+            ->latest('published_at')
+            ->limit(3)
+            ->get()
+            ->map(function (Document $d) use ($locale) {
+                $media = $d->getFirstMedia('file');
+                $size  = (int) ($media?->size ?? 0);
+
+                return (object) [
+                    'type'   => $d->type?->getLabelFor($locale) ?? '',
+                    'titre'  => (string) ($d->getTranslation('title', $locale) ?: $d->getTranslation('title', 'fr')),
+                    'format' => $media ? strtoupper(pathinfo($media->file_name, PATHINFO_EXTENSION)) : 'PDF',
+                    'taille' => $size > 0
+                        ? ($size >= 1048576
+                            ? number_format($size / 1048576, 1, $locale === 'en' ? '.' : ',', ' ').($locale === 'en' ? ' MB' : ' Mo')
+                            : number_format($size / 1024, 0, $locale === 'en' ? '.' : ',', ' ').($locale === 'en' ? ' KB' : ' Ko'))
+                        : '',
+                    'url'    => $media?->getUrl() ?? '',
+                ];
+            });
+
+        // ── 9. Autres domaines (rail « Autres domaines d'intervention ») ─────
+        $autresDomaines = Domain::query()
+            ->whereKeyNot($domaine->getKey())
+            ->orderBy('position')
+            ->get()
+            ->map(fn (Domain $d) => (object) [
+                'nom'   => (string) ($d->getTranslation('name', $locale) ?: $d->slug),
+                'url'   => route('domaines.index', ['locale' => $locale]).'#'.$d->slug,
+                'icone' => (string) (config('oaat.domaine_page.icons.'.$d->slug) ?? ''),
+            ]);
+
+        // ── 10. Textes éditoriaux (repli FR géré par le modèle) + teinte figée ──
+        $nom           = (string) ($domaine->getTranslation('name', $locale) ?: $domaine->slug);
+        $summary       = $domaine->summary($locale);
+        $objectives    = (string) ($domaine->getTranslation('objectives', $locale) ?: '');
+        $interventions = (array) ($domaine->getTranslation('interventions', $locale) ?? []);
+        $teinte        = (int) (config('oaat.domaine_page.tints.'.$domaine->slug) ?? 200);
+
+        // ── 11. Rendu ────────────────────────────────────────────────────────
+        return view('pages.domaines-show', compact(
+            'locale', 'settings', 'pageDomaines', 'domaine',
+            'nom', 'summary', 'objectives', 'interventions',
+            'compteurs', 'periode', 'realisations', 'projetFinance',
+            'partenaires', 'documents', 'autresDomaines', 'teinte',
+        ));
     }
 }
