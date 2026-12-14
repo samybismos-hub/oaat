@@ -29,7 +29,7 @@
 @endsection
 
 @section('meta_description')
-    {{ \Illuminate\Support\Str::limit(strip_tags((string) $resume), 160) }}
+    {{ strip_tags((string) $resume) }}
 @endsection
 
 @push('head')
