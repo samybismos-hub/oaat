@@ -15,6 +15,8 @@
     $heroBg = (string) ($page?->getMedia('hero')->first()?->getUrl('banner') ?? '');
     $heroTitle = trim((string) ($page?->getTranslation('title', $locale) ?? ''));
     $heroIntro = \Illuminate\Support\Str::limit(trim(strip_tags((string) ($page?->getTranslation('body', $locale) ?? ''))), 220);
+    //$heroIntro = trim(strip_tags((string) ($page?->getTranslation('body', $locale) ?? '')));
+
 @endphp
 <section id="top" class="relative overflow-hidden bg-gradient-to-br from-deep via-deep to-[#123d6e] text-white">
     @if($heroBg !== '')

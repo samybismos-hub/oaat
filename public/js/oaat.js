@@ -490,4 +490,31 @@ if(dLST&&dTBS.length){
   const dV=dStore('oaat-docview');if(dV=='table'||dV=='grid')dS.view=dV;
   dSetSort();dRefresh();dHash();addEventListener('hashchange',dHash);
 }
+
+/* 30 Page domaine (fiche) — Compteurs animés [data-c], liens bilingues
+   [data-href-fr]/[data-href-en], partage .sh et apparition des sections.
+   Migré de la maquette domaine-logistique-v2.html. Le bloc ne s'active que sur
+   la fiche domaine, repérée par ses compteurs [data-c] : sur les autres pages,
+   data-c marque les onglets (<button>) et les cartes partenaires (<article>),
+   qu'on exclut donc du sélecteur. */
+const dmC=$$('[data-c]').filter(e=>!e.matches('button,article'));
+if(dmC.length){
+  /* 30.1 Compteurs : data-y = année (aucun séparateur), sinon locale fr/en */
+  const dmLoc=()=>document.documentElement.lang=='en'?'en-US':'fr-FR';
+  const dmF=(n,e)=>e.dataset.y!=null?String(n):n.toLocaleString(dmLoc());
+  const dmCF=()=>dmC.forEach(e=>{if(e._d)e.textContent=dmF(+e.dataset.c,e)});
+  const dmRun=e=>{const n=+e.dataset.c,t0=performance.now(),st=t=>{const k=Math.min(1,(t-t0)/1100);e.textContent=dmF(Math.round(n*(1-Math.pow(1-k,3))),e);if(k<1)requestAnimationFrame(st);else e._d=1};requestAnimationFrame(st)};
+  if(rm)dmC.forEach(e=>e._d=1);
+  else{dmC.forEach(e=>e.textContent=dmF(0,e));const dmIO=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){dmRun(x.target);dmIO.unobserve(x.target)}}),{threshold:.6});dmC.forEach(e=>dmIO.observe(e))}
+  /* 30.2 Liens par langue + partage (le partage n'écrase jamais un vrai lien) */
+  const dmApply=()=>{dmCF();$$('[data-href-fr]').forEach(a=>a.href=document.documentElement.lang=='en'?a.dataset.hrefEn:a.dataset.hrefFr);$$('.sh').forEach(a=>{const h=a.getAttribute('href');if(!h||h==='#')a.href='mailto:?subject='+encodeURIComponent(document.title)+'&body='+encodeURIComponent(location.href.split('#')[0])})};
+  /* 30.3 Apparition discrète des sections (hors héro #top) */
+  if(!rm){
+    const RS=$$('main > section:not(#top) > div');
+    RS.forEach(e=>e.classList.add('opacity-0','translate-y-2','transition','duration-500','print:opacity-100','print:translate-y-0'));
+    const ro=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.replace('opacity-0','opacity-100');x.target.classList.replace('translate-y-2','translate-y-0');ro.unobserve(x.target)}}),{threshold:.06,rootMargin:'0px 0px -6% 0px'});
+    RS.forEach(e=>ro.observe(e))
+  }
+  dmApply()
+}
 });

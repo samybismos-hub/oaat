@@ -120,9 +120,7 @@
                 </div>
             </div>
         @empty
-            <div id="em" class="py-20 text-center">
-                <p class="font-serif text-2xl text-ink/40">{{ $t('Aucun article n\'a été publié pour le moment.', 'No articles have been published yet.') }}</p>
-            </div>
+
         @endforelse
     </section>
 </main>
@@ -138,7 +136,9 @@
     </button>
 </div>
 
-@if(!$arts)
-    <h1> Bonjour les grands amis</h1>
+@if(!$first && empty($groups))
+    <div id="em" class="py-20 text-center">
+        <p class="font-serif text-2xl text-ink/40">{{ $t('Aucun article n\'a été publié pour le moment.', 'No articles have been published yet.') }}</p>
+    </div>
 @endif
 
