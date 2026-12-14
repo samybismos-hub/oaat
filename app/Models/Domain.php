@@ -9,8 +9,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Spatie\Translatable\Attributes\Translatable;
 use Spatie\Translatable\HasTranslations;
 
-#[Fillable(['name', 'slug', 'objectives', 'activities', 'intro', 'interventions', 'formations', 'icon', 'position'])]
-#[Translatable('name', 'objectives', 'activities', 'intro', 'interventions', 'formations')]
+#[Fillable(['name', 'slug', 'objectives', 'activities', 'intro', 'interventions', 'formations', 'icon', 'position', 'body', 'meta_title', 'meta_description'])]
+#[Translatable('name', 'objectives', 'activities', 'intro', 'interventions', 'formations', 'body', 'meta_title', 'meta_description')]
 class Domain extends Model
 {
     use HasFactory, HasTranslations;
@@ -35,6 +35,32 @@ class Domain extends Model
         return $this->hasMany(Project::class);
     }
 
+
+
+    /** Corps « Notre action » (HTML RichEditor), repli FR (§5), jamais null. */
+    public function bodyHtml(string $locale = 'fr'): string
+    {
+        return (string) ($this->getTranslation('body', $locale) ?: $this->getTranslation('body', 'fr'));
+    }
+
+    /** Titre SEO saisi dans Filament, sinon le nom du domaine (§11). */
+    public function seoTitle(string $locale): string
+    {
+        $meta = $this->getTranslations('meta_title')[$locale] ?? null;
+
+        return is_string($meta) && $meta !== '' ? $meta : (string) ($this->getTranslations('name')[$locale] ?? '');
+    }
+
+    /** Description SEO saisie dans Filament, sinon l'accroche (§11). */
+    public function seoDescription(string $locale): string
+    {
+        $meta = $this->getTranslations('meta_description')[$locale] ?? null;
+
+        return is_string($meta) && $meta !== '' ? trim($meta) : trim(strip_tags($this->summary($locale)));
+    }
+
+
+
     /**
      * Résumé du domaine saisi par l'administrateur (colonne `intro`).
      *
@@ -57,4 +83,6 @@ class Domain extends Model
     {
         return 'slug';
     }
+
+
 }

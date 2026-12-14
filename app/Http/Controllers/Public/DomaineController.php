@@ -142,6 +142,8 @@ class DomaineController
             ->with('projects', fn ($q) => $q->published()->with('partners')->latest('published_at'))
             ->firstOrFail();
 
+        $bodyHtml = $domaine->bodyHtml($locale);
+        
         $settings     = Setting::current();
         $pageDomaines = Page::query()->where('slug', 'domaines')->first();
 
@@ -255,12 +257,14 @@ class DomaineController
         $interventions = (array) ($domaine->getTranslation('interventions', $locale) ?? []);
         $teinte        = (int) (config('oaat.domaine_page.tints.'.$domaine->slug) ?? 200);
 
+
+        
         // ── 11. Rendu ────────────────────────────────────────────────────────
         return view('pages.domaines-show', compact(
             'locale', 'settings', 'pageDomaines', 'domaine',
             'nom', 'summary', 'objectives', 'interventions',
             'compteurs', 'periode', 'realisations', 'projetFinance',
-            'partenaires', 'documents', 'autresDomaines', 'teinte',
+            'partenaires', 'documents', 'autresDomaines', 'teinte','bodyHtml',
         ));
     }
 }

@@ -21,7 +21,7 @@
         $documents      (Collection)    — 3 documents publiés récents (non affichés sur cette vue)
         $autresDomaines (Collection)    — autres domaines (nom, url, icone)
         $teinte         (int)           — teinte HSL du domaine (config oaat.domaine_page.tints)
-        $pageDomaines   (Page|null)     — page CMS « domaines » (SEO)
+        $pageDomaines   (Page|null)     — . page CMS « domaines » (SEO)
         $settings       (Setting|null)  — coordonnées / logo (topbar, header, footer)
         $locale         (string)        — 'fr' | 'en'
 
@@ -52,12 +52,11 @@
 @extends('layouts.app')
 
 @section('meta_title')
-    {{ $t($nom.' — Domaines d’intervention — OAAT', $nom.' — Areas of intervention — OAAT') }}
+    {{$domaine->seoTitle($locale) ?: $t($nom.' — Domaines d’intervention — OAAT', $nom.' — Areas of intervention — OAAT')}}
 @endsection
 
-@section('meta_description')
-    {{ strip_tags($summary !== '' ? $summary : $objectives)
-        ?: $t('Découvrez le domaine '.$nom.' de l’OAAT.', 'Discover the '.$nom.' area of OAAT.') }}
+@section('meta_description') 
+    {{$domaine->seoDescription($locale) ?: $t('Découvrez le domaine '.$nom.' de l’OAAT.', 'Discover the '.$nom.' area of OAAT.')}}
 @endsection
 
 @section('content')
@@ -127,7 +126,14 @@
 
         <div class="mx-auto max-w-7xl px-5 ">
             <div>
-                @if ($nbRealises > 0 && $anneeDebut !== null)
+                @if ($bodyHtml !== '')
+                    <div class="max-w-[68ch] text-[17px] leading-relaxed text-ink/85
+                                [&>h2]:mt-8 [&>h2]:font-serif [&>h2]:text-2xl [&>h2]:font-semibold [&>h2]:text-ink
+                                [&>p]:leading-relaxed [&>p+p]:mt-5
+                                [&>ul]:mt-5 [&>ul]:list-disc [&>ul]:pl-6 [&>ul>li]:mt-2">
+                        {!! $bodyHtml !!}
+                    </div>
+                @elseif ($nbRealises > 0 && $anneeDebut !== null)
                     <p class="font-serif text-2xl leading-snug text-ink md:text-[1.75rem]">
                         @if ($partenairesNoms !== '')
                             {{ $t("Depuis {$anneeDebut}, l’OAAT a réalisé {$nbRealises} ".($nbRealises > 1 ? 'projets' : 'projet')." dans le domaine {$nom}, avec des partenaires tels que {$partenairesNoms}.", "Since {$anneeDebut}, OAAT has carried out {$nbRealises} ".($nbRealises > 1 ? 'projects' : 'project')." in the {$nom} area, with partners such as {$partenairesNoms}.") }}
@@ -135,11 +141,11 @@
                             {{ $t("Depuis {$anneeDebut}, l’OAAT a réalisé {$nbRealises} ".($nbRealises > 1 ? 'projets' : 'projet')." dans le domaine {$nom}.", "Since {$anneeDebut}, OAAT has carried out {$nbRealises} ".($nbRealises > 1 ? 'projects' : 'project')." in the {$nom} area.") }}
                         @endif
                     </p>
-                @endif
-                @if ($nbAFinancer > 0)
-                    <p class="mt-5 max-w-[68ch] text-[17px] leading-relaxed text-ink/75">
-                        {{ $t("{$nbAFinancer} ".($nbAFinancer > 1 ? 'projets de ce domaine sont disponibles' : 'projet de ce domaine est disponible')." en attente de financement.", "{$nbAFinancer} ".($nbAFinancer > 1 ? 'projects in this area are available' : 'project in this area is available')." awaiting funding.") }}
-                    </p>
+                    @if ($nbAFinancer > 0)
+                        <p class="mt-5 max-w-[68ch] text-[17px] leading-relaxed text-ink/75">
+                            {{ $t("{$nbAFinancer} ".($nbAFinancer > 1 ? 'projets de ce domaine sont disponibles' : 'projet de ce domaine est disponible')." en attente de financement.", "{$nbAFinancer} ".($nbAFinancer > 1 ? 'projects in this area are available' : 'project in this area is available')." awaiting funding.") }}
+                        </p>
+                    @endif
                 @endif
             </div>
         </div>

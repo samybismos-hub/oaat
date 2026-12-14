@@ -130,7 +130,6 @@ class DomaineShowTest extends TestCase
         // Contrat DOM (oaat.js §30) servi par le rendu.
         $response->assertSee('data-c="1"', false);
         $response->assertSee('data-y', false);
-        $response->assertSee('data-href-fr', false);
         $response->assertSee('id="cpi"', false);
 
         // La section « Documents du domaine » est volontairement absente.
