@@ -24,6 +24,12 @@
 > pointent vers la page contact, et `MAILTO`/`reqLink`/`mailtoSel` ont été
 > supprimés de `oaat.js` §23. Restent **B** (partials), **C** (seeder) et
 > **D** (tests).
+>
+> **Lot B exécuté le 15/12/2026** : D9 (`data-tg` = **FR exact** de `data-tags`,
+> libellé `.vtg` traduit par `$t()`) et D11 (filmstrip `#vfl` en
+> `loading="lazy"` + `alt` traduit) corrigés dans `_galerie_visionneuse`.
+> B3 vérifié : `_galerie_media` sert déjà les 21 attributs et `data-dl` est
+> alimenté par A1 → **aucune modification** de ce partial.
 
 ## 1. Stratégie globale
 
@@ -167,7 +173,7 @@ et retombe sur le projet / l'album quand la clé manque :
 | `Media` (vendor) | ✅ colonne `custom_properties` (table `media`), conversions **GD disponible** (`php -m` → gd, exif ; `config/media-library.php` non publié → défauts v11) |
 | `GalerieController@index()` | ✅ Refactorisé (14/12/2026) + correctif **D6** (filtre des `cat` vides) — 15/12/2026 |
 | `pages/galerie-index.blade.php` | ✅ Assemblée (10 partials), rendue sans erreur (0 média → 51 849 o ; 3 médias simulés → 63 870 o) |
-| `_galerie_*` (10 partials) | ✅ Écrits, conformes au §3.2 |
+| `_galerie_*` (10 partials) | ✅ Écrits, conformes au §3.2 — correctifs **D9/D11** dans `_galerie_visionneuse` (15/12/2026) |
 | `AlbumMediaPresenter` | ✅ `toHash()` — correctifs **D6/D7/D8** appliqués (15/12/2026) ; reste la doc `ori` (§5.4) |
 | `config('oaat.galerie.collection_palette')` | ✅ 10 teintes |
 | `Route GET /galerie` (`galerie.index`) | ✅ Pointe sur `GalerieController@index` |
@@ -188,9 +194,9 @@ et retombe sur le projet / l'album quand la clé manque :
 - **D6** ✅ **Corrigé (15/12/2026)** : repli `cat = 'general'` (« Général »/« General ») dans `AlbumMediaPresenter` + `->filter()` sur `$categories` dans le contrôleur. L'onglet fantôme `data-c=""` (2 occurrences au rendu) ne peut plus apparaître.
 - **D7** ✅ **Corrigé (15/12/2026)** : `dl` = `OAAT-0001.<ext>` (`pathinfo($media->file_name)` — la table `media` n'a **pas** de colonne `extension`) → `#vd.download` reçoit bien un nom de fichier.
 - **D8** ✅ **Corrigé (15/12/2026)** : `q` couvre désormais `tf te ref lieu pfr pen par col use tags`, normalisé par `Str::ascii()` → `lower()` → ponctuation remplacée par un espace → `squish()`. Corrige au passage la **perte des accents** (l'ancien `replaceMatches` transformait « école » en « cole », que `nz()` ne pouvait plus retrouver).
-- **D9** : `.vtg` — libellé FR codé en dur (reste français en `/en`) et `data-tg="$tag['slug'] ?? $tag['fr']"` doit valoir **exactement** le FR sinon aucune puce ne s'affiche.
+- **D9** ✅ **Corrigé (15/12/2026)** : `data-tg` porte le **FR exact** de `data-tags` (`$tag['fr'] ?? clé`, **jamais** `slug`) et le libellé visible est traduit (`$t($tagFr, $tagEn)`).
 - **D10** ✅ **Arbitré + corrigé (15/12/2026)** : **aucun envoi d'e-mail** dans le projet — tous les contacts passent par la page contact. `MAILTO`, `reqLink` et `mailtoSel` supprimés de `oaat.js` §23 ; `#vq` (visionneuse) et `#treq` (panier) = liens statiques vers `route('contact', ['locale' => $locale, 'objet' => 'i'])`. Aucun `data-mailto` ajouté au `<body>`.
-- **D11** : Détails cosmétiques/perf — libellés de facettes = **slugs bruts** (décision assumée) ; filmstrip `#vfl` = une vignette par média du site, chargée d'emblée (pas de `loading="lazy"`).
+- **D11** : libellés de facettes = **slugs bruts** (décision assumée) — ✅ **filmstrip corrigé (15/12/2026)** : vignettes `#vfl` en `loading="lazy"` + `alt` traduit (la visionneuse est masquée au chargement, le JS ne lit que `.fs[data-id]`).
 - **D12** : §30 (`dmApply`) réécrit les liens `.sh` sans `href` en `mailto:?subject=…` (partage par e-mail, pages documents/domaines) — **hors galerie**, non touché par le lot A : à trancher si la règle « aucun envoi d'e-mail » s'y applique aussi.
 
 ### 5.3 Architecture (après refactoring 14/12/2026)
@@ -238,6 +244,8 @@ GalerieController@index
 | **§23 inerte en production** | `Album::count()=1`, `Media::count()=0` → `#gr` vide → garde `if(GR&&PHs.length)` non franchie |
 | Onglet fantôme | `grep -o 'data-c="[^"]*"' | sort | uniq -c` → `2 data-c=""`, `1 data-c="sante"` |
 | Aucun envoi d'e-mail dans §23 | `grep -n 'MAILTO\|mailtoSel\|reqLink' public/js/oaat.js` → vide ; `#vq`/`#treq` = page contact (15/12/2026) |
+| `.vtg` conformes (D9) | `data-tg` = `$tagFr` (le FR de `data-tags`) et libellé `$t()` ; plus aucune trace de `slug` dans `data-tg` (15/12/2026) |
+| Filmstrip différé (D11) | `#vfl img` → `loading="lazy"` + `alt` traduit ; JS §23.9 ne lit que `.fs[data-id]` |
 | §23 n'affecte aucune autre page | `grep -rn 'class="ph' resources/views/` hors `_galerie_*` → vide |
 | `galerie.show` orpheline | `php artisan route:list --path=galerie` → 2 routes ; contrôleur = `index()` seulement |
 | Conversions d'image possibles | `php -m` → `gd`, `exif` → intervention/image v3 (embarqué dans medialibrary 11) générera `thumb`/`card` |
@@ -273,13 +281,17 @@ GalerieController@index
 > Le formulaire de contact ne consomme que `?objet=` (`_contact.blade.php` l.25). Évolution
 > possible plus tard : `?objet=i&ref=OAAT-0001` **si** `_contact` apprend à le lire.
 
-### B. Correctifs des partials (vue)
+### B. Correctifs des partials (vue) — ✅ **FAIT (15/12/2026)**
 
-| # | Fichier | Action |
-|---|---|---|
-| B1 | `_galerie_visionneuse.blade.php` | `data-tg="{{ $tag['fr'] }}"` (**sans** `slug`) + libellé `{{ $t($tag['fr'], $tag['en']) }}` (D9) |
-| B2 | idem | vignettes `#vfl` : `loading="lazy"` + `alt` bilingue (D11) |
-| B3 | `_galerie_media.blade.php` | rien à changer : les 21 attributs sont déjà servis ; vérifier `data-dl` après A1 |
+| # | Fichier | Action | État |
+|---|---|---|---|
+| B1 | `_galerie_visionneuse.blade.php` | `data-tg` = FR exact (`$tag['fr'] ?? clé`, **sans** `slug`) + libellé `$t($tagFr, $tagEn)` (D9) | ✅ |
+| B2 | idem | vignettes `#vfl` : `loading="lazy"` + `alt` traduit (D11) | ✅ |
+| B3 | `_galerie_media.blade.php` | **vérifié** : 21 attributs servis, `data-dl` = `$m['dl']` (alimenté par A1) → rien à changer | ✅ |
+
+**Preuves d'exécution** : `php artisan view:cache` → *Blade templates cached
+successfully* ; `grep 'data-tg'` → `{{ $tagFr }}` (plus aucune trace de `slug`) ;
+`grep 'loading="lazy"'` → présent sur `#vfl img`.
 
 ### C. `AlbumSeeder` — débloquer la démonstration (D1/D5)
 
@@ -309,5 +321,32 @@ d'images passent par la **page contact** (`route('contact', objet=i)`), y compri
 | `Route galerie.show` | (a) implémenter `show()` + vue `galerie-show` ; (b) retirer la route |
 | Libellés de facettes | slugs bruts (statu quo) **ou** table de libellés `config('oaat.galerie.labels')` |
 | D12 (`mailto` de §30 sur les liens `.sh`) | (a) laisser tel quel (hors galerie) ; (b) supprimer le repli e-mail de §30 aussi |
+| **UI Filament des métadonnées (D2)** | (a) RelationManager « Photos » sur la fiche album ; (b) Resource globale `MediaResource` ; (c) les deux — **plan §6.F proposé le 15/12/2026, en attente d'arbitrage** |
+| `w`/`h`/`ori` | (a) **auto** au téléversement (`getimagesize` + `customProperties()`), affichés en lecture seule ; (b) saisie manuelle |
+| `cat` / `th` | (a) `Select` des domaines (slug) + libellés dérivés ; (b) saisie libre |
+
+### F. UI Filament des métadonnées photo (D2) — ⏳ **plan proposé, en attente d'arbitrage (15/12/2026)**
+
+Objectif : donner une **source d'écriture** aux clés du §3.3 (aujourd'hui seuls les
+replis projet/album alimentent la vue). Contraintes constatées : Filament **^5.8** +
+`filament/spatie-laravel-media-library-plugin` **5.8.4** sont installés ;
+`SpatieMediaLibraryFileUpload::customProperties()` accepte une **Closure** (valeurs
+calculées **par fichier** au téléversement).
+
+**Recommandation** : un **RelationManager** (relation `media`, filtrée sur
+`collection_name = 'photos'`) monté sur `EditAlbum`, alimenté par un formulaire
+réutilisable `MediaMetadataForm::components()` (même convention que `AlbumForm`) :
+
+| Section | Champs Filament | Clés §3.3 |
+|---|---|---|
+| Identité | `TextInput` FR / EN, année (4 chiffres), lieu | `title_fr`, `title_en`, `year`, `lieu` |
+| Classement | `Select` domaine (`cat`), `Select` domaine (`th`), `TagsInput` | `cat`, `th`, `col`, `use`, `par` |
+| Source | `TextInput` URL + 2 `TextInput` crédit | `src`, `source_fr`, `source_en` |
+| Mots-clés | `Repeater` de 2 `TextInput` (fr/en) | `tags` |
+| Technique | `w`, `h`, `ori` **auto** au téléversement, affichés en lecture seule | `w`, `h`, `ori` |
+
+**Risque à valider avant écriture (spike court)** : édition de clés JSON par
+notation pointée (`custom_properties.title_fr`) dans un formulaire Filament v5 sur
+le modèle `Media` (comportement documenté, mais à prouver ici avant d'écrire l'UI).
 
 

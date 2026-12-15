@@ -5,7 +5,8 @@
     supérieure (#vbar), scène zoomable (#vst + #vi), navigation (#vp/#vn),
     progression du diaporama (#vpr), filmstrip (#vfl + .fs). Panneau infos :
     #vin (#vcat, #vt, #vm1-10, .vtg, boutons #vs/#vd/#vc/#vsh/#vq/#vsim/#vsrc).
-    Variables : $medias, $tags (vocabulaire .vtg), $locale, $t.
+    Variables : $medias, $tags (vocabulaire .vtg : ['fr'=>…,'en'=>…] ou chaîne),
+    $locale, $t.
 --}}
 <div id="vw" class="fixed inset-0 z-[90] hidden bg-ink text-white print:hidden" role="dialog" aria-modal="true" aria-label="{{ $t('Visionneuse', 'Viewer') }}">
     <div class="flex h-full flex-col lg:flex-row">
@@ -73,9 +74,16 @@
             {{-- Filmstrip : retour direct à une photo (une vignette .fs par média) --}}
             <div id="vfl" class="flex gap-2 overflow-x-auto bg-black/40 px-3 py-2">
                 @foreach ($medias as $m)
+                    @php
+                        // D11 — vignette différée (la visionneuse est masquée au chargement)
+                        // et alt traduit : le JS ne lit que .fs[data-id] (§23.9), rien à casser.
+                        $mTf = (string) ($m['tf'] ?? '');
+                        $mTe = (string) ($m['te'] ?? $mTf);
+                    @endphp
                     <button type="button" class="fs hidden shrink-0 opacity-60 outline-offset-2 transition hover:opacity-100"
                             data-id="{{ $m['id'] ?? 0 }}" aria-label="Photo {{ $m['id'] ?? 0 }}">
-                        <img src="{{ $m['thumb'] ?? '' }}" alt="" class="h-14 w-[4.5rem] object-cover">
+                        <img src="{{ $m['thumb'] ?? '' }}" alt="{{ $t($mTf, $mTe) }}" loading="lazy"
+                             class="h-14 w-[4.5rem] object-cover">
                     </button>
                 @endforeach
             </div>
@@ -109,15 +117,22 @@
             </dl>
 
             {{-- Mots-clés : une puce .vtg par tag (affichées selon l'image courante) --}}
-            {{--@if ($tags->isNotEmpty())--}}
             @if (!empty($tags))
                 <div class="mt-5">
                     <p class="text-xs uppercase tracking-wider text-white/55">{{ $t('Mots-clés', 'Keywords') }}</p>
                     <div class="mt-2 flex flex-wrap gap-2">
-                        @foreach ($tags as $tag)
+                        @foreach ($tags as $ti => $tag)
+                            @php
+                                // D9 — §23.9 teste `it.tags.some(t => t[0] === b.dataset.tg)` :
+                                // `t[0]` est le FR de data-tags (cf. _galerie_media). La puce
+                                // doit donc porter EXACTEMENT ce FR, jamais un slug, et son
+                                // libellé visible doit être traduit.
+                                $tagFr = is_array($tag) ? ($tag['fr'] ?? (string) $ti) : (string) $tag;
+                                $tagEn = is_array($tag) ? ($tag['en'] ?? $tagFr) : (string) $tag;
+                            @endphp
                             <button type="button" class="vtg hidden border border-white/25 px-2.5 py-1 text-xs text-white/80 transition hover:bg-white hover:text-ink"
-                                    data-tg="{{ $tag['slug'] ?? ($tag['fr'] ?? '') }}">
-                                {{ $tag['fr'] ?? '' }}
+                                    data-tg="{{ $tagFr }}">
+                                {{ $t($tagFr, $tagEn) }}
                             </button>
                         @endforeach
                     </div>
