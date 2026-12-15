@@ -186,6 +186,9 @@ if(GR&&PHs.length){
   const LB={};
   FI.forEach(i=>{const s=$('span.grow',i.closest('label'));(LB[i.dataset.f]??={})[i.value]=[s?s.textContent:i.value,s?s.dataset.en||s.textContent:i.value]});
   TB.forEach(b=>{const s=b.firstElementChild;(LB.cat??={})[b.dataset.c]=[s?s.textContent:b.dataset.c,s?s.dataset.en||s.textContent:b.dataset.c]});
+  /* Bandeau collections : .cc[data-col] alimente aussi le libellé « Collections »
+     de la visionneuse (#vm6), sinon `lbl('col', …)` afficherait le slug brut. */
+  $$('.cc').forEach(b=>{(LB.col??={})[b.dataset.col]=[b.dataset.lfr||b.dataset.col,b.dataset.len||b.dataset.lfr||b.dataset.col]});
   const lbl=(f,v)=>{const p=(LB[f]||{})[v];return p?L(p[0],p[1]):v};
   const IT=PHs.map(f=>{const d=f.dataset;return{el:f,img:$('img',f),n:+d.id,y:+(d.y||0)||null,w:+d.w,h:+d.h,r:(+d.h)/(+d.w),cat:d.cat,th:d.th,lieu:d.lieu,ori:d.ori,par:d.par?d.par.split('|'):[],col:d.col?d.col.split(' '):[],use:d.use.split(' '),q:d.q,tf:d.tf,te:d.te,pfr:d.pfr,pen:d.pen,tags:d.tags?d.tags.split('|').map(x=>x.split('~')):[],was:false,in:false}});
   ORDER=[...IT];

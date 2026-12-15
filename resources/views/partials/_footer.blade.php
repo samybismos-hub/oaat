@@ -61,7 +61,7 @@
             <p class="mb-3 mt-7 font-semibold text-white">
                 {{ $t('Réseaux sociaux', 'Follow us') }}
             </p>
-            <div id="so" class="flex gap-2">
+            <div class="flex gap-2">
                 @foreach ($socialIcons as $key => $icon)
                     @if (blank($socials[$key] ?? null))
                         <a href="#"
@@ -78,13 +78,13 @@
                         </a>
                     @endif
                 @endforeach
-            </div>       {{-- fin #so --}}
+            </div>       {{-- fin réseaux sociaux --}}
         </div>           {{-- fin colonne 1 --}}
 
         {{-- ═══ Colonne 2 : Liens rapides ─────────────────────── --}}
         <div class="lg:col-span-3">
             <b class="text-white">{{ $t('Liens rapides', 'Quick links') }}</b>
-            <ul id="fn" class="mt-4 space-y-2.5">
+            <ul id="fnav" class="mt-4 space-y-2.5">
                 @foreach ($navLinks as $link)
                     <li>
                         <a href="{{ $link[0] }}" class="transition hover:text-ochre">

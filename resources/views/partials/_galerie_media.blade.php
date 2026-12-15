@@ -58,7 +58,7 @@
 
     {{-- Bouton de sélection (alimente le panier localStorage oaat-sel) --}}
     <button type="button"
-            class="sel absolute right-2 top-2 grid h-8 w-8 place-items-center border border-white/70 bg-ink/40 text-white opacity-0 transition hover:bg-lake group-hover/f:opacity-100 group-focus-within/f:opacity-100 aria-pressed:opacity-100 aria-pressed:bg-lake group-data-[view=list]/g:static group-data-[view/list]/g:order-3 group-data-[view/list]/g:border-line group-data-[view/list]/g:bg-white group-data-[view/list]/g:text-ink/60 group-data-[view/list]/g:opacity-100"
+            class="sel absolute right-2 top-2 grid h-8 w-8 place-items-center border border-white/70 bg-ink/40 text-white opacity-0 transition hover:bg-lake group-hover/f:opacity-100 group-focus-within/f:opacity-100 aria-pressed:opacity-100 aria-pressed:bg-lake group-data-[view=list]/g:static group-data-[view=list]/g:order-3 group-data-[view=list]/g:border-line group-data-[view=list]/g:bg-white group-data-[view=list]/g:text-ink/60 group-data-[view=list]/g:opacity-100"
             aria-pressed="false" aria-label="{{ $t('Sélectionner', 'Select') }}">
         <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
             <path d="M5 12l5 5 9-10"/>

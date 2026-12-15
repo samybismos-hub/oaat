@@ -13,7 +13,7 @@
 | 4. Contrat de données | `custom_properties` + 4 correctifs presenter/contrôleur + bascule `#vq`/`#treq` vers la page contact (**§6.A**) | ✅ fait (15/12/2026) |
 | 4 bis. UI Filament | onglet « Métadonnées des photos » — source d'écriture des `data-*` (**§6.F**, dette D2) | ✅ fait (15/12/2026) |
 | 5. `AlbumSeeder` | photos de démo + métadonnées (**§6.C**) | ✅ fait (15/12/2026) |
-| 6. Tests | `GalerieIndexTest` (**§6.D**) | ⏳ à faire |
+| 6. Tests | `GalerieIndexTest` (**§6.D**) | ✅ fait (15/12/2026) |
 
 > **Audit du 15/12/2026** : la vue *et* ses 10 partials sont écrits et **rendus
 > sans erreur** (vérifié par rendu réel, cf. **§5.4**). Ce qui manque n'est plus
@@ -36,8 +36,15 @@
 > décrites (dont un album rattaché à un projet, et une photo volontairement
 > sans métadonnées pour éprouver les replis). Les images sont générées par GD
 > (hors-ligne). `tests/Feature/AlbumSeederTest.php` (7 tests, 37 assertions)
-> verrouille le volume, les clés du §3.3 et l'idempotence. Reste **D** (tests
-> de la page publique).
+> verrouille le volume, les clés du §3.3 et l'idempotence.
+>
+> **Lot D exécuté le 15/12/2026** : `tests/Feature/GalerieIndexTest.php`
+> (**10 tests, 216 assertions**) verrouille le §6.D de bout en bout. Trois
+> défauts réels ont été révélés et corrigés : les **collections ne
+> s'affichaient pas** pour les photos téléversées (**D13**), `id="fn"` et
+> `id="so"` étaient rendus **deux fois** (HTML invalide), et cinq classes
+> `group-data-[view/list]` empêchaient le bon style de la vue liste. Le
+> programme §6 est **intégralement réalisé** (A → F).
 
 ## 1. Stratégie globale
 
@@ -182,7 +189,7 @@ et retombe sur le projet / l'album quand la clé manque :
 | `GalerieController@index()` | ✅ Refactorisé (14/12/2026) + correctif **D6** (filtre des `cat` vides) — 15/12/2026 |
 | `pages/galerie-index.blade.php` | ✅ Assemblée (10 partials), rendue sans erreur (0 média → 51 849 o ; 3 médias simulés → 63 870 o) |
 | `_galerie_*` (10 partials) | ✅ Écrits, conformes au §3.2 — correctifs **D9/D11** dans `_galerie_visionneuse` (15/12/2026) |
-| `AlbumMediaPresenter` | ✅ `toHash()` — correctifs **D6/D7/D8** appliqués (15/12/2026) ; reste la doc `ori` (§5.4) |
+| `AlbumMediaPresenter` | ✅ `toHash()` — correctifs **D6/D7/D8** + repli `col` = collection de l'album (**D13**, 15/12/2026) ; reste la doc `ori` (§5.4) |
 | `config('oaat.galerie.collection_palette')` | ✅ 10 teintes |
 | `Route GET /galerie` (`galerie.index`) | ✅ Pointe sur `GalerieController@index` |
 | `Route GET /galerie/{slug}` (`galerie.show`) | ❌ **`GalerieController@show()` n'existe pas** (aucune méthode, aucune vue `galerie-show`) → 500 si visitée |
@@ -190,7 +197,7 @@ et retombe sur le projet / l'album quand la clé manque :
 | `layouts.app` | ✅ `@stack('scripts')`, `main`, `#pg`/`#up`/`#ts` — **pas** de `data-mailto` (décision : aucun envoi d'e-mail, cf. §6.A5) |
 | `AlbumSeeder` | ✅ 3 albums, **12 photos décrites** (15/12/2026 — lot C) |
 | `AlbumForm` / `AlbumResource` | ✅ Upload + `w`/`h`/`ori` figés au téléversement ; métadonnées par photo dans l'onglet dédié (lot F) |
-| `GalerieIndexTest` | ❌ Absent — à écrire (lot D, §6.D) |
+| `GalerieIndexTest` | ✅ 10 tests, 216 assertions (15/12/2026 — lot D) : 200 FR/EN, 71 hooks + anti-doublon d'`id`, 21 attributs, replis, collections, filmstrip, liens contact |
 | `AlbumSeederTest` | ✅ 7 tests, 37 assertions (15/12/2026 — lot C) : volume, images/conversions, clés §3.3, replis, idempotence, rendu des 12 figures |
 
 ### 5.2 Dettes
@@ -207,6 +214,8 @@ et retombe sur le projet / l'album quand la clé manque :
 - **D10** ✅ **Arbitré + corrigé (15/12/2026)** : **aucun envoi d'e-mail** dans le projet — tous les contacts passent par la page contact. `MAILTO`, `reqLink` et `mailtoSel` supprimés de `oaat.js` §23 ; `#vq` (visionneuse) et `#treq` (panier) = liens statiques vers `route('contact', ['locale' => $locale, 'objet' => 'i'])`. Aucun `data-mailto` ajouté au `<body>`.
 - **D11** : libellés de facettes = **slugs bruts** (décision assumée) — ✅ **filmstrip corrigé (15/12/2026)** : vignettes `#vfl` en `loading="lazy"` + `alt` traduit (la visionneuse est masquée au chargement, le JS ne lit que `.fs[data-id]`).
 - **D12** : §30 (`dmApply`) réécrit les liens `.sh` sans `href` en `mailto:?subject=…` (partage par e-mail, pages documents/domaines) — **hors galerie**, non touché par le lot A : à trancher si la règle « aucun envoi d'e-mail » s'y applique aussi.
+- **D13** ✅ **Corrigée (15/12/2026)** : **les collections ne s'affichaient pas** pour les photos téléversées depuis l'administration. Cause : `AlbumForm` ne pose que `w`/`h`/`ori`, or `buildCollections()` ne lisait que la clé `col` → `$collections` vide → le partial `_galerie_collections` ne rendait **ni `#cs` ni `.cc[data-col]`**. Correctifs : (1) `AlbumMediaPresenter` ajoute **toujours** le slug de l'album à `col` (les collections saisies à la main restent prioritaires et précèdent) ; (2) `buildCollections()` reçoit `$albums` et prend le **titre de l'album** (FR/EN) comme libellé du code correspondant, le code brut restant le libellé des collections manuelles ; (3) `_galerie_collections` expose `data-lfr`/`data-len` et `oaat.js` §23.1 alimente `LB.col` → la visionneuse (`#vm6`) affiche le titre et non le slug. Couvert par `test_les_collections_derivent_de_l_album_et_portent_son_titre`.
+  - Reste ouvert (non bloquant) : la barre latérale ne propose **pas** de facette « Collections » (le contrôleur ne construit que `th`, `lieu`, `ori`) — le bandeau `#cs` est aujourd'hui le seul point d'entrée. À arbitrer si les collections se multiplient.
 
 ### 5.3 Architecture (après refactoring 14/12/2026)
 
@@ -263,11 +272,11 @@ GalerieController@index
 
 | # | Critère | État |
 |---|---|---|
-| 1 | `/fr/galerie` et `/en/galerie` → 200, titres/meta corrects, aucune donnée en dur non traduite | ⏳ **partiel** : `/fr/galerie` → 200 et 12 figures rendues (`AlbumSeederTest`) ; `/en` non encore couvert |
-| 2 | `≥ 1` `figure.ph`, chaque figure portant **les 21 attributs** du §3.1 | ⏳ **partiel** : les 12 figures sont là et `data-dl` est conforme ; le **décompte exhaustif** des 21 attributs est l'objet du lot D (§6.D.3) |
-| 3 | Filtres : recherche, onglets, cases, double curseur années, chips, collections, tri, densité, vues | ⏳ manuel (JS `oaat.js` §23 — non testable en HTTP) |
-| 4 | Visionneuse : ouverture, clavier, filmstrip, sélection, téléchargement `OAAT-0001.jpg` | ⏳ manuel |
-| 5 | Aucun onglet/chip à libellé vide (D6), aucun `data-en` dans le HTML | ✅ D6 corrigé (lot A, repli « Général » + `->filter()`) ; l'assertion automatisée reste à écrire (lot D.4) |
+| 1 | `/fr/galerie` et `/en/galerie` → 200, titres/meta corrects, aucune donnée en dur non traduite | ✅ `/fr` **et** `/en` → 200, libellés traduits et non fuités (`GalerieIndexTest`) |
+| 2 | `≥ 1` `figure.ph`, chaque figure portant **les 21 attributs** du §3.1 | ✅ les 21 attributs vérifiés à la valeur près sur une figure complète, plus les replis (photo nue / photo peu décrite) |
+| 3 | Filtres : recherche, onglets, cases, double curseur années, chips, collections, tri, densité, vues | ⏳ manuel (JS `oaat.js` §23 — non testable en HTTP) ; les **hooks** et les données qui l'alimentent sont, eux, testés |
+| 4 | Visionneuse : ouverture, clavier, filmstrip, sélection, téléchargement `OAAT-0001.jpg` | ⏳ manuel ; le filmstrip (`.fs[data-id]`, `alt`, `data-tg` FR) et `data-dl` = `OAAT-xxxx.jpg` sont testés |
+| 5 | Aucun onglet/chip à libellé vide (D6), aucun `data-en` dans le HTML | ✅ `data-c=""` une seule fois, tout onglet a un libellé, aucune case/chip sans valeur, aucun `data-en` (`GalerieIndexTest`) |
 
 ---
 
@@ -324,13 +333,38 @@ successfully* ; `grep 'data-tg'` → `{{ $tagFr }}` (plus aucune trace de `slug`
 > et l'année `2007` (dérivés), et un `lieu` vide. C'est le cas que vérifie
 > `test_une_photo_sans_metadonnees_retombe_sur_le_projet`.
 
-### D. Tests — `tests/Feature/GalerieIndexTest.php`
+### D. Tests — `tests/Feature/GalerieIndexTest.php` — ✅ **FAIT (15/12/2026)**
 
-1. `GET /fr/galerie` et `/en/galerie` → 200 + titres attendus.
-2. Hooks du §3.2 : chaque ID/classe requis présent (liste du §3.2).
-3. Figure servie : les 21 attributs du §3.1 présents (avec un média réel semé : `Album::factory()`/`addMedia` + `custom_properties`).
-4. Non-régression : **aucun** `data-en`, **aucun** onglet/chip à libellé vide (D6), `data-dl` = `/^OAAT-\d{4}\.\w+$/`.
-5. Hors-ligne : les tests ne doivent **pas** dépendre du réseau (pas d'`addMediaFromUrl`).
+**10 tests, 216 assertions, toutes vertes** (`php artisan test --filter=GalerieIndexTest`).
+
+| # | Test | Ce qui est verrouillé |
+|---|---|---|
+| D1 | `test_la_galerie_repond_en_francais_et_en_anglais` | `/fr/galerie` et `/en/galerie` → 200 ; `lang="fr"`/`lang="en"` ; libellés traduits présents **et** non fuités (aucun « Start slideshow » en FR) |
+| D2 | `test_tous_les_hooks_dom_du_contrat_sont_presents` | les **71** identifiants du §3.2 + `#vm1…#vm10`, chacun **exactement une fois** ; classes `.ph/.open/.sel/.meta/.tb/.vb/.cc/.chip/.fs/.vtg/.dec/.yb/.emc` ; `#em` masqué dès qu'il y a des médias |
+| D2b | idem | **scan générique de doublons d'`id`** dans la galerie (héro → footer) — garde-fou ajouté après deux collisions réelles (voir D13) |
+| D3 | `test_une_figure_complete_sert_les_vingt_et_un_attributs_du_contrat` | les **21 attributs** du §3.1 avec leurs valeurs exactes (dont `data-par` en `\|`, `data-col`/`data-use` en espace, `data-tags` en `fr~en\|…`), `data-dl` = `OAAT-xxxx.jpg`, `data-q` translittéré/minuscule et cherchable par référence |
+| D4 | `test_la_figure_expose_ouverture_selection_et_metadonnees` | enfants obligatoires `button.open` / `button.sel` (`aria-pressed="false"`) / `.meta` ; `width`/`height`/`alt`/`loading="lazy"` sur l'image |
+| D5 | `test_aucun_onglet_ni_facette_sans_libelle_et_aucun_data_en` | D6 : `data-c=""` **une seule fois** (« Tout »), tout onglet a un libellé, aucune case `value=""`, aucun `data-v=""`, **aucun `data-en=`** |
+| D6 | `test_les_collections_derivent_de_l_album_et_portent_son_titre` | D13 : `.cc[data-col]` pour chaque album + collections saisies ; libellé = titre d'album localisé ; compteur de photos |
+| D7 | `test_une_photo_sans_metadonnees_utilise_les_replis_du_contrat` | titre/catégorie (`general`)/collection hérités de l'album ; `w/h/ori` du téléversement ; `data-lieu=""` ; `data-y` **omis** quand vide |
+| D8 | `test_une_photo_peu_decrite_herite_du_projet_et_de_son_domaine` | `cat`/`th`/`y`/`pfr`/`pen` dérivés du projet, `data-par=""`, libellé d'onglet = nom du domaine |
+| D9 | `test_la_visionneuse_recoit_une_vignette_par_photo_et_les_mots_cles_francais` | un `.fs[data-id]` par photo ; `loading="lazy"` + `alt` non vide ; D9 : `data-tg` = **FR exact** (aucun `pipe`/`water`) |
+| D10 | `test_les_demandes_pointent_vers_la_page_contact_sans_mailto` | `#vq` et `#treq` = `route('contact', objet=i)` ; **aucun `mailto:` dans la galerie** (périmètre héro → footer, le bloc « Coordonnées » du footer restant légitime) ; aucun `data-mailto` |
+
+**Hors-ligne** : les images des tests sont générées par GD dans
+`storage/framework/testing/galerie/` (réutilisées d'un test à l'autre),
+`Storage::fake('public')` simule le disque — **aucun `addMediaFromUrl`**, aucune
+requête réseau. Les fixtures sont créées à la main (domaine, projet, albums),
+sans semer `DatabaseSeeder` : la suite reste rapide.
+
+**Défauts réels révélés par ces tests (corrigés le 15/12/2026)** :
+
+| Défaut | Preuve | Correctif |
+|---|---|---|
+| `id="fn"` rendu **deux fois** (badge de filtres + « Liens rapides » du footer) → HTML invalide, `$('#fn')` ambigu | test D2 : « Le hook #fn doit être présent exactement une fois » | `_footer.blade.php` : `<ul id="fn">` → `id="fnav"` (aucune référence JS/CSS) |
+| `id="so"` rendu **deux fois** (tri de la galerie + bloc « Réseaux sociaux » du footer) | test D2 : « Le hook #so … » | `_footer.blade.php` : `id="so"` **supprimé** (attribut inutilisé ; la classe `.sc` porte le style). Corrige aussi la page Documents, où `_documents_feed` réutilise `#so` |
+| `group-data-[view/list]/g:` (5 occurrences) au lieu de `view=list` → bouton de sélection mal stylé en vue liste | revue du partial | `_galerie_media.blade.php` corrigé |
+
 
 ### E. Décisions à trancher (à consigner ici une fois arbitré)
 

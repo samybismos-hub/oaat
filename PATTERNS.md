@@ -236,6 +236,20 @@ médias :
 > Piège : MySQL **réordonne les clés des objets JSON** → ne jamais comparer un
 > tableau de `tags` par ordre, toujours par clé.
 
+**Collections (`data-col`) — D13** : le présentateur ajoute **toujours** le slug
+de l'album à `col` (les collections saisies à la main restent prioritaires).
+Sans ce repli, un simple téléversement (qui ne pose que `w/h/ori`) ne produisait
+aucun `data-col` : le bandeau `#cs` et le filtre `.cc[data-col]` restaient
+inertes. `GalerieController::buildCollections()` traduit ensuite le code en
+**titre d'album** et les partials exposent `data-lfr`/`data-len`, que §23.1 lit
+pour remplir `LB.col` (libellé « Collections » de la visionneuse, `#vm6`).
+
+**Hooks DOM** : un `id` de hook doit être **unique dans la page**. Le footer en
+dupliquait deux (`#fn` → « Liens rapides », `#so` → réseaux sociaux) : `$('#fn')`
+devenait ambigu et le HTML invalide. `GalerieIndexTest` vérifie l'unicité de
+~71 identifiants **et** scanne tout doublon d'`id` dans la galerie — tout
+nouveau partial doit passer ce garde-fou.
+
 ---
 
 ## 7. Les libellés d'affichage vivent dans le modèle

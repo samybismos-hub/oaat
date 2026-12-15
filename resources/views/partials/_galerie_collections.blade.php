@@ -22,6 +22,7 @@
                 @foreach ($collections as $c)
                     @php $hue = (int) ($c['hue'] ?? 205); @endphp
                     <button type="button" data-col="{{ $c['code'] }}"
+                            data-lfr="{{ $c['fr'] ?? $c['code'] }}" data-len="{{ $c['en'] ?? ($c['fr'] ?? $c['code']) }}"
                             class="cc group/c relative block w-64 shrink-0 snap-start overflow-hidden bg-ink text-left text-white sm:w-72">
                         {{-- Illustration (dégradé) + zoom au survol --}}
                         <span class="absolute inset-x-0 top-0 h-44 transition duration-700 group-hover/c:scale-105"
