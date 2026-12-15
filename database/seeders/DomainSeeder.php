@@ -46,6 +46,19 @@ class DomainSeeder extends Seeder
                     'fr' => [],
                     'en' => [],
                 ],
+                // Corps « Notre action » (HTML du RichEditor) + référencement SEO.
+                'body' => [
+                    'fr' => '<p>L’OAAT œuvre pour améliorer l’accès aux soins de santé des populations de l’Est de la République démocratique du Congo. L’organisation réhabilite des infrastructures médicales et sanitaires, fournit du matériel et des intrants médicaux et forme les personnels soignants.</p><p>Ces actions sont menées au plus près des centres de santé, afin que les populations disposent d’équipements fonctionnels et de personnels qualifiés.</p>',
+                    'en' => '<p>OAAT works to improve access to healthcare for populations in eastern DR Congo. The organisation rehabilitates medical and health infrastructure, supplies medical equipment and inputs, and trains care staff.</p><p>These actions are carried out as close as possible to health centres, so that communities have functional facilities and qualified staff.</p>',
+                ],
+                'meta_title' => [
+                    'fr' => 'Santé — Domaines d’intervention — OAAT',
+                    'en' => 'Health — Areas of intervention — OAAT',
+                ],
+                'meta_description' => [
+                    'fr' => 'Réhabilitation de centres de santé, fourniture de matériel et d’intrants médicaux et formation du personnel soignant à l’Est de la RD Congo.',
+                    'en' => 'Rehabilitation of health centres, supply of medical equipment and inputs, and training of care staff in eastern DR Congo.',
+                ],
                 'position' => 1,
             ],
             [
@@ -94,6 +107,18 @@ class DomainSeeder extends Seeder
                         'Collection of food commodity price data, with WFP and the Ministry of Agriculture',
                     ],
                 ],
+                'body' => [
+                    'fr' => '<p>L’OAAT accompagne les ménages agricoles et les populations vulnérables de l’Est de la RD Congo pour garantir leur sécurité alimentaire. L’organisation distribue des kits agricoles d’urgence, encadre techniquement les producteurs et soutient les activités génératrices de revenus.</p><p>Elle intervient également auprès des ménages déplacés, retournés et des familles d’accueil, et travaille sur le drainage des marais, l’accès équitable à la terre et la cohabitation pacifique dans ses rayons d’action.</p>',
+                    'en' => '<p>OAAT supports farming households and vulnerable populations in eastern DR Congo to ensure their food security. The organisation distributes emergency agricultural kits, provides technical coaching to producers, and supports income-generating activities.</p><p>It also assists displaced and returnee households and host families, and works on swamp drainage, fair access to land, and peaceful coexistence in its areas of operation.</p>',
+                ],
+                'meta_title' => [
+                    'fr' => 'Sécurité alimentaire — Domaines d’intervention — OAAT',
+                    'en' => 'Food security — Areas of intervention — OAAT',
+                ],
+                'meta_description' => [
+                    'fr' => 'Kits agricoles d’urgence, drainage de marais, accompagnement des ménages agricoles et appui aux activités génératrices de revenus à l’Est de la RD Congo.',
+                    'en' => 'Emergency agricultural kits, swamp drainage, support to farming households, and income-generating activities in eastern DR Congo.',
+                ],
                 'position' => 2,
             ],
             [
@@ -129,6 +154,18 @@ class DomainSeeder extends Seeder
                 'formations' => [
                     'fr' => [],
                     'en' => [],
+                ],
+                'body' => [
+                    'fr' => '<p>Le domaine Logistique assure la mobilité et l’accès aux services de base dans les zones d’intervention de l’OAAT. L’organisation réhabilite des infrastructures de base et aménage des routes de desserte agricole, avec leurs ponts, passages sous route et dalots.</p><p>Elle crée et cure également des canalisations et des saignées, et construit ou réhabilite des infrastructures publiques et sociales.</p>',
+                    'en' => '<p>The Logistics area ensures mobility and access to basic services in OAAT’s areas of operation. The organisation rehabilitates basic infrastructure and develops farm-access roads, including bridges, underpasses, and culverts.</p><p>It also creates and cleans channels and drains, and builds or rehabilitates public and social infrastructure.</p>',
+                ],
+                'meta_title' => [
+                    'fr' => 'Logistique — Domaines d’intervention — OAAT',
+                    'en' => 'Logistics — Areas of intervention — OAAT',
+                ],
+                'meta_description' => [
+                    'fr' => 'Routes de desserte agricole, ponts, dalots, curage de canalisations et réhabilitation d’infrastructures publiques et sociales à l’Est de la RD Congo.',
+                    'en' => 'Farm-access roads, bridges, culverts, drain cleaning, and rehabilitation of public and social infrastructure in eastern DR Congo.',
                 ],
                 'position' => 3,
             ],
@@ -167,6 +204,18 @@ class DomainSeeder extends Seeder
                     'en' => [
                         'INEE standards: education in emergencies (training workshop)',
                     ],
+                ],
+                'body' => [
+                    'fr' => '<p>L’OAAT améliore l’accès à l’éducation des populations de l’Est de la RD Congo. L’organisation construit et réhabilite des infrastructures scolaires, fournit des équipements et des kits scolaires et forme les enseignants.</p><p>Le renforcement des compétences des enseignants complète ces investissements afin de garantir la qualité de l’apprentissage dans les écoles soutenues.</p>',
+                    'en' => '<p>OAAT improves access to education for populations in eastern DR Congo. The organisation builds and rehabilitates school infrastructure, provides equipment and school kits, and trains teachers.</p><p>Building teachers’ skills complements these investments to ensure the quality of learning in the supported schools.</p>',
+                ],
+                'meta_title' => [
+                    'fr' => 'Éducation — Domaines d’intervention — OAAT',
+                    'en' => 'Education — Areas of intervention — OAAT',
+                ],
+                'meta_description' => [
+                    'fr' => 'Construction d’écoles, équipements et kits scolaires, formation des enseignants et normes INEE pour l’éducation en situation d’urgence.',
+                    'en' => 'Construction of schools, school equipment and kits, teacher training, and INEE standards for education in emergencies.',
                 ],
                 'position' => 4,
             ],
@@ -210,6 +259,18 @@ class DomainSeeder extends Seeder
                         'UNICEF workshop on the 5 WASH cluster engagements for the safety and dignity of girls, boys, women, and men',
                     ],
                 ],
+                'body' => [
+                    'fr' => '<p>L’OAAT améliore les conditions d’hygiène et d’assainissement dans les communautés ciblées. Ses équipes étudient et conçoivent des projets hydrauliques, réalisent des adductions d’eau et des captages de sources, forent des puits et construisent des latrines publiques et familiales.</p><p>Chaque ouvrage est accompagné d’actions de sensibilisation à l’eau, à l’hygiène et à l’assainissement.</p>',
+                    'en' => '<p>OAAT improves hygiene and sanitation conditions in target communities. Its teams study and design water projects, build water supply systems and spring catchments, drill wells, and construct public and household latrines.</p><p>Every facility is accompanied by awareness-raising on water, hygiene, and sanitation.</p>',
+                ],
+                'meta_title' => [
+                    'fr' => 'Eau, hygiène et assainissement — Domaines d’intervention — OAAT',
+                    'en' => 'WASH — Areas of intervention — OAAT',
+                ],
+                'meta_description' => [
+                    'fr' => 'Adduction d’eau, captage de sources, forages, latrines publiques et familiales et sensibilisation à l’hygiène dans les communautés ciblées.',
+                    'en' => 'Water supply, spring capture, boreholes, public and household latrines, and hygiene awareness in target communities.',
+                ],
                 'position' => 5,
             ],
             [
@@ -249,6 +310,18 @@ class DomainSeeder extends Seeder
                         'Gender mainstreaming tools: gender analysis, ADAPT framework, AGIR, and Gender Marker',
                         'First support workshop for gender focal points in South Kivu, with ICCO and OCHA',
                     ],
+                ],
+                'body' => [
+                    'fr' => '<p>L’OAAT promeut l’égalité des sexes et l’autonomisation des femmes dans les communautés ciblées. L’organisation sensibilise à l’intégration du genre et au respect de l’équité, et défend l’égalité de chances pour les hommes, les femmes, les filles et les garçons dans tous ses secteurs d’intervention.</p>',
+                    'en' => '<p>OAAT promotes gender equality and women’s empowerment in target communities. The organisation raises awareness on gender mainstreaming and respect for equity, and advocates equal opportunity for men, women, girls, and boys across all its sectors of intervention.</p>',
+                ],
+                'meta_title' => [
+                    'fr' => 'Genre — Domaines d’intervention — OAAT',
+                    'en' => 'Gender — Areas of intervention — OAAT',
+                ],
+                'meta_description' => [
+                    'fr' => 'Équité et égalité de sexe et de chances pour les femmes, les hommes, les filles et les garçons dans tous les secteurs d’intervention de l’OAAT.',
+                    'en' => 'Equity and equality of sex and opportunity for women, men, girls, and boys across all of OAAT’s sectors of intervention.',
                 ],
                 'position' => 6,
             ],
@@ -296,6 +369,18 @@ class DomainSeeder extends Seeder
                         'Emergency humanitarian aid and conflict sensitivity',
                     ],
                 ],
+                'body' => [
+                    'fr' => '<p>L’OAAT assure la protection des populations vulnérables des communautés ciblées. Elle promeut les droits de la femme et de l’enfant, lutte contre les viols, les violences sexuelles et les violences basées sur le genre, ainsi que contre les IST et le VIH/SIDA.</p><p>Elle accompagne aussi la réinsertion socio-économique des personnes vulnérables, déplacées, retournées et vivant avec un handicap, dans une démarche de bonne gouvernance.</p>',
+                    'en' => '<p>OAAT ensures the protection of vulnerable populations in target communities. It promotes women’s and children’s rights and fights rape, sexual violence and gender-based violence, as well as STIs and HIV/AIDS.</p><p>It also supports the socio-economic reintegration of vulnerable, displaced and returnee people as well as people living with disabilities, within a good-governance approach.</p>',
+                ],
+                'meta_title' => [
+                    'fr' => 'Protection — Domaines d’intervention — OAAT',
+                    'en' => 'Protection — Areas of intervention — OAAT',
+                ],
+                'meta_description' => [
+                    'fr' => 'Droits de la femme et de l’enfant, lutte contre les violences basées sur le genre, les IST et le VIH/SIDA, et réinsertion des personnes vulnérables.',
+                    'en' => 'Women’s and children’s rights, fight against gender-based violence, STIs and HIV/AIDS, and reintegration of vulnerable people.',
+                ],
                 'position' => 7,
             ],
             [
@@ -342,6 +427,18 @@ class DomainSeeder extends Seeder
                         'Forum on carbon sequestration and climate change, in Kigali (Rwanda), 2016 — IPBS, NAMA Facility, UNFCCC',
                     ],
                 ],
+                'body' => [
+                    'fr' => '<p>L’OAAT promeut la protection de l’environnement et la gestion durable des ressources naturelles dans les communautés ciblées. Elle sensibilise au droit de l’environnement et à la résolution 1325 de l’ONU, protège les forêts et la biodiversité et lutte contre le changement climatique.</p><p>Elle encourage les énergies renouvelables, le reboisement, la fabrication de briquettes et de pavés à partir des déchets ménagers, ainsi que les biodigesteurs et la production d’engrais biologique.</p>',
+                    'en' => '<p>OAAT promotes environmental protection and the sustainable management of natural resources in target communities. It raises awareness on environmental law and UN Resolution 1325, protects forests and biodiversity, and fights climate change.</p><p>It promotes renewable energy, reforestation, the production of briquettes and paving stones from household waste, as well as biodigesters and organic fertiliser.</p>',
+                ],
+                'meta_title' => [
+                    'fr' => 'Environnement — Domaines d’intervention — OAAT',
+                    'en' => 'Environment — Areas of intervention — OAAT',
+                ],
+                'meta_description' => [
+                    'fr' => 'Reboisement, énergies renouvelables, biodigesteurs, briquettes et pavés issus des déchets ménagers, protection des forêts et de la biodiversité.',
+                    'en' => 'Reforestation, renewable energy, biodigesters, briquettes and paving stones from household waste, forest and biodiversity protection.',
+                ],
                 'position' => 8,
             ],
             [
@@ -381,6 +478,18 @@ class DomainSeeder extends Seeder
                 'formations' => [
                     'fr' => [],
                     'en' => [],
+                ],
+                'body' => [
+                    'fr' => '<p>L’OAAT favorise l’accès à la formation professionnelle pour les populations ciblées, afin de soutenir leurs activités génératrices de revenus. Les formations dispensées couvrent la coupe-couture, la maçonnerie, la menuiserie, la briqueterie, la savonnerie et l’art culinaire.</p>',
+                    'en' => '<p>OAAT promotes access to professional training for target populations, in support of their income-generating activities. The training courses cover tailoring and sewing, masonry, carpentry, brick-making, soap-making, and culinary arts.</p>',
+                ],
+                'meta_title' => [
+                    'fr' => 'Formation professionnelle — Domaines d’intervention — OAAT',
+                    'en' => 'Professional training — Areas of intervention — OAAT',
+                ],
+                'meta_description' => [
+                    'fr' => 'Formation en coupe-couture, maçonnerie, menuiserie, briqueterie, savonnerie et art culinaire pour les populations de l’Est de la RD Congo.',
+                    'en' => 'Training in tailoring, masonry, carpentry, brick-making, soap-making, and culinary arts for populations in eastern DR Congo.',
                 ],
                 'position' => 9,
             ],

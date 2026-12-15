@@ -10,7 +10,8 @@
         $domaine        (Domain)        — domaine affiché (slug de l'URL)
         $nom            (string)        — nom traduit du domaine (repli : slug)
         $summary        (string)        — phrase d'accroche (intro, sinon activities)
-        $objectives     (string)        — objectif général (bandeau du héro)
+        $objectives     (string)        — objectif général du domaine (non utilisé par cette vue)
+        $bodyHtml       (string)        — corps « Notre action » (HTML RichEditor, repli FR)
         $interventions  (array<string>) — liste « Nos interventions »
         $compteurs      (array)         — realises, a_financer, partenaires, premier_projet
         $periode        (string)        — « 1998–2013 » (min–max des années)
@@ -21,13 +22,14 @@
         $documents      (Collection)    — 3 documents publiés récents (non affichés sur cette vue)
         $autresDomaines (Collection)    — autres domaines (nom, url, icone)
         $teinte         (int)           — teinte HSL du domaine (config oaat.domaine_page.tints)
-        $pageDomaines   (Page|null)     — . page CMS « domaines » (SEO)
+        $pageDomaines   (Page|null)     — page CMS « domaines » (SEO)
         $settings       (Setting|null)  — coordonnées / logo (topbar, header, footer)
         $locale         (string)        — 'fr' | 'en'
 
-    Contrat DOM (oaat.js §30) : compteurs [data-c] (année sans séparateur via [data-y]),
-    liens bilingues [data-href-fr]/[data-href-en], partage .sh, apparition des
-    sections (main > section:not(#top) > div).
+    Contrat DOM (oaat.js §30) : compteurs [data-c] (année sans séparateur via [data-y])
+    et apparition progressive des sections (main > section:not(#top) > div). Les liens
+    bilingues [data-href-fr]/[data-href-en] et le partage .sh, conservés par le moteur
+    partagé, ne sont plus émis par cette page : leur traitement reste inerte.
 
     Corps de la page (maquette domaine-logistique-v2.html) : fil d'Ariane · héro #top ·
     chiffres [data-c] · « Notre action » + interventions · « Projet à financer » ·
@@ -39,25 +41,20 @@
     $locale ??= 'fr';
     $t = fn ($fr, $en) => $locale === 'en' ? $en : $fr;
 
-    // 2. Accroche « Notre action » : première année + noms des partenaires (4 max).
+    // 2. Repli de « Notre action » (affiché uniquement si le corps `$bodyHtml` est vide) :
+    //    première année d'activité + noms des partenaires (4 au maximum).
     $nbRealises      = (int) $compteurs['realises'];
     $nbAFinancer     = (int) $compteurs['a_financer'];
     $anneeDebut      = $compteurs['premier_projet'] ?? null;
     $partenairesNoms = $partenaires->take(4)->pluck('nom')->implode(', ');
-
-    // 3. Liens de contact pré-remplis (bilingues) — portés par [data-href-fr]/[data-href-en].
-    $email = $settings?->email ?? 'oaatrdc2000@gmail.com';
-
 @endphp
 @extends('layouts.app')
 
-@section('meta_title')
-    {{$domaine->seoTitle($locale) ?: $t($nom.' — Domaines d’intervention — OAAT', $nom.' — Areas of intervention — OAAT')}}
-@endsection
+{{-- SEO : sections tenues sur une seule ligne — toute indentation serait recopiée
+     telle quelle dans <title> et dans content="…" (octets parasites). --}}
+@section('meta_title'){{ $domaine->seoTitle($locale) ?: $t($nom.' — Domaines d’intervention — OAAT', $nom.' — Areas of intervention — OAAT') }}@endsection
 
-@section('meta_description') 
-    {{$domaine->seoDescription($locale) ?: $t('Découvrez le domaine '.$nom.' de l’OAAT.', 'Discover the '.$nom.' area of OAAT.')}}
-@endsection
+@section('meta_description'){{ $domaine->seoDescription($locale) ?: $t('Découvrez le domaine '.$nom.' de l’OAAT.', 'Discover the '.$nom.' area of OAAT.') }}@endsection
 
 @section('content')
     {{-- ═══════════════════════════════════════════════════════════════════
@@ -127,12 +124,16 @@
         <div class="mx-auto max-w-7xl px-5 ">
             <div>
                 @if ($bodyHtml !== '')
-                    <div class="max-w-[68ch] text-[17px] leading-relaxed text-ink/85
-                                [&>h2]:mt-8 [&>h2]:font-serif [&>h2]:text-2xl [&>h2]:font-semibold [&>h2]:text-ink
-                                [&>p]:leading-relaxed [&>p+p]:mt-5
+                <p class="font-serif text-2xl leading-snug text-ink md:text-[1.75rem]">
+
+                    <div class="max-w-[68ch] text-2xl leading-relaxed text-ink/85
+                                [&>h2]:mt-8 [&>h2]:font-serif [&>h2]:text-3xl [&>h2]:font-semibold [&>h2]:text-ink
+                                [&>p]:leading-snug [&>p+p]:mt-5
                                 [&>ul]:mt-5 [&>ul]:list-disc [&>ul]:pl-6 [&>ul>li]:mt-2">
                         {!! $bodyHtml !!}
                     </div>
+                </p>
+                
                 @elseif ($nbRealises > 0 && $anneeDebut !== null)
                     <p class="font-serif text-2xl leading-snug text-ink md:text-[1.75rem]">
                         @if ($partenairesNoms !== '')
@@ -272,7 +273,6 @@
     @if ($autresDomaines->isNotEmpty())
         <section class="bg-white py-14 md:py-20">
             <div class="mx-auto max-w-7xl px-5 lg:px-8">
-                <span class="block h-1 w-12 bg-ochre" aria-hidden="true"></span>
                 <h2 class="mt-5 font-serif text-3xl font-semibold leading-tight text-ink md:text-4xl">{{ $t('Autres domaines d’intervention', 'Other areas of intervention') }}</h2>
                 <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                     @foreach ($autresDomaines as $autre)
@@ -290,7 +290,7 @@
     {{-- ═══════════════════════════════════════════════════════════════════
          AGIR AVEC NOUS
     ═══════════════════════════════════════════════════════════════════ --}}
-    <section class="bg-deep text-white py-14 md:py-20">
+    <section class="bg-lake text-white py-14 md:py-20">
         <div class="mx-auto max-w-7xl px-5 lg:px-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
             <div>
                 <p class="text-xs font-semibold uppercase tracking-wider text-ochre">{{ $t('Agir avec nous', 'Act with us') }}</p>

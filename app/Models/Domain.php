@@ -40,18 +40,28 @@ class Domain extends Model
     /** Corps « Notre action » (HTML RichEditor), repli FR (§5), jamais null. */
     public function bodyHtml(string $locale = 'fr'): string
     {
-        return (string) ($this->getTranslation('body', $locale) ?: $this->getTranslation('body', 'fr'));
+        return (string) ($this->getTranslation('body', $locale) ?: "");  //$this->getTranslation('body', 'fr'));
     }
 
-    /** Titre SEO saisi dans Filament, sinon le nom du domaine (§11). */
+    /**
+     * Titre SEO saisi dans Filament.
+     *
+     * Retourne une chaîne vide lorsque le champ est absent : la vue
+     * domaines-show construit alors elle-même le titre de repli
+     * (« {domaine} — Domaines d’intervention — OAAT »). Retomber ici sur le
+     * seul nom du domaine priverait ce repli de tout effet (§11).
+     */
     public function seoTitle(string $locale): string
     {
         $meta = $this->getTranslations('meta_title')[$locale] ?? null;
 
-        return is_string($meta) && $meta !== '' ? $meta : (string) ($this->getTranslations('name')[$locale] ?? '');
+        return is_string($meta) && $meta !== '' ? $meta : '';
     }
 
-    /** Description SEO saisie dans Filament, sinon l'accroche (§11). */
+    /**
+     * Description SEO : celle saisie dans Filament, sinon l’accroche du domaine
+     * (`summary` : intro, ou activités principales en repli §5).
+     */
     public function seoDescription(string $locale): string
     {
         $meta = $this->getTranslations('meta_description')[$locale] ?? null;
