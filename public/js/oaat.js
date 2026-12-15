@@ -179,7 +179,6 @@ if(GR&&PHs.length){
   const GAP=12,PAGE=24;
   const gq=$('#q'),fb2=$('#fb');
   const refc=n=>'OAAT-'+String(n).padStart(4,'0');
-  const MAILTO=document.body.dataset.mailto||'oaatrdc2000@gmail.com';
   const FI=$$('input[data-f]'),TB=$$('.tb'),CHIPS=$$('.chip');
   let vOpen=false,cur=null,VIS=[],SHOWN=[],ORDER=[];
   let H0=location.hash;
@@ -238,8 +237,7 @@ if(GR&&PHs.length){
   const updCtl=()=>{const so2=$('#so');if(so2)so2.value=S.sort;const dens2=$('#dens');if(dens2)dens2.value=S.dens;$$('.vb').forEach(b=>sw(b,b.dataset.v==S.view,'bg-mist text-lake','text-ink/60'))};
   /* 23.5 Sélection (persistée en localStorage sous 'oaat-sel') */
   try{JSON.parse(store('oaat-sel')||'[]').forEach(n=>S.sel.add(n))}catch(e){}
-  const mailtoSel=()=>{const ls=[...S.sel].sort((a,b)=>a-b).map(n=>{const it=IT.find(i=>i.n==n);return refc(n)+' — '+L(it.tf,it.te)});return 'mailto:'+MAILTO+'?subject='+encodeURIComponent(L('Demande d’images (','Image request (')+S.sel.size+')')+'&body='+encodeURIComponent(L('Bonjour,\n\nNous souhaitons obtenir les images suivantes :\n\n','Hello,\n\nWe would like to obtain the following images:\n\n')+ls.join('\n')+L('\n\nUsage prévu :\nMédia / organisation :\n\nMerci d’avance,','\n\nIntended use:\nMedia / organisation:\n\nThank you,'))};
-  const updSel=()=>{IT.forEach(it=>{const on=S.sel.has(it.n),sEl=$('.sel',it.el);if(sEl)sEl.setAttribute('aria-pressed',on);sw(it.el,on,'ring-2 ring-inset ring-lake')});const n=S.sel.size,tn=$('#tn'),tray=$('#tray'),trayList=$('#tl');if(tn)tn.textContent=n;if(tray)tray.classList.toggle('translate-y-full',!n);if(trayList)trayList.textContent=[...S.sel].sort((a,b)=>a-b).map(refc).join(', ');const treq=$('#treq');if(treq)treq.href=mailtoSel();if(vOpen)updV()};
+  const updSel=()=>{IT.forEach(it=>{const on=S.sel.has(it.n),sEl=$('.sel',it.el);if(sEl)sEl.setAttribute('aria-pressed',on);sw(it.el,on,'ring-2 ring-inset ring-lake')});const n=S.sel.size,tn=$('#tn'),tray=$('#tray'),trayList=$('#tl');if(tn)tn.textContent=n;if(tray)tray.classList.toggle('translate-y-full',!n);if(trayList)trayList.textContent=[...S.sel].sort((a,b)=>a-b).map(refc).join(', ');if(vOpen)updV()};
   const togSel=n=>{S.sel.has(n)?S.sel.delete(n):S.sel.add(n);store('oaat-sel',JSON.stringify([...S.sel]));updSel()};
   /* 23.6 Rafraîchissement global + URL partageable (history.replaceState) */
   const syncUrl=()=>{try{const p=new URLSearchParams();if(S.q)p.set('q',gq.value.trim());if(S.cat)p.set('c',S.cat);SETS.forEach(g=>{if(S[g].size)p.set(g,[...S[g]].join(','))});if(S.y0!=YMIN||S.y1!=YMAX)p.set('y',S.y0+'-'+S.y1);if(S.sort!='rec')p.set('s',S.sort);if(S.view!='masonry')p.set('v',S.view);const q=p.toString();history.replaceState(null,'',location.pathname+(q?'?'+q:'')+(vOpen&&cur?'#g'+cur.n:''))}catch(e){}};
@@ -288,7 +286,6 @@ if(GR&&PHs.length){
   const zoomAt=(f,cx,cy)=>{const r=VST.getBoundingClientRect(),px=cx-r.left-r.width/2,py=cy-r.top-r.height/2,ns=Math.max(1,Math.min(6,zs*f));if(ns==1){tx=ty=0}else{tx=px-(px-tx)*ns/zs;ty=py-(py-ty)*ns/zs}zs=ns;applyZ()};
   const zoomCenter=f=>{const r=VST.getBoundingClientRect();zoomAt(f,r.left+r.width/2,r.top+r.height/2)};
   const idx=()=>VIS.indexOf(cur);
-  const reqLink=it=>'mailto:'+MAILTO+'?subject='+encodeURIComponent(L('Demande d’autorisation — ','Permission request — ')+refc(it.n))+'&body='+encodeURIComponent(L('Bonjour,\n\nNous souhaitons utiliser l’image '+refc(it.n)+' (« '+it.tf+' »).\n\nUsage prévu :\nMédia / organisation :\n\nMerci d’avance,','Hello,\n\nWe would like to use image '+refc(it.n)+' (“'+it.te+'”).\n\nIntended use:\nMedia / organisation:\n\nThank you,'));
   const updV=()=>{if(!cur)return;const it=cur;
     const vt=$('#vt');if(vt)vt.textContent=L(it.tf,it.te);const vcat=$('#vcat');if(vcat)vcat.textContent=lbl('cat',it.cat);
     const vm1=$('#vm1');if(vm1)vm1.textContent=refc(it.n);const vm2=$('#vm2');if(vm2)vm2.textContent=it.y||'—';const vm3=$('#vm3');if(vm3)vm3.textContent=it.th?lbl('th',it.th):'—';
@@ -299,7 +296,7 @@ if(GR&&PHs.length){
     const vcn=$('#vcn');if(vcn)vcn.textContent=(idx()+1)+' / '+VIS.length;
     $$('.fs').forEach(b=>{const n=+b.dataset.id,act=n==it.n;b.classList.toggle('hidden',!VIS.some(i=>i.n==n));sw(b,act,'opacity-100 outline outline-2 outline-ochre','opacity-60')});
     const a=$('.fs[data-id="'+it.n+'"]');if(a)a.scrollIntoView({inline:'center',block:'nearest'});
-    const d=$('#vd');if(d){d.href=it.img.src;d.download=it.el.dataset.dl||refc(it.n)+'.svg'}const vsrc=$('#vsrc');if(vsrc)vsrc.href=it.el.dataset.src;const vsrt=$('#vsrt');if(vsrt)vsrt.textContent=L(it.el.dataset.sfr,it.el.dataset.sen);const vq=$('#vq');if(vq)vq.href=reqLink(it)};
+    const d=$('#vd');if(d){d.href=it.img.src;d.download=it.el.dataset.dl||refc(it.n)+'.svg'}const vsrc=$('#vsrc');if(vsrc)vsrc.href=it.el.dataset.src;const vsrt=$('#vsrt');if(vsrt)vsrt.textContent=L(it.el.dataset.sfr,it.el.dataset.sen)};
   const showV=(it,dir)=>{cur=it;if(VI.dataset.n!=it.n){VI.src=it.img.src;VI.alt=it.tf;VI.dataset.n=it.n;resetZ();if(dir&&!rm)VI.animate([{opacity:.25,transform:'translateX('+dir*60+'px)'},{opacity:1,transform:'none'}],{duration:260,easing:'ease-out'})}
     [VIS[(idx()+1)%VIS.length],VIS[(idx()-1+VIS.length)%VIS.length]].forEach(n=>{if(n)new Image().src=n.img.src});updV();syncUrl()};
   const setPlay=on=>{play=on;clearTimeout(tmo);const pr=$('#vpr');if(pr){pr.style.transition='none';pr.style.width='0';if(on){void pr.offsetWidth;pr.style.transition='width 4s linear';pr.style.width='100%';tmo=setTimeout(()=>{vGo(1,true);setPlay(true)},4000)}}const playBtn=$('#vsl');if(playBtn)sw(playBtn,on,'bg-ochre text-ink border-ochre');const vbar=$('#vbar');if(!on&&vbar)vbar.classList.remove('opacity-0')};

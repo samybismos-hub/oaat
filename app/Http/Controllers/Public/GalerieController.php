@@ -31,6 +31,10 @@ class GalerieController
 
         $categories = $medias
             ->groupBy('cat')
+            // Ceinture + bretelles anti-D6 : un `cat` vide ne doit jamais
+            // produire d'onglet sans libellé (le presenter garantit désormais
+            // « general » ; ce filtre protège d'éventuelles données brutes).
+            ->filter(fn (Collection $items, $cat): bool => (string) $cat !== '')
             ->map(fn (Collection $items, string $cat): array => [
                 'code'  => $cat,
                 'fr'    => $items->first()['catLabel'] ?? '',

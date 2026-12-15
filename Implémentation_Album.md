@@ -10,7 +10,7 @@
 | **1. Migration JS** | `Galerie.html` → `public/js/oaat.js` §23 | ✅ fait |
 | 2. PHP | `GalerieController@index()` via `AlbumMediaPresenter` | ✅ fait (14/12/2026) |
 | 3. Vue `pages/galerie-index` | Assemblage des 10 partials `_galerie_*`, DOM conforme au **§3** | ✅ fait (15/12/2026) |
-| 4. Contrat de données | `custom_properties` + 4 correctifs presenter/contrôleur (**§6.A**) | ⏳ à faire |
+| 4. Contrat de données | `custom_properties` + 4 correctifs presenter/contrôleur + bascule `#vq`/`#treq` vers la page contact (**§6.A**) | ✅ fait (15/12/2026) |
 | 5. `AlbumSeeder` | photos de démo + métadonnées (**§6.C**) | ⏳ à faire |
 | 6. Tests | `GalerieIndexTest` (**§6.D**) | ⏳ à faire |
 
@@ -18,6 +18,12 @@
 > sans erreur** (vérifié par rendu réel, cf. **§5.4**). Ce qui manque n'est plus
 > côté vue : c'est **la donnée** (0 photo en base → JS §23 inerte) et **4 défauts
 > de contrat** (§5.4). Le programme §6 en découle.
+>
+> **Lot A exécuté le 15/12/2026** : D6, D7, D8 et D10 sont corrigés. Aucun
+> envoi d'e-mail dans la galerie : `#vq` (visionneuse) et `#treq` (panier)
+> pointent vers la page contact, et `MAILTO`/`reqLink`/`mailtoSel` ont été
+> supprimés de `oaat.js` §23. Restent **B** (partials), **C** (seeder) et
+> **D** (tests).
 
 ## 1. Stratégie globale
 
@@ -88,7 +94,7 @@ espace, `data-tags` = `fr~en|fr2~en2`.
 | `data-src` `data-sfr` `data-sen` | 23.9 | lien « voir la source » (`#vsrc` / `#vsrt`) |
 | `data-tags` | 23.9 | puces `.vtg` — la comparaison porte sur le **FR** (`t[0]`) |
 | `data-dl` | 23.9 | **nom de fichier** du téléchargement (`#vd.download`) |
-| `data-q` | 23.1 / 23.7 | recherche plein texte normalisée (`nz`) |
+| `data-q` | 23.1 / 23.7 | recherche plein texte normalisée (`nz`) : titres, réf., lieu, projet, partenaires, collections, usages, mots-clés |
 
 Enfants obligatoires de la figure (23.5 / 23.9) : `button.open` (ouvre la
 visionneuse), `button.sel` (sélection, `aria-pressed`), `.meta` (vue liste).
@@ -112,6 +118,9 @@ visionneuse), `button.sel` (sélection, `aria-pressed`), `.meta` (vue liste).
 `[data-qs]` (recherches fréquentes retirées du héro) et `#lng` (§28 jamais
 activé : le sélecteur de langue du topbar est fait de deux liens `/fr` ↔ `/en`,
 conformément à la stratégie « langue non gérée en JS »).
+
+`#vq` (visionneuse) et `#treq` (panier) sont des **liens statiques** vers
+`route('contact', objet=i)` : aucune adresse en dur, aucun envoi d'e-mail (D10).
 
 ### 3.3 Source des `data-*` : `media.custom_properties` (dette D1)
 
@@ -156,15 +165,15 @@ et retombe sur le projet / l'album quand la clé manque :
 |---|---|
 | `Album` (modèle) | ✅ titre traduisible, collection `photos` (disk public) + conversions `thumb`/`card` `nonQueued()` |
 | `Media` (vendor) | ✅ colonne `custom_properties` (table `media`), conversions **GD disponible** (`php -m` → gd, exif ; `config/media-library.php` non publié → défauts v11) |
-| `GalerieController@index()` | ✅ Refactorisé (14/12/2026) — ⚠️ 1 correctif : filtrer les `cat` vides |
+| `GalerieController@index()` | ✅ Refactorisé (14/12/2026) + correctif **D6** (filtre des `cat` vides) — 15/12/2026 |
 | `pages/galerie-index.blade.php` | ✅ Assemblée (10 partials), rendue sans erreur (0 média → 51 849 o ; 3 médias simulés → 63 870 o) |
 | `_galerie_*` (10 partials) | ✅ Écrits, conformes au §3.2 |
-| `AlbumMediaPresenter` | ✅ `toHash()` — ⚠️ 4 correctifs de contrat (§5.4 : `dl`, `q`, `cat` vide, doc `ori`) |
+| `AlbumMediaPresenter` | ✅ `toHash()` — correctifs **D6/D7/D8** appliqués (15/12/2026) ; reste la doc `ori` (§5.4) |
 | `config('oaat.galerie.collection_palette')` | ✅ 10 teintes |
 | `Route GET /galerie` (`galerie.index`) | ✅ Pointe sur `GalerieController@index` |
 | `Route GET /galerie/{slug}` (`galerie.show`) | ❌ **`GalerieController@show()` n'existe pas** (aucune méthode, aucune vue `galerie-show`) → 500 si visitée |
 | `oaat.js` §23 | ✅ Filtre, trie, visionneuse — **ne s'active que si `#gr` + `figure.ph`** existent |
-| `layouts.app` | ✅ `@stack('scripts')`, `main`, `#pg`/`#up`/`#ts` — ❌ pas de `data-mailto` sur `<body>` |
+| `layouts.app` | ✅ `@stack('scripts')`, `main`, `#pg`/`#up`/`#ts` — **pas** de `data-mailto` (décision : aucun envoi d'e-mail, cf. §6.A5) |
 | `AlbumSeeder` | ❌ 1 album, **0 photo** (`Album::count()=1`, `Media::count()=0`) |
 | `AlbumForm` / `AlbumResource` | ⚠️ Upload de photos + titre/slug/projet ; **aucune métadonnée** |
 | `GalerieIndexTest` | ❌ Absent (`tests/Feature/` ne contient que `AlbumResourceTest`) |
@@ -174,14 +183,15 @@ et retombe sur le projet / l'album quand la clé manque :
 - **D1** : `custom_properties` vides → `<figure>` sans `data-*`. Emplacement retenu : colonne JSON `media.custom_properties` (schéma désormais **documenté au §3.3**).
 - **D2** : Pas d'UI Filament pour les métadonnées (hors périmètre) → **conséquence à assumer** : en production, aucune clé de §3.3 n'a de source d'écriture ; la page fonctionnera par replis (projet/album) ou restera vide (`lieu`, `par`, `col`, `use`, `tags`, `src`).
 - **D3** : Refactorisé : `AlbumMediaPresenter::toHash()` extrait du contrôleur. ✅
-- **D4** : `Setting::current()` transmis comme les autres contrôleurs publics — or la vue ne consomme `$settings` nulle part : seule la valeur `data-mailto` (email des demandes d'autorisation) le justifierait.
+- **D4** : `Setting::current()` transmis comme les autres contrôleurs publics — or la vue ne consomme `$settings` nulle part (la piste `data-mailto` est **abandonnée**, cf. D10).
 - **D5** : Seeder sans photo → impossible de démontrer facettes/visionneuse.
-- **D6** : **Onglet fantôme** — `groupBy('cat')` conserve la clé `''` → 2 onglets `data-c=""` rendus (prouvé : `2 data-c=""`) dès qu'un album n'a pas de projet (cas du seeder actuel).
-- **D7** : `data-dl` reçoit `$media->getUrl()` (**une URL**) alors que §23.9 l'utilise comme **nom de fichier** (`#vd.download`).
-- **D8** : `data-q` = `tf te ref` seulement ↔ placeholder « Rechercher une image, **un lieu, un partenaire**… ».
+- **D6** ✅ **Corrigé (15/12/2026)** : repli `cat = 'general'` (« Général »/« General ») dans `AlbumMediaPresenter` + `->filter()` sur `$categories` dans le contrôleur. L'onglet fantôme `data-c=""` (2 occurrences au rendu) ne peut plus apparaître.
+- **D7** ✅ **Corrigé (15/12/2026)** : `dl` = `OAAT-0001.<ext>` (`pathinfo($media->file_name)` — la table `media` n'a **pas** de colonne `extension`) → `#vd.download` reçoit bien un nom de fichier.
+- **D8** ✅ **Corrigé (15/12/2026)** : `q` couvre désormais `tf te ref lieu pfr pen par col use tags`, normalisé par `Str::ascii()` → `lower()` → ponctuation remplacée par un espace → `squish()`. Corrige au passage la **perte des accents** (l'ancien `replaceMatches` transformait « école » en « cole », que `nz()` ne pouvait plus retrouver).
 - **D9** : `.vtg` — libellé FR codé en dur (reste français en `/en`) et `data-tg="$tag['slug'] ?? $tag['fr']"` doit valoir **exactement** le FR sinon aucune puce ne s'affiche.
-- **D10** : `data-mailto` absent du `<body>` → §23 utilise l'adresse codée en dur `oaatrdc2000@gmail.com` au lieu de `$settings->email`.
+- **D10** ✅ **Arbitré + corrigé (15/12/2026)** : **aucun envoi d'e-mail** dans le projet — tous les contacts passent par la page contact. `MAILTO`, `reqLink` et `mailtoSel` supprimés de `oaat.js` §23 ; `#vq` (visionneuse) et `#treq` (panier) = liens statiques vers `route('contact', ['locale' => $locale, 'objet' => 'i'])`. Aucun `data-mailto` ajouté au `<body>`.
 - **D11** : Détails cosmétiques/perf — libellés de facettes = **slugs bruts** (décision assumée) ; filmstrip `#vfl` = une vignette par média du site, chargée d'emblée (pas de `loading="lazy"`).
+- **D12** : §30 (`dmApply`) réécrit les liens `.sh` sans `href` en `mailto:?subject=…` (partage par e-mail, pages documents/domaines) — **hors galerie**, non touché par le lot A : à trancher si la règle « aucun envoi d'e-mail » s'y applique aussi.
 
 ### 5.3 Architecture (après refactoring 14/12/2026)
 
@@ -227,7 +237,7 @@ GalerieController@index
 | 3 `figure.ph` + `.fs[data-id]` + `data-tg` corrects | Sonde avec hashes simulés : `3 <figure>`, `data-tg="ecole"` (= FR), `data-dl="OAAT-0001.jpg"` |
 | **§23 inerte en production** | `Album::count()=1`, `Media::count()=0` → `#gr` vide → garde `if(GR&&PHs.length)` non franchie |
 | Onglet fantôme | `grep -o 'data-c="[^"]*"' | sort | uniq -c` → `2 data-c=""`, `1 data-c="sante"` |
-| Aucun `data-mailto` | `grep -rn 'data-mailto' resources/views/` → vide |
+| Aucun envoi d'e-mail dans §23 | `grep -n 'MAILTO\|mailtoSel\|reqLink' public/js/oaat.js` → vide ; `#vq`/`#treq` = page contact (15/12/2026) |
 | §23 n'affecte aucune autre page | `grep -rn 'class="ph' resources/views/` hors `_galerie_*` → vide |
 | `galerie.show` orpheline | `php artisan route:list --path=galerie` → 2 routes ; contrôleur = `index()` seulement |
 | Conversions d'image possibles | `php -m` → `gd`, `exif` → intervention/image v3 (embarqué dans medialibrary 11) générera `thumb`/`card` |
@@ -244,15 +254,24 @@ GalerieController@index
 
 ## 6. Programme d'implémentation (reste à faire)
 
-### A. Contrat de données — 4 correctifs + 1 ligne de layout
+### A. Contrat de données — 4 correctifs + bascule des demandes vers la page contact — ✅ **FAIT (15/12/2026)**
 
-| # | Fichier | Action |
-|---|---|---|
-| A1 | `app/Models/AlbumMediaPresenter.php` | `dl` → **nom de fichier** `OAAT-0001.jpg` (et non `getUrl()`) |
-| A2 | idem | `q` → inclure `lieu`, `lieuLabel`, `par`, `tags`, `pfr`, `pen`, `col`, `use` (normalisés par `Str::ascii`/lower) pour honorer le placeholder |
-| A3 | idem | `cat`/`catLabel` de repli : `'general'` + libellés « Général »/« General » quand ni `custom_properties.cat` ni projet |
-| A4 | `app/Http/Controllers/Public/GalerieController.php` | `$categories` : `->filter(fn ($c) => $c !== '')` (ceinture + bretelles anti-D6) |
-| A5 | `resources/views/layouts/app.blade.php` | `<body … data-mailto="{{ $settings->email ?? '' }}">` (débloque D10 pour §23) |
+| # | Fichier | Action | État |
+|---|---|---|---|
+| A1 | `app/Models/AlbumMediaPresenter.php` | `dl` = `OAAT-0001.<ext>` (`pathinfo($media->file_name)`, repli `jpg`) — **jamais** `getUrl()` | ✅ |
+| A2 | idem | `q` = `tf te ref lieu pfr pen par col use tags`, via `Str::ascii()` → `lower()` → ponctuation→espace → `squish()` (même normalisation que `nz()`) | ✅ |
+| A3 | idem | `cat` → `general` si vide, avec libellés « Général »/« General » (et repli slug sinon) | ✅ |
+| A4 | `app/Http/Controllers/Public/GalerieController.php` | `$categories` : `->filter(fn (Collection $items, $cat) => (string) $cat !== '')` | ✅ |
+| A5 | **révisé** : aucun envoi d'e-mail | `MAILTO`, `reqLink`, `mailtoSel` **supprimés** de `oaat.js` §23 ; `#vq` (`_galerie_visionneuse`) et `#treq` (`_galerie_tray`) → `route('contact', ['locale' => $locale, 'objet' => 'i'])`. **Aucun `data-mailto` ajouté au `<body>`** | ✅ |
+
+**Preuves d'exécution** : `php -l` OK (presenter + contrôleur) ; `node --check public/js/oaat.js` OK ;
+`php artisan view:cache` → *Blade templates cached successfully* ;
+`Str::of('École & Théâtre — 2024')->ascii()->lower()->replaceMatches(...)->squish()` → `ecole theatre - 2024` ;
+`grep -n 'MAILTO\|mailtoSel\|reqLink' public/js/oaat.js` → vide.
+
+> **Conséquence assumée** : `#vq`/`#treq` perdent le contexte de l'image (références, titres).
+> Le formulaire de contact ne consomme que `?objet=` (`_contact.blade.php` l.25). Évolution
+> possible plus tard : `?objet=i&ref=OAAT-0001` **si** `_contact` apprend à le lire.
 
 ### B. Correctifs des partials (vue)
 
@@ -280,10 +299,15 @@ GalerieController@index
 
 ### E. Décisions à trancher (à consigner ici une fois arbitré)
 
+**Tranché le 15/12/2026 (lot A)** : *aucun envoi d'e-mail* — toutes les demandes
+d'images passent par la **page contact** (`route('contact', objet=i)`), y compris
+`#vq` et `#treq`. `data-mailto` est définitivement écarté (D10).
+
 | Question | Options |
 |---|---|
 | Métadonnées photo | (a) seeder seul — prod = replis vides ; (b) UI Filament dans `AlbumForm` (hors périmètre actuel) ; (c) dérivation automatique depuis le projet |
 | `Route galerie.show` | (a) implémenter `show()` + vue `galerie-show` ; (b) retirer la route |
 | Libellés de facettes | slugs bruts (statu quo) **ou** table de libellés `config('oaat.galerie.labels')` |
+| D12 (`mailto` de §30 sur les liens `.sh`) | (a) laisser tel quel (hors galerie) ; (b) supprimer le repli e-mail de §30 aussi |
 
 

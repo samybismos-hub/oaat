@@ -135,7 +135,8 @@
                     <button type="button" id="vc" class="border border-white/30 px-4 py-3 transition hover:bg-white hover:text-ink">{{ $t('Copier le lien', 'Copy link') }}</button>
                     <button type="button" id="vsh" class="border border-white/30 px-4 py-3 transition hover:bg-white hover:text-ink">{{ $t('Partager', 'Share') }}</button>
                 </div>
-                <a id="vq" href="#" class="border border-white/30 px-4 py-3 transition hover:bg-white hover:text-ink">{{ $t('Demander l’autorisation d’utilisation', 'Request permission to use') }}</a>
+                {{-- A5 : aucune adresse en dur ni envoi d'e-mail — la demande d'autorisation passe par la page contact (objet « i ») --}}
+                <a id="vq" href="{{ route('contact', ['locale' => $locale, 'objet' => 'i']) }}" class="border border-white/30 px-4 py-3 transition hover:bg-white hover:text-ink">{{ $t('Demander l’autorisation d’utilisation', 'Request permission to use') }}</a>
                 <button type="button" id="vsim" class="border border-white/30 px-4 py-3 text-left transition hover:bg-white hover:text-ink">{{ $t('Voir les images similaires', 'See similar images') }}</button>
                 <a id="vsrc" href="#" class="px-1 py-2 font-semibold text-ochre underline-offset-4 hover:underline"><span id="vsrt"></span> →</a>
             </div>

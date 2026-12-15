@@ -53,13 +53,26 @@ class AlbumMediaPresenter
         $th   = (string) ($props['th']   ?? $project?->domain?->slug ?? '');
         $lieu = (string) ($props['lieu'] ?? '');
 
+        // D6 : ni custom_properties ni projet → repli « general ». Un `cat`
+        // vide produirait un onglet et une chip sans libellé côté vue.
+        if ($cat === '') {
+            $cat = 'general';
+        }
+
         // ── Libellés de catégorie (la vue les utilise via $t) ─────────────────
         $catLabel = (string) ($props['cat_label_fr']
             ?? $project?->domain?->getTranslation('title', 'fr')
             ?? '');
+        if ($catLabel === '') {
+            $catLabel = $cat === 'general' ? 'Général' : $cat;
+        }
+
         $catLabelEn = (string) ($props['cat_label_en']
             ?? $project?->domain?->getTranslation('title', 'en')
-            ?? $catLabel);
+            ?? '');
+        if ($catLabelEn === '') {
+            $catLabelEn = $cat === 'general' ? 'General' : $catLabel;
+        }
 
         // ── Projet parent (noms bruts ; la vue fait $t) ───────────────────────
         $pfr = (string) ($props['project_fr']
@@ -74,11 +87,19 @@ class AlbumMediaPresenter
         // ── Année ─────────────────────────────────────────────────────────────
         $y = (string) ($props['year'] ?? $project?->start_date?->format('Y') ?? '');
 
+        // ── Référence stable OAAT-xxxx (lien direct, panier, nom de fichier) ──
+        $id  = (int) $media->id;
+        $ref = 'OAAT-'.str_pad((string) $id, 4, '0', STR_PAD_LEFT);
+
         // ── URLs des images ───────────────────────────────────────────────────
-        $id    = (int) $media->id;
         $card  = $media->getUrl('card');
         $thumb = $media->getUrl('thumb');
-        $dl    = $media->getUrl();
+
+        // D7 — §23.9 fait `#vd.download = data-dl` : c'est un NOM DE FICHIER,
+        // jamais une URL. On le bâtit sur la référence stable (la table `media`
+        // ne porte pas de colonne `extension` : on lit celle du fichier).
+        $ext = pathinfo((string) $media->file_name, PATHINFO_EXTENSION);
+        $dl  = $ref.'.'.($ext !== '' ? $ext : 'jpg');
 
         // ── Source / crédit (bruts) ───────────────────────────────────────────
         $src = (string) ($props['src'] ?? '');
@@ -91,14 +112,34 @@ class AlbumMediaPresenter
         $use  = (array) ($props['use']  ?? []);
         $tags = (array) ($props['tags'] ?? []);
 
-        // ── Référence unique OAAT-xxxx ────────────────────────────────────────
-        $ref = 'OAAT-'.str_pad((string) $id, 4, '0', STR_PAD_LEFT);
-
         // ── Chaîne de recherche normalisée (fulltext client-side) ─────────────
-        $q = Str::of("{$tf} {$te} {$ref}")
+        // D8 — doit honorer le placeholder : image, référence, lieu, partenaire,
+        // collection, usage, mots-clés. Même normalisation que `nz()` de §23 :
+        // translittération des accents (Str::ascii) PUIS minuscules, la
+        // ponctuation devenant un séparateur (et non une suppression).
+        $tagWords = implode(' ', array_map(
+            static fn ($tag): string => is_array($tag)
+                ? trim(($tag['fr'] ?? '').' '.($tag['en'] ?? ''))
+                : (string) $tag,
+            $tags,
+        ));
+
+        $q = Str::of(implode(' ', array_filter([
+                $tf,
+                $te,
+                $ref,
+                $lieu,
+                $pfr,
+                $pen,
+                implode(' ', $par),
+                implode(' ', $col),
+                implode(' ', $use),
+                $tagWords,
+            ])))
+            ->ascii()
             ->lower()
-            ->replaceMatches('/[^a-z0-9\s\-]/', '')
-            ->trim()
+            ->replaceMatches('/[^a-z0-9\s\-]/', ' ')
+            ->squish()
             ->toString();
 
         // ── Retour du hash plat (§3.1) ────────────────────────────────────────
