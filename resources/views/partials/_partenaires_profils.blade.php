@@ -134,7 +134,9 @@
         </div>
 
         <!-- Message affiché lorsqu'aucun résultat ne correspond -->
-        <p id="em" class="mt-8 hidden border border-dashed border-line p-10 text-center text-ink/65"><span>{{ $t('Aucun partenaire ne correspond à votre recherche.','No partner matches your search.') }}</span> <button type="button" class="font-semibold text-lake underline">{{ $t('Réinitialiser', 'Reset') }}</button></p>
+        <p id="em" class="mt-8 hidden border border-dashed border-line p-10 text-center text-ink/65"><span>{{ $t('Aucun partenaire ne correspond à votre recherche.','No partner matches your search.') }}</span> 
+          <button type="button" class="font-semibold text-lake underline">{{ $t('Réinitialiser', 'Reset') }}</button>
+        </p>
 
         <!-- Barre de pagination -->
         <nav id="pgn" aria-label="Pagination" class="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6 print:hidden">

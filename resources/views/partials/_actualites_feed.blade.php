@@ -131,12 +131,12 @@
 <div id="em" class="hidden py-20 text-center">
     <p class="font-serif text-2xl text-ink/40">{{ $t('Aucun article ne correspond à vos critères.', 'No articles match your criteria.') }}</p>
     <p class="mt-2 text-sm text-ink/35">{{ $t('Essayez de modifier vos filtres ou votre recherche.', 'Try changing your filters or search terms.') }}</p>
-    <button type="button" class="mt-6 border border-lake px-5 py-2.5 text-sm font-semibold text-lake transition hover:bg-lake hover:text-white">
+    <button type=button class="mt-6 border border-lake px-5 py-2.5 text-sm font-semibold text-lake transition hover:bg-lake hover:text-white">
         {{ $t('Réinitialiser les filtres', 'Reset filters') }}
     </button>
 </div>
 
-@if(!$first && empty($groups))
+@if(!$first && !$groups->isNotEmpty())
     <div id="em" class="py-20 text-center">
         <p class="font-serif text-2xl text-ink/40">{{ $t('Aucun article n\'a été publié pour le moment.', 'No articles have been published yet.') }}</p>
     </div>

@@ -9,8 +9,15 @@
 |---|---|---|
 | **1. Migration JS** | `Galerie.html` → `public/js/oaat.js` §23 | ✅ fait |
 | 2. PHP | `GalerieController@index()` via `AlbumMediaPresenter` | ✅ fait (14/12/2026) |
-| 3. Vue `pages/galerie-index` | DOM conforme au **§3** | ⏳ à faire |
-| 4. Tests | Données `data-*`, hooks JS | ⏳ à faire |
+| 3. Vue `pages/galerie-index` | Assemblage des 10 partials `_galerie_*`, DOM conforme au **§3** | ✅ fait (15/12/2026) |
+| 4. Contrat de données | `custom_properties` + 4 correctifs presenter/contrôleur (**§6.A**) | ⏳ à faire |
+| 5. `AlbumSeeder` | photos de démo + métadonnées (**§6.C**) | ⏳ à faire |
+| 6. Tests | `GalerieIndexTest` (**§6.D**) | ⏳ à faire |
+
+> **Audit du 15/12/2026** : la vue *et* ses 10 partials sont écrits et **rendus
+> sans erreur** (vérifié par rendu réel, cf. **§5.4**). Ce qui manque n'est plus
+> côté vue : c'est **la donnée** (0 photo en base → JS §23 inerte) et **4 défauts
+> de contrat** (§5.4). Le programme §6 en découle.
 
 ## 1. Stratégie globale
 
@@ -55,28 +62,82 @@
 
 ## 3. Contrat DOM
 
-### 3.1 Figure du catalogue
+### 3.1 Figure du catalogue (`_galerie_media.blade.php`)
 
 ```html
 <figure id="g1" class="ph" data-id="1" data-y="2024" data-w="900" data-h="600"
-        data-cat="projets" data-th="educ" data-lieu="sk" data-ori="l"
-        data-par="beting" data-col="phares" data-use="projets accueil"
+        data-cat="projets" data-th="educ" data-lieu="sk" data-ori="landscape"
+        data-par="beting|aap" data-col="phares" data-use="projets accueil"
         data-tf="Titre FR" data-te="Title EN"
         data-pfr="Lieu FR" data-pen="Place EN"
+        data-src="https://…/source" data-sfr="Source FR" data-sen="Source EN"
         data-tags="ecole~school" data-dl="OAAT-0001.jpg"
         data-q="mots normalises sans accents oaat-0001">
 ```
 
-### 3.2 IDs requis
+Séparateurs lus par §23.1 : `data-par` = `|`, `data-col` et `data-use` =
+espace, `data-tags` = `fr~en|fr2~en2`.
 
-| Groupe | Éléments |
-|---|---|
-| Barre d'outils | `#fbtn`, `#q`, `#dens`, `#so`, `.vb[data-v]`, `#rc` |
-| Facettes + années | `#fb`, `#y0`, `#y1`, `#yr` |
-| Onglets | `#tabs` + `.tb[data-c]` |
-| Grille | `#gr` + `figure.ph` |
-| Sélection | `#tray`, `#treq` |
-| Visionneuse | `#vw`, `#vfl` + `.fs[data-id]` |
+| Attribut | Lu par | Rôle |
+|---|---|---|
+| `data-id` | 23.1 / 23.9 | clé du lien direct `#gN`, du panier `oaat-sel`, des `.fs` |
+| `data-y` | 23.1 / 23.2 | tri + filtre années |
+| `data-w` / `data-h` | 23.1 **et §5** | ratio mosaïque **et** révélation `[data-w]` de §5 (double usage assumé) |
+| `data-cat` `data-th` `data-lieu` `data-ori` `data-par` `data-col` `data-use` | 23.1 / 23.4 | onglets + facettes |
+| `data-tf` `data-te` `data-pfr` `data-pen` | 23.2 / 23.9 | tri A–Z + fiche technique (`L()`) |
+| `data-src` `data-sfr` `data-sen` | 23.9 | lien « voir la source » (`#vsrc` / `#vsrt`) |
+| `data-tags` | 23.9 | puces `.vtg` — la comparaison porte sur le **FR** (`t[0]`) |
+| `data-dl` | 23.9 | **nom de fichier** du téléchargement (`#vd.download`) |
+| `data-q` | 23.1 / 23.7 | recherche plein texte normalisée (`nz`) |
+
+Enfants obligatoires de la figure (23.5 / 23.9) : `button.open` (ouvre la
+visionneuse), `button.sel` (sélection, `aria-pressed`), `.meta` (vue liste).
+
+### 3.2 IDs requis — tous présents et vérifiés au rendu
+
+| Groupe | Éléments | Partial |
+|---|---|---|
+| Héro | `#top`, `#sl0`, `#hlp`, `[data-n]` (compteurs §5) | `_galerie_hero` |
+| Bandeau collections | `#cs`, `.cc[data-col]` | `_galerie_collections` |
+| Barre d'outils | `#tabs` + `.tb[data-c]`, `#fbtn` (+ `#fn`), `#q`, `#rc`, `#dens`, `#so`, `.vb[data-v]` | `_galerie_barre` |
+| Facettes + années | `#fb`, `#fclose`, `#fbk`, `input[data-f]`, `#y0`, `#y1`, `#y0t`, `#y1t`, `#yr`, `.yb`, `.dec`, `#fclr` | `_galerie_facettes` |
+| Chips | `#chips`, `.chip[data-f][data-v]`, `#chy`, `#chq`, `#cclr` | `_galerie_chips` |
+| Grille | `#gr` + `figure.ph`, `#em` (+ `.emc`), `#pg2`, `#more`, `#snt` | `_galerie_grille` |
+| Sélection | `#tray`, `#tn`, `#tl`, `#tall`, `#tinv`, `#tcp`, `#tclr`, `#treq` | `_galerie_tray` |
+| Aide clavier | `#help`, `#hx` | `_galerie_aide` |
+| Visionneuse | `#vw`, `#vbar`, `#vcn`, `#vzi`/`#vzo`/`#vz0`/`#vsl`/`#vfs`/`#vii`/`#vx`, `#vst`, `#vi`, `#vp`/`#vn`, `#vpr`, `#vfl` + `.fs[data-id]`, `#vin`, `#vcat`, `#vt`, `#vm1`…`#vm10`, `.vtg[data-tg]`, `#vs` (+ `.v-off`/`.v-on`), `#vd`, `#vc`, `#vsh`, `#vq`, `#vsim`, `#vsrc`, `#vsrt` | `_galerie_visionneuse` |
+| Divers | `#cpi` (presse-papiers — page), `#pg`/`#up`/`#ts` (layout) | page + `layouts.app` |
+
+**Branches JS volontairement inertes** (à ne pas confondre avec des oublis) :
+`[data-qs]` (recherches fréquentes retirées du héro) et `#lng` (§28 jamais
+activé : le sélecteur de langue du topbar est fait de deux liens `/fr` ↔ `/en`,
+conformément à la stratégie « langue non gérée en JS »).
+
+### 3.3 Source des `data-*` : `media.custom_properties` (dette D1)
+
+`AlbumMediaPresenter::toHash()` lit la colonne JSON `media.custom_properties`
+et retombe sur le projet / l'album quand la clé manque :
+
+| Clé JSON | Type | Repli presenter | Sortie vue |
+|---|---|---|---|
+| `w`, `h` | int | `800`, `600` | `data-w`, `data-h` |
+| `ori` | `landscape` \| `portrait` | déduit du ratio | `data-ori` |
+| `title_fr`, `title_en` | string | titre de l'album | `data-tf`, `data-te` |
+| `cat` | slug | slug du domaine du projet | `data-cat` + `catLabel` |
+| `th` | slug | slug du domaine du projet | `data-th` |
+| `lieu` | slug | `''` | `data-lieu` + `lieuLabel` |
+| `cat_label_fr`, `cat_label_en` | string | titre du domaine (FR/EN) | onglets `.tb` |
+| `project_fr`, `project_en` | string | titre du projet | `data-pfr`, `data-pen` |
+| `year` | `YYYY` | `project.start_date` | `data-y` |
+| `src` | url | `''` | `data-src` |
+| `source_fr`, `source_en` | string | `''` | `data-sfr`, `data-sen` |
+| `par` | string[] | `[]` | `data-par` |
+| `col` | string[] | `[]` | `data-col` |
+| `use` | string[] | `[]` | `data-use` |
+| `tags` | `[{fr,en}]` | `[]` | `data-tags` |
+
+`ref`, `q`, `card`, `thumb`, `dl` sont **calculés** (jamais stockés).
+
 
 ## 4. Notes de migration
 
@@ -89,29 +150,38 @@
 
 ## 5. Étape 3 — Logique métier
 
-### 5.1 État des lieux fonctionnel
+### 5.1 État des lieux fonctionnel (vérifié le 15/12/2026)
 
 | Pièce | Statut |
 |---|---|
-| `Album` (modèle) | ✅ title traduisible, collection photos |
-| `Media` (vendor) | ✅ `custom_properties`, conversions thumb/card |
-| `GalerieController@index()` | ✅ Refactorisé (14/12/2026) |
-| `pages/galerie-index.blade.php` | ✅ Plus de `$qs` |
-| `_galerie_hero.blade.php` | ✅ Nettoyé (plus de recherches fréquentes) |
-| `AlbumMediaPresenter` | ✅ Nouveau (extrait buildMediaHash) |
-| `config('oaat.galerie.collection_palette')` | ✅ Nouveau |
-| `Route GET /galerie` | ✅ Pointe sur GalerieController |
-| `oaat.js` §23 | ✅ Filtre, trie, visionneuse |
-| `AlbumSeeder` | ⚠️ 1 album vide → à enrichir |
-| `AlbumResource` (Filament) | ✅ Upload photos, sans métadonnées |
+| `Album` (modèle) | ✅ titre traduisible, collection `photos` (disk public) + conversions `thumb`/`card` `nonQueued()` |
+| `Media` (vendor) | ✅ colonne `custom_properties` (table `media`), conversions **GD disponible** (`php -m` → gd, exif ; `config/media-library.php` non publié → défauts v11) |
+| `GalerieController@index()` | ✅ Refactorisé (14/12/2026) — ⚠️ 1 correctif : filtrer les `cat` vides |
+| `pages/galerie-index.blade.php` | ✅ Assemblée (10 partials), rendue sans erreur (0 média → 51 849 o ; 3 médias simulés → 63 870 o) |
+| `_galerie_*` (10 partials) | ✅ Écrits, conformes au §3.2 |
+| `AlbumMediaPresenter` | ✅ `toHash()` — ⚠️ 4 correctifs de contrat (§5.4 : `dl`, `q`, `cat` vide, doc `ori`) |
+| `config('oaat.galerie.collection_palette')` | ✅ 10 teintes |
+| `Route GET /galerie` (`galerie.index`) | ✅ Pointe sur `GalerieController@index` |
+| `Route GET /galerie/{slug}` (`galerie.show`) | ❌ **`GalerieController@show()` n'existe pas** (aucune méthode, aucune vue `galerie-show`) → 500 si visitée |
+| `oaat.js` §23 | ✅ Filtre, trie, visionneuse — **ne s'active que si `#gr` + `figure.ph`** existent |
+| `layouts.app` | ✅ `@stack('scripts')`, `main`, `#pg`/`#up`/`#ts` — ❌ pas de `data-mailto` sur `<body>` |
+| `AlbumSeeder` | ❌ 1 album, **0 photo** (`Album::count()=1`, `Media::count()=0`) |
+| `AlbumForm` / `AlbumResource` | ⚠️ Upload de photos + titre/slug/projet ; **aucune métadonnée** |
+| `GalerieIndexTest` | ❌ Absent (`tests/Feature/` ne contient que `AlbumResourceTest`) |
 
 ### 5.2 Dettes
 
-- **D1** : `custom_properties` vides → `<figure>` sans `data-*`. Emplacement retenu : colonne JSON `media.custom_properties`.
-- **D2** : Pas d'UI Filament pour les métadonnées (hors périmètre).
-- **D3** : Refactorisé : `AlbumMediaPresenter::toHash()` extrait du contrôleur.
-- **D4** : `Setting::current()` transmis comme les autres contrôleurs publics.
+- **D1** : `custom_properties` vides → `<figure>` sans `data-*`. Emplacement retenu : colonne JSON `media.custom_properties` (schéma désormais **documenté au §3.3**).
+- **D2** : Pas d'UI Filament pour les métadonnées (hors périmètre) → **conséquence à assumer** : en production, aucune clé de §3.3 n'a de source d'écriture ; la page fonctionnera par replis (projet/album) ou restera vide (`lieu`, `par`, `col`, `use`, `tags`, `src`).
+- **D3** : Refactorisé : `AlbumMediaPresenter::toHash()` extrait du contrôleur. ✅
+- **D4** : `Setting::current()` transmis comme les autres contrôleurs publics — or la vue ne consomme `$settings` nulle part : seule la valeur `data-mailto` (email des demandes d'autorisation) le justifierait.
 - **D5** : Seeder sans photo → impossible de démontrer facettes/visionneuse.
+- **D6** : **Onglet fantôme** — `groupBy('cat')` conserve la clé `''` → 2 onglets `data-c=""` rendus (prouvé : `2 data-c=""`) dès qu'un album n'a pas de projet (cas du seeder actuel).
+- **D7** : `data-dl` reçoit `$media->getUrl()` (**une URL**) alors que §23.9 l'utilise comme **nom de fichier** (`#vd.download`).
+- **D8** : `data-q` = `tf te ref` seulement ↔ placeholder « Rechercher une image, **un lieu, un partenaire**… ».
+- **D9** : `.vtg` — libellé FR codé en dur (reste français en `/en`) et `data-tg="$tag['slug'] ?? $tag['fr']"` doit valoir **exactement** le FR sinon aucune puce ne s'affiche.
+- **D10** : `data-mailto` absent du `<body>` → §23 utilise l'adresse codée en dur `oaatrdc2000@gmail.com` au lieu de `$settings->email`.
+- **D11** : Détails cosmétiques/perf — libellés de facettes = **slugs bruts** (décision assumée) ; filmstrip `#vfl` = une vignette par média du site, chargée d'emblée (pas de `loading="lazy"`).
 
 ### 5.3 Architecture (après refactoring 14/12/2026)
 
@@ -149,9 +219,71 @@ GalerieController@index
 | URL images | `getUrl('thumb')`, `getUrl('card')`, `getUrl()` |
 | Référence | `OAAT-` + `media.id` sur 4 chiffres |
 
-### 5.4 Programme restant
+### 5.4 Constats de l'audit du 15/12/2026 (preuves)
 
-1. **`AlbumSeeder`** — photos + `custom_properties`
-2. **`GalerieIndexTest`** — validation des données
-3. **`PATTERNS.md` §16** — dettes D1→D5
+| Constat | Preuve |
+|---|---|
+| La vue et ses 10 partials **rendent sans erreur** | Rendu réel via `view('pages.galerie-index')->render()` : 51 849 o (0 média) et 63 870 o (3 médias simulés) ; **tous** les IDs du §3.2 présents une fois |
+| 3 `figure.ph` + `.fs[data-id]` + `data-tg` corrects | Sonde avec hashes simulés : `3 <figure>`, `data-tg="ecole"` (= FR), `data-dl="OAAT-0001.jpg"` |
+| **§23 inerte en production** | `Album::count()=1`, `Media::count()=0` → `#gr` vide → garde `if(GR&&PHs.length)` non franchie |
+| Onglet fantôme | `grep -o 'data-c="[^"]*"' | sort | uniq -c` → `2 data-c=""`, `1 data-c="sante"` |
+| Aucun `data-mailto` | `grep -rn 'data-mailto' resources/views/` → vide |
+| §23 n'affecte aucune autre page | `grep -rn 'class="ph' resources/views/` hors `_galerie_*` → vide |
+| `galerie.show` orpheline | `php artisan route:list --path=galerie` → 2 routes ; contrôleur = `index()` seulement |
+| Conversions d'image possibles | `php -m` → `gd`, `exif` → intervention/image v3 (embarqué dans medialibrary 11) générera `thumb`/`card` |
+
+### 5.5 Critères de recette (à vérifier une fois le seeder en place)
+
+1. `/fr/galerie` et `/en/galerie` → 200, titres/meta corrects, aucune donnée en dur non traduite.
+2. `≥ 1` `figure.ph` rendue, chaque figure portant **les 21 attributs** du §3.1.
+3. Filtres fonctionnels : recherche, onglets, cases, double curseur années, chips, collections, tri, densité, vues mosaïque/grille/liste.
+4. Visionneuse : ouverture (clic, `#sl0`, `#gN` en URL), navigation clavier, filmstrip, sélection (`oaat-sel`), téléchargement nommé `OAAT-0001.jpg`.
+5. Aucun onglet/chip à libellé vide (D6), aucun `data-en` dans le HTML.
+
+---
+
+## 6. Programme d'implémentation (reste à faire)
+
+### A. Contrat de données — 4 correctifs + 1 ligne de layout
+
+| # | Fichier | Action |
+|---|---|---|
+| A1 | `app/Models/AlbumMediaPresenter.php` | `dl` → **nom de fichier** `OAAT-0001.jpg` (et non `getUrl()`) |
+| A2 | idem | `q` → inclure `lieu`, `lieuLabel`, `par`, `tags`, `pfr`, `pen`, `col`, `use` (normalisés par `Str::ascii`/lower) pour honorer le placeholder |
+| A3 | idem | `cat`/`catLabel` de repli : `'general'` + libellés « Général »/« General » quand ni `custom_properties.cat` ni projet |
+| A4 | `app/Http/Controllers/Public/GalerieController.php` | `$categories` : `->filter(fn ($c) => $c !== '')` (ceinture + bretelles anti-D6) |
+| A5 | `resources/views/layouts/app.blade.php` | `<body … data-mailto="{{ $settings->email ?? '' }}">` (débloque D10 pour §23) |
+
+### B. Correctifs des partials (vue)
+
+| # | Fichier | Action |
+|---|---|---|
+| B1 | `_galerie_visionneuse.blade.php` | `data-tg="{{ $tag['fr'] }}"` (**sans** `slug`) + libellé `{{ $t($tag['fr'], $tag['en']) }}` (D9) |
+| B2 | idem | vignettes `#vfl` : `loading="lazy"` + `alt` bilingue (D11) |
+| B3 | `_galerie_media.blade.php` | rien à changer : les 21 attributs sont déjà servis ; vérifier `data-dl` après A1 |
+
+### C. `AlbumSeeder` — débloquer la démonstration (D1/D5)
+
+1. Générer à la volée 3 albums (dont **un rattaché à un projet** pour démontrer onglets/collections) et ~12 photos.
+2. Images de démo **créées par GD** (`imagecreatetruecolor` + `imagejpeg`, 1600×1200 et 1200×1600 pour les deux orientations) dans `storage/app/demo-galerie/` si absentes → `addMedia(...)->usingFileName("OAAT-0001.jpg")->withCustomProperties([...])`.
+3. Renseigner les clés du **§3.3** (au minimum `title_fr/_en`, `w`, `h`, `ori`, `cat`, `th`, `lieu`, `year`, `par`, `col`, `use`, `tags`) — **jamais** `ref`/`q`/`card`/`thumb`/`dl` (calculés).
+4. Idempotence : conditionner sur `Media::count()` (et non `Album::count()`) — sinon le seeder actuel ne fera rien, un album existant déjà.
+5. Mettre à jour `PATTERNS.md` §194 (`Médias galerie`) avec le renvoi au §3.3.
+
+### D. Tests — `tests/Feature/GalerieIndexTest.php`
+
+1. `GET /fr/galerie` et `/en/galerie` → 200 + titres attendus.
+2. Hooks du §3.2 : chaque ID/classe requis présent (liste du §3.2).
+3. Figure servie : les 21 attributs du §3.1 présents (avec un média réel semé : `Album::factory()`/`addMedia` + `custom_properties`).
+4. Non-régression : **aucun** `data-en`, **aucun** onglet/chip à libellé vide (D6), `data-dl` = `/^OAAT-\d{4}\.\w+$/`.
+5. Hors-ligne : les tests ne doivent **pas** dépendre du réseau (pas d'`addMediaFromUrl`).
+
+### E. Décisions à trancher (à consigner ici une fois arbitré)
+
+| Question | Options |
+|---|---|
+| Métadonnées photo | (a) seeder seul — prod = replis vides ; (b) UI Filament dans `AlbumForm` (hors périmètre actuel) ; (c) dérivation automatique depuis le projet |
+| `Route galerie.show` | (a) implémenter `show()` + vue `galerie-show` ; (b) retirer la route |
+| Libellés de facettes | slugs bruts (statu quo) **ou** table de libellés `config('oaat.galerie.labels')` |
+
 

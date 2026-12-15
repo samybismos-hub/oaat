@@ -109,7 +109,8 @@
             </dl>
 
             {{-- Mots-clés : une puce .vtg par tag (affichées selon l'image courante) --}}
-            @if ($tags->isNotEmpty())
+            {{--@if ($tags->isNotEmpty())--}}
+            @if (!empty($tags))
                 <div class="mt-5">
                     <p class="text-xs uppercase tracking-wider text-white/55">{{ $t('Mots-clés', 'Keywords') }}</p>
                     <div class="mt-2 flex flex-wrap gap-2">
