@@ -218,6 +218,21 @@ des clés : §3.3 de `Implémentation_Album.md`). Deux conventions :
   une **Closure** évaluée **par fichier** — c'est là que `w`/`h`/`ori` sont figés
   (`TemporaryUploadedFile::dimensions()`), puis affichés en lecture seule.
 
+**Jeu de démonstration** : `AlbumSeeder` (lot C, §6.C) crée 3 albums et 12
+photos décrites, pour que la galerie publique ait de la donnée sans passer par
+l'administration. Trois règles y sont établies, à respecter par tout seeder de
+médias :
+
+- les images sont **générées par GD** dans `storage/app/demo-galerie/` (aucun
+  appel réseau : les tests restent hors-ligne) ;
+- l'ajout passe par `addMedia($path)->preservingOriginal()->usingFileName(…)
+  ->withCustomProperties([…])->toMediaCollection('photos')` — **sans
+  `preservingOriginal()`, Spatie déplace le fichier source** et l'image est
+  régénérée à chaque seed ;
+- l'idempotence se conditionne sur `Media::count()`, **jamais** sur
+  `Album::count()` (un album de démonstration existait déjà, le seeder ne
+  faisait donc rien). Les albums, eux, sont posés par `updateOrCreate` (slug).
+
 > Piège : MySQL **réordonne les clés des objets JSON** → ne jamais comparer un
 > tableau de `tags` par ordre, toujours par clé.
 

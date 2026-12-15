@@ -12,7 +12,7 @@
 | 3. Vue `pages/galerie-index` | Assemblage des 10 partials `_galerie_*`, DOM conforme au **§3** | ✅ fait (15/12/2026) |
 | 4. Contrat de données | `custom_properties` + 4 correctifs presenter/contrôleur + bascule `#vq`/`#treq` vers la page contact (**§6.A**) | ✅ fait (15/12/2026) |
 | 4 bis. UI Filament | onglet « Métadonnées des photos » — source d'écriture des `data-*` (**§6.F**, dette D2) | ✅ fait (15/12/2026) |
-| 5. `AlbumSeeder` | photos de démo + métadonnées (**§6.C**) | ⏳ à faire |
+| 5. `AlbumSeeder` | photos de démo + métadonnées (**§6.C**) | ✅ fait (15/12/2026) |
 | 6. Tests | `GalerieIndexTest` (**§6.D**) | ⏳ à faire |
 
 > **Audit du 15/12/2026** : la vue *et* ses 10 partials sont écrits et **rendus
@@ -31,6 +31,13 @@
 > `loading="lazy"` + `alt` traduit) corrigés dans `_galerie_visionneuse`.
 > B3 vérifié : `_galerie_media` sert déjà les 21 attributs et `data-dl` est
 > alimenté par A1 → **aucune modification** de ce partial.
+>
+> **Lot C exécuté le 15/12/2026** : `AlbumSeeder` sème **3 albums et 12 photos**
+> décrites (dont un album rattaché à un projet, et une photo volontairement
+> sans métadonnées pour éprouver les replis). Les images sont générées par GD
+> (hors-ligne). `tests/Feature/AlbumSeederTest.php` (7 tests, 37 assertions)
+> verrouille le volume, les clés du §3.3 et l'idempotence. Reste **D** (tests
+> de la page publique).
 
 ## 1. Stratégie globale
 
@@ -181,17 +188,18 @@ et retombe sur le projet / l'album quand la clé manque :
 | `Route GET /galerie/{slug}` (`galerie.show`) | ❌ **`GalerieController@show()` n'existe pas** (aucune méthode, aucune vue `galerie-show`) → 500 si visitée |
 | `oaat.js` §23 | ✅ Filtre, trie, visionneuse — **ne s'active que si `#gr` + `figure.ph`** existent |
 | `layouts.app` | ✅ `@stack('scripts')`, `main`, `#pg`/`#up`/`#ts` — **pas** de `data-mailto` (décision : aucun envoi d'e-mail, cf. §6.A5) |
-| `AlbumSeeder` | ❌ 1 album, **0 photo** (`Album::count()=1`, `Media::count()=0`) |
-| `AlbumForm` / `AlbumResource` | ⚠️ Upload de photos + titre/slug/projet ; **aucune métadonnée** |
-| `GalerieIndexTest` | ❌ Absent (`tests/Feature/` ne contient que `AlbumResourceTest`) |
+| `AlbumSeeder` | ✅ 3 albums, **12 photos décrites** (15/12/2026 — lot C) |
+| `AlbumForm` / `AlbumResource` | ✅ Upload + `w`/`h`/`ori` figés au téléversement ; métadonnées par photo dans l'onglet dédié (lot F) |
+| `GalerieIndexTest` | ❌ Absent — à écrire (lot D, §6.D) |
+| `AlbumSeederTest` | ✅ 7 tests, 37 assertions (15/12/2026 — lot C) : volume, images/conversions, clés §3.3, replis, idempotence, rendu des 12 figures |
 
 ### 5.2 Dettes
 
-- **D1** : `custom_properties` vides → `<figure>` sans `data-*`. Emplacement retenu : colonne JSON `media.custom_properties` (schéma désormais **documenté au §3.3**).
+- **D1** ✅ **Corrigée (15/12/2026)** : `custom_properties` a désormais **deux sources d'écriture** — l'onglet « Métadonnées des photos » (lot F, cf. D2) et le jeu de démonstration `AlbumSeeder` (lot C, §6.C). Emplacement retenu : colonne JSON `media.custom_properties` (schéma **documenté au §3.3**).
 - **D2** ✅ **Corrigée (15/12/2026)** : l'onglet « Métadonnées des photos » de la fiche album (`PhotosRelationManager` + `MediaMetadataForm`, cf. §6.F) donne une source d'écriture aux 18 clés du §3.3. Les replis projet/album restent utiles pour les photos non décrites.
 - **D3** : Refactorisé : `AlbumMediaPresenter::toHash()` extrait du contrôleur. ✅
 - **D4** : `Setting::current()` transmis comme les autres contrôleurs publics — or la vue ne consomme `$settings` nulle part (la piste `data-mailto` est **abandonnée**, cf. D10).
-- **D5** : Seeder sans photo → impossible de démontrer facettes/visionneuse.
+- **D5** ✅ **Corrigée (15/12/2026)** : `AlbumSeeder` sème 3 albums / 12 photos décrites (lot C, §6.C) → la page a de la matière, `oaat.js` §23 s'active et facettes/visionneuse sont démontrables. La photo volontairement **sans** métadonnées de l'album « chantier » sert de témoin des replis projet/album.
 - **D6** ✅ **Corrigé (15/12/2026)** : repli `cat = 'general'` (« Général »/« General ») dans `AlbumMediaPresenter` + `->filter()` sur `$categories` dans le contrôleur. L'onglet fantôme `data-c=""` (2 occurrences au rendu) ne peut plus apparaître.
 - **D7** ✅ **Corrigé (15/12/2026)** : `dl` = `OAAT-0001.<ext>` (`pathinfo($media->file_name)` — la table `media` n'a **pas** de colonne `extension`) → `#vd.download` reçoit bien un nom de fichier.
 - **D8** ✅ **Corrigé (15/12/2026)** : `q` couvre désormais `tf te ref lieu pfr pen par col use tags`, normalisé par `Str::ascii()` → `lower()` → ponctuation remplacée par un espace → `squish()`. Corrige au passage la **perte des accents** (l'ancien `replaceMatches` transformait « école » en « cole », que `nz()` ne pouvait plus retrouver).
@@ -242,7 +250,7 @@ GalerieController@index
 |---|---|
 | La vue et ses 10 partials **rendent sans erreur** | Rendu réel via `view('pages.galerie-index')->render()` : 51 849 o (0 média) et 63 870 o (3 médias simulés) ; **tous** les IDs du §3.2 présents une fois |
 | 3 `figure.ph` + `.fs[data-id]` + `data-tg` corrects | Sonde avec hashes simulés : `3 <figure>`, `data-tg="ecole"` (= FR), `data-dl="OAAT-0001.jpg"` |
-| **§23 inerte en production** | `Album::count()=1`, `Media::count()=0` → `#gr` vide → garde `if(GR&&PHs.length)` non franchie |
+| **§23 inerte en production** | ✅ **Résolu (lot C, 15/12/2026)** : `AlbumSeeder` sème 12 photos → `#gr` contient 12 `figure.ph`, la garde `if(GR&&PHs.length)` est franchie (vérifié par `test_la_page_galerie_rend_les_douze_vignettes`). *État d'origine : `Album::count()=1`, `Media::count()=0`.* |
 | Onglet fantôme | `grep -o 'data-c="[^"]*"' | sort | uniq -c` → `2 data-c=""`, `1 data-c="sante"` |
 | Aucun envoi d'e-mail dans §23 | `grep -n 'MAILTO\|mailtoSel\|reqLink' public/js/oaat.js` → vide ; `#vq`/`#treq` = page contact (15/12/2026) |
 | `.vtg` conformes (D9) | `data-tg` = `$tagFr` (le FR de `data-tags`) et libellé `$t()` ; plus aucune trace de `slug` dans `data-tg` (15/12/2026) |
@@ -251,13 +259,15 @@ GalerieController@index
 | `galerie.show` orpheline | `php artisan route:list --path=galerie` → 2 routes ; contrôleur = `index()` seulement |
 | Conversions d'image possibles | `php -m` → `gd`, `exif` → intervention/image v3 (embarqué dans medialibrary 11) générera `thumb`/`card` |
 
-### 5.5 Critères de recette (à vérifier une fois le seeder en place)
+### 5.5 Critères de recette (état au 15/12/2026)
 
-1. `/fr/galerie` et `/en/galerie` → 200, titres/meta corrects, aucune donnée en dur non traduite.
-2. `≥ 1` `figure.ph` rendue, chaque figure portant **les 21 attributs** du §3.1.
-3. Filtres fonctionnels : recherche, onglets, cases, double curseur années, chips, collections, tri, densité, vues mosaïque/grille/liste.
-4. Visionneuse : ouverture (clic, `#sl0`, `#gN` en URL), navigation clavier, filmstrip, sélection (`oaat-sel`), téléchargement nommé `OAAT-0001.jpg`.
-5. Aucun onglet/chip à libellé vide (D6), aucun `data-en` dans le HTML.
+| # | Critère | État |
+|---|---|---|
+| 1 | `/fr/galerie` et `/en/galerie` → 200, titres/meta corrects, aucune donnée en dur non traduite | ⏳ **partiel** : `/fr/galerie` → 200 et 12 figures rendues (`AlbumSeederTest`) ; `/en` non encore couvert |
+| 2 | `≥ 1` `figure.ph`, chaque figure portant **les 21 attributs** du §3.1 | ⏳ **partiel** : les 12 figures sont là et `data-dl` est conforme ; le **décompte exhaustif** des 21 attributs est l'objet du lot D (§6.D.3) |
+| 3 | Filtres : recherche, onglets, cases, double curseur années, chips, collections, tri, densité, vues | ⏳ manuel (JS `oaat.js` §23 — non testable en HTTP) |
+| 4 | Visionneuse : ouverture, clavier, filmstrip, sélection, téléchargement `OAAT-0001.jpg` | ⏳ manuel |
+| 5 | Aucun onglet/chip à libellé vide (D6), aucun `data-en` dans le HTML | ✅ D6 corrigé (lot A, repli « Général » + `->filter()`) ; l'assertion automatisée reste à écrire (lot D.4) |
 
 ---
 
@@ -294,13 +304,25 @@ GalerieController@index
 successfully* ; `grep 'data-tg'` → `{{ $tagFr }}` (plus aucune trace de `slug`) ;
 `grep 'loading="lazy"'` → présent sur `#vfl img`.
 
-### C. `AlbumSeeder` — débloquer la démonstration (D1/D5)
+### C. `AlbumSeeder` — débloquer la démonstration (D1/D5) — ✅ **FAIT (15/12/2026)**
 
-1. Générer à la volée 3 albums (dont **un rattaché à un projet** pour démontrer onglets/collections) et ~12 photos.
-2. Images de démo **créées par GD** (`imagecreatetruecolor` + `imagejpeg`, 1600×1200 et 1200×1600 pour les deux orientations) dans `storage/app/demo-galerie/` si absentes → `addMedia(...)->usingFileName("OAAT-0001.jpg")->withCustomProperties([...])`.
-3. Renseigner les clés du **§3.3** (au minimum `title_fr/_en`, `w`, `h`, `ori`, `cat`, `th`, `lieu`, `year`, `par`, `col`, `use`, `tags`) — **jamais** `ref`/`q`/`card`/`thumb`/`dl` (calculés).
-4. Idempotence : conditionner sur `Media::count()` (et non `Album::count()`) — sinon le seeder actuel ne fera rien, un album existant déjà.
-5. Mettre à jour `PATTERNS.md` §194 (`Médias galerie`) avec le renvoi au §3.3.
+| # | Exigence | État |
+|---|---|---|
+| C1 | 3 albums, dont **un rattaché à un projet**, ~12 photos | ✅ `album-de-demonstration` (4 photos, sans projet), `ecoles-et-formations-karhale` (4, sans projet), `chantier-ponts-kasandjala` (4, rattaché à `ponts-kasandjala-i-et-ii`) — **12 photos au total** |
+| C2 | Images **générées par GD** dans `storage/app/demo-galerie/` (1600×1200 et 1200×1600) | ✅ 12 fichiers `galerie-demo-NN.jpg` (528 K), aucune requête réseau |
+| C3 | `addMedia(…)->usingFileName('OAAT-0001.jpg')->withCustomProperties([…])` | ✅ + **`preservingOriginal()`** : sans lui Spatie **déplace** la source et l'image est régénérée à chaque seed |
+| C4 | Clés du **§3.3** renseignées ; jamais `ref`/`q`/`card`/`thumb`/`dl` | ✅ `seedPhotos()` fusionne `w`/`h`/`ori` (dimensions de la définition, celles qui ont servi à générer l'image) dans `custom_properties` ; les clés calculées restent au présentateur |
+| C5 | Idempotence sur `Media::count()` | ✅ sortie immédiate si `Media::count() > 0` ; albums posés par `updateOrCreate` (slug) |
+| C6 | Renvoi au §3.3 dans `PATTERNS.md` (`Médias galerie`) | ✅ complété : règles GD / `preservingOriginal()` / idempotence `Media::count()` |
+
+**Preuves d'exécution (15/12/2026)** : `tests/Feature/AlbumSeederTest.php` → **7 tests, 37 assertions, toutes vertes** ;
+`ls storage/app/demo-galerie/ | wc -l` → `12` ; `getimagesize('…/galerie-demo-02.jpg')` → `1200x1600` (portrait) ;
+`php -m | grep -E 'gd|exif'` → présents (intervention/image peut produire `thumb`/`card`).
+
+> **Témoin de repli** : la **dernière** photo de l'album « chantier » est volontairement
+> dépourvue de métadonnées → elle doit afficher le titre du projet, `logistique`/`Logistique`
+> et l'année `2007` (dérivés), et un `lieu` vide. C'est le cas que vérifie
+> `test_une_photo_sans_metadonnees_retombe_sur_le_projet`.
 
 ### D. Tests — `tests/Feature/GalerieIndexTest.php`
 

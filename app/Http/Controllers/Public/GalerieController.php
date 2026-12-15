@@ -28,7 +28,6 @@ class GalerieController
                 $medias->push(AlbumMediaPresenter::toHash($media, $album, $locale));
             }
         }
-        dd($albums);
 
         $categories = $medias
             ->groupBy('cat')
