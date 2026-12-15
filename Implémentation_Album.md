@@ -11,6 +11,7 @@
 | 2. PHP | `GalerieController@index()` via `AlbumMediaPresenter` | ✅ fait (14/12/2026) |
 | 3. Vue `pages/galerie-index` | Assemblage des 10 partials `_galerie_*`, DOM conforme au **§3** | ✅ fait (15/12/2026) |
 | 4. Contrat de données | `custom_properties` + 4 correctifs presenter/contrôleur + bascule `#vq`/`#treq` vers la page contact (**§6.A**) | ✅ fait (15/12/2026) |
+| 4 bis. UI Filament | onglet « Métadonnées des photos » — source d'écriture des `data-*` (**§6.F**, dette D2) | ✅ fait (15/12/2026) |
 | 5. `AlbumSeeder` | photos de démo + métadonnées (**§6.C**) | ⏳ à faire |
 | 6. Tests | `GalerieIndexTest` (**§6.D**) | ⏳ à faire |
 
@@ -187,7 +188,7 @@ et retombe sur le projet / l'album quand la clé manque :
 ### 5.2 Dettes
 
 - **D1** : `custom_properties` vides → `<figure>` sans `data-*`. Emplacement retenu : colonne JSON `media.custom_properties` (schéma désormais **documenté au §3.3**).
-- **D2** : Pas d'UI Filament pour les métadonnées (hors périmètre) → **conséquence à assumer** : en production, aucune clé de §3.3 n'a de source d'écriture ; la page fonctionnera par replis (projet/album) ou restera vide (`lieu`, `par`, `col`, `use`, `tags`, `src`).
+- **D2** ✅ **Corrigée (15/12/2026)** : l'onglet « Métadonnées des photos » de la fiche album (`PhotosRelationManager` + `MediaMetadataForm`, cf. §6.F) donne une source d'écriture aux 18 clés du §3.3. Les replis projet/album restent utiles pour les photos non décrites.
 - **D3** : Refactorisé : `AlbumMediaPresenter::toHash()` extrait du contrôleur. ✅
 - **D4** : `Setting::current()` transmis comme les autres contrôleurs publics — or la vue ne consomme `$settings` nulle part (la piste `data-mailto` est **abandonnée**, cf. D10).
 - **D5** : Seeder sans photo → impossible de démontrer facettes/visionneuse.
@@ -321,32 +322,351 @@ d'images passent par la **page contact** (`route('contact', objet=i)`), y compri
 | `Route galerie.show` | (a) implémenter `show()` + vue `galerie-show` ; (b) retirer la route |
 | Libellés de facettes | slugs bruts (statu quo) **ou** table de libellés `config('oaat.galerie.labels')` |
 | D12 (`mailto` de §30 sur les liens `.sh`) | (a) laisser tel quel (hors galerie) ; (b) supprimer le repli e-mail de §30 aussi |
-| **UI Filament des métadonnées (D2)** | (a) RelationManager « Photos » sur la fiche album ; (b) Resource globale `MediaResource` ; (c) les deux — **plan §6.F proposé le 15/12/2026, en attente d'arbitrage** |
-| `w`/`h`/`ori` | (a) **auto** au téléversement (`getimagesize` + `customProperties()`), affichés en lecture seule ; (b) saisie manuelle |
-| `cat` / `th` | (a) `Select` des domaines (slug) + libellés dérivés ; (b) saisie libre |
+| **UI Filament des métadonnées (D2)** | ✅ **Tranché (15/12/2026)** : (a) RelationManager « Photos » sur la fiche album — **réalisé** (§6.F). Pas de ressource globale `MediaResource` (l'onglet album suffit et évite de dupliquer l'autorisation d'un modèle non applicatif). |
+| `w`/`h`/`ori` | ✅ **Tranché (15/12/2026)** : (a) **auto** au téléversement (`TemporaryUploadedFile::dimensions()` + `customProperties()`), affichés en lecture seule dans l'onglet. |
+| `cat` / `th` | ✅ **Tranché (15/12/2026)** : (b) `Select` de **tous** les domaines + repli « general », avec `cat_label_fr`/`cat_label_en` renseignés automatiquement (champs `Hidden`). |
+| `title_fr` obligatoire ? | ✅ **Tranché (15/12/2026)** : (b) facultatif + badge « Complètes / À compléter » dans la liste (le repli « titre de l'album » évite tout trou côté public). |
+| `lieu` | ✅ **Tranché (15/12/2026)** : (a) `TextInput` libre (code court) — aucun référentiel de lieux n'existe aujourd'hui. |
 
-### F. UI Filament des métadonnées photo (D2) — ⏳ **plan proposé, en attente d'arbitrage (15/12/2026)**
+### F. UI Filament des métadonnées photo (D2) — ✅ **FAIT (15/12/2026)**
 
-Objectif : donner une **source d'écriture** aux clés du §3.3 (aujourd'hui seuls les
-replis projet/album alimentent la vue). Contraintes constatées : Filament **^5.8** +
-`filament/spatie-laravel-media-library-plugin` **5.8.4** sont installés ;
-`SpatieMediaLibraryFileUpload::customProperties()` accepte une **Closure** (valeurs
-calculées **par fichier** au téléversement).
+Objectif atteint : les clés du §3.3 ont désormais une **source d'écriture**.
 
-**Recommandation** : un **RelationManager** (relation `media`, filtrée sur
-`collection_name = 'photos'`) monté sur `EditAlbum`, alimenté par un formulaire
-réutilisable `MediaMetadataForm::components()` (même convention que `AlbumForm`) :
+**Livré** (aucune migration : la colonne JSON `media.custom_properties` existait) :
 
-| Section | Champs Filament | Clés §3.3 |
+| # | Fichier | Rôle |
 |---|---|---|
-| Identité | `TextInput` FR / EN, année (4 chiffres), lieu | `title_fr`, `title_en`, `year`, `lieu` |
-| Classement | `Select` domaine (`cat`), `Select` domaine (`th`), `TagsInput` | `cat`, `th`, `col`, `use`, `par` |
-| Source | `TextInput` URL + 2 `TextInput` crédit | `src`, `source_fr`, `source_en` |
-| Mots-clés | `Repeater` de 2 `TextInput` (fr/en) | `tags` |
-| Technique | `w`, `h`, `ori` **auto** au téléversement, affichés en lecture seule | `w`, `h`, `ori` |
+| 1 | `app/Filament/Resources/Albums/RelationManagers/PhotosRelationManager.php` | Onglet « Métadonnées des photos » : table des photos (réf., aperçu, titre, catégorie, année, état, fichier), filtres (catégorie, année, complètes/à compléter), actions Modifier / Supprimer |
+| 2 | `app/Filament/Resources/Albums/Schemas/MediaMetadataForm.php` | Formulaire réutilisable des 18 clés (6 sections), convention `components()` + `configure()` |
+| 3 | `app/Filament/Resources/Albums/AlbumResource.php` | `getRelations()` → l'onglet apparaît sur « Modifier un album » |
+| 4 | `app/Filament/Resources/Albums/Schemas/AlbumForm.php` | `->customProperties(...)` : `w`/`h`/`ori` figés au téléversement (`TemporaryUploadedFile::dimensions()`) |
+| 5 | `tests/Feature/AlbumMetadataTest.php` | 5 tests (94 assertions avec `AlbumResourceTest`) |
 
-**Risque à valider avant écriture (spike court)** : édition de clés JSON par
-notation pointée (`custom_properties.title_fr`) dans un formulaire Filament v5 sur
-le modèle `Media` (comportement documenté, mais à prouver ici avant d'écrire l'UI).
+**Couverture des clés** : `w, h, ori, title_fr, title_en, year, lieu, cat,
+cat_label_fr, cat_label_en, th, src, source_fr, source_en, par, col, use, tags`
+(18 clés). Seules `project_fr`/`project_en` ne sont pas saisies : elles sont
+dérivées du projet par le présentateur.
+
+**Point technique validé (spike du 15/12/2026)** : l'édition par **notation
+pointée** (`custom_properties.title_fr`) fonctionne sur le modèle `Media` —
+Filament reconstruit un tableau imbriqué que la colonne JSON absorbe. Comme
+Filament **remplace la colonne entière**, l'action « Modifier » **fusionne** les
+clés existantes (`array_merge((array) $record->custom_properties, $data[...])`)
+pour ne jamais perdre `w`/`h`/`ori`. Preuve :
+`test_l_onglet_ecrit_les_metadonnees_sans_effacer_les_cles_techniques`.
+
+**Deux comportements constatés (à connaître)** :
+
+- `TextInput::numeric()` applique un `NumberStateCast` → `year` est stocké en
+  **entier** (`2024`) ; le présentateur le relit via `(string)`.
+- MySQL **réordonne les clés des objets JSON** (`en` avant `fr`) : ne jamais
+  comparer un tableau de `tags` par ordre, toujours par clé.
+
+**Décisions arbitrées** : D-cat = (b), D-req = (b), D-tech = (a), D-lieu = (a),
+pas de ressource globale `MediaResource` (détail au §6.E).
 
 
+
+
+
+
+J'ai terminé toutes les vérifications factuelles. Voici le plan complet, avec pour chaque point la preuve tirée du code.
+
+---
+
+# Plan — UI Filament des métadonnées par photo
+
+## 0. Ce que j'ai vérifié avant de proposer (faits, pas suppositions)
+
+| Point | Constat | Preuve |
+|---|---|---|
+| Versions | `filament/filament` **^5.8**, `filament/spatie-laravel-media-library-plugin` **5.8.4**, `spatie/laravel-medialibrary` **^11.23** | `composer.json` |
+| Modèle des médias | `config/media-library.php` **n'est pas publié** → le modèle reste `Spatie\MediaLibrary\MediaCollections\Models\Media`, exactement celui importé par `Album.php` | `ls config/` + `Album.php:11` |
+| Collection à filtrer | La galerie publique lit `$album->getMedia('photos')` → l'UI doit filtrer `collection_name = 'photos'` | `GalerieController:27` |
+| `custom_properties` | Colonne **JSON**, castée `array`, `$guarded = []` | `create_media_table.php:24`, `Media.php:77-83` |
+| Qui écrit `custom_properties` aujourd'hui | **Personne** (seul `AlbumMediaPresenter` la lit) → aucun conflit d'écriture | `grep` sur `app/` et `database/` |
+| Clés réellement lues par la vue | **20 clés** au §3.3 (dont 4 dérivées : `cat_label_fr/en`, `project_fr/en`) | `AlbumMediaPresenter:34-113`, mémoire §3.3 |
+| Clé `par`/`col`/`use` | Tableaux de chaînes ; `tags` = liste `[{fr,en}]` | `_galerie_media.blade.php:19-22`, `:34-40` |
+| `TagsInput` (v5) | Déshydrate le **tableau brut** (pas de `separator()` posé) → parfait pour `par`/`col`/`use` | `TagsInput.php:50-70` |
+| `Repeater` (v5) | Déshydrate en **liste propre** : `array_values($state ?? [])` → `[{fr,en}, …]` conforme §3.3 | `Repeater.php:213` |
+| Auto-remplissage à l'envoi | `SpatieMediaLibraryFileUpload::customProperties()` accepte une **Closure** appelée avec le fichier : `evaluate($this->customProperties, ['file' => $file])` | `SpatieMediaLibraryFileUpload.php:150, 340-345` |
+| Dimensions du fichier | `TemporaryUploadedFile::dimensions()` existe et renvoie `@getimagesize(...)` (**tableau ou `false`**) | `TemporaryUploadedFile.php:142-147` |
+| Autorisations | **Aucun `app/Policies`** → Filament autorise par défaut, comme pour les RelationManagers existants | `ls app/Policies` → absent |
+| Suppression d'une photo | Spatie supprime **ligne + fichiers** (original et conversions) via un observer | `MediaLibraryServiceProvider.php:35-37`, `Observers/MediaObserver.php:55` |
+| Conventions maison | `Schemas/XxxForm::components()`, `Tables/XxxTable::configure()`, `RelationManagers/`, `Pages/` | arborescence `app/Filament/` |
+| Saisie par action | `EditAction` fait `fillForm($record->attributesToArray())` puis, à l'enregistrement, `process(function (array $data, …, Model $record, ?Table $table) { $record->update($data); })` | `EditAction.php:30-37, 66-107` |
+
+---
+
+## 1. Principe retenu : un onglet « Métadonnées des photos » sur la fiche album
+
+Aujourd'hui, les photos se téléversent dans **`AlbumForm`** (champ `SpatieMediaLibraryFileUpload::make('photos')`), qui ne sait gérer que **des fichiers et leur ordre** — pas de métadonnées par photo. Il faut donc un second endroit, dédié à la *donnée* :
+
+```
+Albums photo  →  [Modifier un album]  →  Formulaire (téléverser / réordonner)
+                                      →  Onglet « Métadonnées des photos » (décrire)
+```
+
+Techniquement : un **`RelationManager` sur la relation `media` de l'album**, filtré sur la collection `photos`, avec une action **Modifier** qui ouvre le formulaire de métadonnées en modale.
+
+Pourquoi ce choix :
+
+- **La relation existe déjà** : `Album` utilise `InteractsWithMedia`, donc `Album::media()` est un `MorphMany` exploitable tel quel (aucune migration, aucun nouveau modèle).
+- **C'est le patron du projet** : `ProjectResource` monte déjà `PartnersRelationManager` + `AlbumsRelationManager`, testés par `ProjectResourceTest` / `PartnerResourceTest`. On reste dans les conventions.
+- **Un onglet apparaît automatiquement sur la page d'édition** : il suffit de déclarer la relation dans `AlbumResource::getRelations()` (absent aujourd'hui) — pas de page à écrire.
+- **Alternatives écartées** :
+  - *Ajouter les champs dans `AlbumForm`* (à côté du champ Photos) → impossible de faire correspondre proprement un état de formulaire à N lignes `media` (synchronisation fragile, perte de données au réordonnancement).
+  - *Une ressource globale `MediaResource`* → utile en transversal, mais moins évidente pour l'admin (« je décris **les photos de cet album** ») ; le modèle `Media` n'est pas un modèle applicatif (`App\Models`), et il faudrait gérer son autorisation. **À garder comme extension ultérieure si tu le souhaites.**
+
+---
+
+## 2. Fichiers créés / modifiés
+
+| # | Fichier | Nature | Rôle |
+|---|---|---|---|
+| 1 | `app/Filament/Resources/Albums/RelationManagers/PhotosRelationManager.php` | **créé** | L'onglet : table des photos + actions (modifier / supprimer) |
+| 2 | `app/Filament/Resources/Albums/Schemas/MediaMetadataForm.php` | **créé** | Le formulaire des métadonnées (statique, réutilisable, convention `AlbumForm`) |
+| 3 | `app/Filament/Resources/Albums/AlbumResource.php` | modifié | + `getRelations()` → `[PhotosRelationManager::class]` |
+| 4 | `app/Filament/Resources/Albums/Schemas/AlbumForm.php` | modifié | + `->customProperties(closure)` : dimensions figées au téléversement |
+| 5 | `Implémentation_Album.md` | modifié | §6.F : plan validé, D2 soldée, décisions consignées |
+| 6 | `tests/Feature/AlbumMetadataTest.php` | **créé (lot D/E)** | Preuve de bout en bout (UI → JSON → `data-*`) |
+
+Aucun changement de schéma : `media.custom_properties` existe déjà (JSON).
+
+---
+
+## 3. Le formulaire — `MediaMetadataForm::components()`
+
+Convention identique à `AlbumForm` / `ProjectForm` : `Section` + `->columns(2)`, libellés français, `helperText` explicites. **Tous les chemins d'état sont préfixés `custom_properties.`** (notation pointée Filament sur la colonne JSON castée en tableau).
+
+### Section 1 — « Identité de la photo »
+
+| Champ | Widget | Libellé | Validation | Aide |
+|---|---|---|---|---|
+| `custom_properties.title_fr` | `TextInput` | Titre de la photo (FR) | `maxLength(180)` | « Laisser vide : la galerie affiche le titre de l'album. » |
+| `custom_properties.title_en` | `TextInput` | Photo title (EN) | `maxLength(180)` | « Vide = titre FR. » |
+| `custom_properties.year` | `TextInput` | Année | `->numeric()->length(4)` | « AAAA (ex. 2024). Vide = année de début du projet. » |
+| `custom_properties.lieu` | `TextInput` | Lieu (code) | `maxLength(60)` | « Code court de la facette « Lieu » (ex. : karhale). » |
+
+### Section 2 — « Classement » (facettes du catalogue public)
+
+| Champ | Widget | Libellé | Aide |
+|---|---|---|---|
+| `custom_properties.cat` | `Select` (options = domaines + « general ») | Catégorie (onglets du catalogue) | « Alimente les onglets et la facette « Catégorie ». » |
+| `custom_properties.cat_label_fr` / `_en` | `Hidden` (auto-remplis) | — | Voir décision **D-cat** ci-dessous |
+| `custom_properties.th` | `Select` (mêmes options) | Thème (facette) | « Thème principal, utilisé par la facette « Thème ». » |
+
+Le `Select` des domaines reprend **exactement** le patron déjà utilisé pour le projet dans `AlbumForm:56-67` :
+
+```php
+Select::make('custom_properties.cat')
+    ->label('Catégorie (onglets du catalogue)')
+    ->options(fn (): array => Domain::query()
+        ->orderBy('position')
+        ->get()
+        ->mapWithKeys(fn (Domain $d): array => [$d->slug => $d->getTranslation('name', 'fr')])
+        ->all())
+    ->searchable()          // recherche côté client : les options sont des chaînes, aucun JSON interrogé
+    ->native(false)
+    ->live()
+    ->afterStateUpdated(function (?string $state, Set $set): void {
+        // Les libellés d'onglet suivent le domaine choisi (la vue les lit dans
+        // cat_label_fr / cat_label_en, cf. AlbumMediaPresenter §3.3).
+        $domain = filled($state) ? Domain::query()->where('slug', $state)->first() : null;
+        $set('custom_properties.cat_label_fr', $domain?->getTranslation('name', 'fr') ?? ($state === 'general' ? 'Général' : (string) $state));
+        $set('custom_properties.cat_label_en', $domain?->getTranslation('name', 'en') ?? ($state === 'general' ? 'General' : (string) $state));
+    })
+```
+
+### Section 3 — « Facettes libres »
+
+| Champ | Widget | Libellé | Aide |
+|---|---|---|---|
+| `custom_properties.par` | `TagsInput` | Partenaires (codes) | « Un code par puce (ex. : avsi, fao). Facette « Partenaires ». » |
+| `custom_properties.col` | `TagsInput` | Collections | « Séries thématiques (ex. : ecoles-2024). » |
+| `custom_properties.use` | `TagsInput` | Usages | « À quoi la photo peut servir (ex. : rapport, site, reseaux). » |
+
+`TagsInput` sans `->separator()` → la valeur stockée est bien un **tableau de chaînes** (`TagsInput.php:50-70`), ce que le présentateur attend (`$par`, `$col`, `$use`).
+
+### Section 4 — « Mots-clés » (bilingues)
+
+| Champ | Widget | Détail |
+|---|---|---|
+| `custom_properties.tags` | `Repeater` de 2 `TextInput` (`fr`, `en`) | `->columns(2)->addActionLabel('Ajouter un mot-clé')->reorderable()->defaultItems(0)` |
+
+Le `Repeater` déshydrate en liste indexée (`Repeater.php:213`), soit exactement `[{"fr": …, "en": …}]` : c'est la forme lue par le présentateur (recherche plein texte) **et** par le nouveau code `data-tags`/`.vtg` (correctif D9 du lot B).
+
+### Section 5 — « Source & crédit »
+
+| Champ | Widget | Validation | Aide |
+|---|---|---|---|
+| `custom_properties.src` | `TextInput` | `->url()->maxLength(255)` | « Page d'origine de la photo (article, rapport). » |
+| `custom_properties.source_fr` | `TextInput` | `maxLength(120)` | « Crédit affiché dans la visionneuse. » |
+| `custom_properties.source_en` | `TextInput` | `maxLength(120)` | « Vide = crédit FR. » |
+
+### Section 6 — « Technique (renseigné automatiquement) »
+
+| Champ | Widget | Détail |
+|---|---|---|
+| `custom_properties.w` | `TextInput` | `->numeric()->disabled()->dehydrated()` |
+| `custom_properties.h` | `TextInput` | `->numeric()->disabled()->dehydrated()` |
+| `custom_properties.ori` | `TextInput` | `->disabled()->dehydrated()` |
+
+`->disabled()` = l'admin ne les modifie pas ; `->dehydrated()` = **les valeurs sont quand même réenregistrées** (sinon elles seraient effacées à chaque sauvegarde — voir §6). `helperText` : « Renseigné au téléversement : la visionneuse réserve la place de l'image avant son chargement. »
+
+**Bilan de couverture** : le formulaire couvre **18 clés** (`w, h, ori, title_fr, title_en, year, lieu, cat, cat_label_fr, cat_label_en, th, src, source_fr, source_en, par, col, use, tags`). Seules `project_fr` / `project_en` ne sont pas écrites : elles sont **dérivées du projet** par le présentateur (`AlbumMediaPresenter:78-85`) et n'ont pas à être dupliquées.
+
+---
+
+## 4. L'onglet — `PhotosRelationManager`
+
+```php
+class PhotosRelationManager extends RelationManager
+{
+    protected static string $relationship = 'media';          // Album::media() (Spatie)
+    protected static ?string $title = 'Métadonnées des photos';
+    protected static ?string $modelLabel = 'photo';
+
+    public function table(Table $table): Table
+    {
+        return $table
+            ->modifyQueryUsing(fn (Builder $query): Builder =>
+                $query->where('collection_name', 'photos'))    // la galerie ne lit que cette collection
+            ->columns([ … ])
+            ->defaultSort('order_column')
+            ->emptyStateHeading('Aucune photo dans cet album')
+            ->emptyStateDescription('Téléversez d\'abord des photos dans « Photos de l\'album », ci-dessus, puis complétez ici leurs métadonnées.')
+            ->recordActions([ EditAction::make()…, DeleteAction::make()… ]);
+    }
+}
+```
+
+**Colonnes**
+
+| Colonne | Type | Détail |
+|---|---|---|
+| Réf. | `TextColumn` badge | `->state(fn (Media $r) => 'OAAT-'.str_pad((string) $r->id, 4, '0', STR_PAD_LEFT))` — **la même référence que la galerie publique**, pour faire le lien |
+| Aperçu | `ImageColumn` | `->state(fn (Media $r) => $r->getUrl('thumb'))->height(48)->width(64)` (`SpatieMediaLibraryImageColumn` est inutilisable ici : la ligne est un `Media`, pas un modèle porteur de médias) |
+| Titre (FR) | `TextColumn` | `->state(fn (Media $r) => (string) $r->getCustomProperty('title_fr', ''))->placeholder('(titre de l\'album)')` |
+| Catégorie | `TextColumn` badge | `custom_properties.cat` |
+| Année | `TextColumn` | `custom_properties.year` |
+| Métadonnées | `TextColumn` badge | « Complet » / « À compléter » selon que `title_fr` est rempli (`->color(...)` `success` / `warning`) |
+| Fichier | `TextColumn` | `file_name`, `->toggleable()` |
+
+**Actions**
+
+- `EditAction` → `->form(MediaMetadataForm::components())`, `->modalWidth('4xl')`, `->modalHeading(fn (Media $r) => 'Métadonnées — OAAT-xxxx')`, plus la parade JSON décrite au §6.
+- `DeleteAction` → `->label('Supprimer la photo')` (Spatie supprime la ligne **et** les fichiers via `MediaObserver`).
+
+**Filtres** (requêtes sur chemin JSON MySQL, `custom_properties->cat`) : `SelectFilter` « Catégorie », `SelectFilter` « Année », `TernaryFilter` « Métadonnées » (« À compléter » / « Complètes »).
+
+**Hors périmètre volontaire** : pas de réordonnancement ici — l'ordre reste géré par le glisser-déposer du champ « Photos » de l'album (une seule source de vérité pour `order_column`).
+
+---
+
+## 5. Auto-remplissage de `w`, `h`, `ori` au téléversement
+
+Dans `AlbumForm`, sur le champ existant `SpatieMediaLibraryFileUpload::make('photos')` :
+
+```php
+->customProperties(function (TemporaryUploadedFile $file): array {
+    // §3.3 — la visionneuse réserve la place de l'image (data-w / data-h)
+    // avant même que le navigateur ne l'ait chargée : on fige donc les
+    // dimensions d'origine au moment du téléversement.
+    $size = $file->dimensions();                    // [largeur, hauteur, …] ou false
+
+    if (! is_array($size) || ! isset($size[0], $size[1])) {
+        return [];                                  // fichier non mesurable : on laisse le repli 800×600 du présentateur
+    }
+
+    [$w, $h] = [(int) $size[0], (int) $size[1]];
+
+    return ['w' => $w, 'h' => $h, 'ori' => $w >= $h ? 'landscape' : 'portrait'];
+})
+```
+
+- S'applique **aux nouveaux fichiers uniquement** (le plugin pose les propriétés à la création du média : `SpatieMediaLibraryFileUpload.php:150`), donc les photos déjà en base ne sont pas touchées.
+- `dimensions()` utilise `@getimagesize()` : aucun risque d'exception (vérifié).
+- `ori` respecte les deux valeurs attendues par le présentateur (`landscape` / `portrait`), et l'upload est déjà contraint par `->image()`.
+
+---
+
+## 6. Le point délicat — comment Filament écrit dans le JSON (et la parade)
+
+C'est **le** risque technique de ce chantier, je le traite explicitement.
+
+1. À l'enregistrement, Filament déshydrate les champs selon leur **chemin d'état** et reconstruit un tableau **imbriqué** (`data_set($state, 'custom_properties.title_fr', …)`), puis la page/action fait `$record->update($data)` (`EditRecord.php:281-284`, `EditAction.php:107`).
+2. Conséquence : la colonne `custom_properties` est **remplacée en bloc** par ce que le formulaire connaît. Une clé absente du formulaire serait **silencieusement perdue**.
+3. D'où les deux garde-fous retenus :
+   - **Couverture complète** : le formulaire expose **toutes** les clés du §3.3 que l'UI doit écrire, y compris `w/h/ori` (en `disabled()` **mais `dehydrated()`**, sinon ces trois valeurs disparaîtraient à la première édition de métadonnées).
+   - **Fusion défensive** dans l'action, pour qu'aucune clé posée ailleurs (aujourd'hui par le téléversement, demain par une autre brique) ne soit écrasée :
+
+```php
+EditAction::make()
+    ->form(MediaMetadataForm::components())
+    ->using(function (array $data, Model $record): void {
+        // Filament remplace la colonne JSON entière : on réinjecte les clés
+        // existantes que le formulaire ne connaît pas (w/h/ori au téléversement,
+        // ou toute clé ajoutée ultérieurement). La notification de succès et le
+        // reste du traitement de l'action sont, eux, conservés.
+        $data['custom_properties'] = array_merge(
+            (array) $record->custom_properties,
+            is_array($data['custom_properties'] ?? null) ? $data['custom_properties'] : [],
+        );
+
+        $record->update($data);
+    })
+```
+
+   (`using()` ne remplace que l'étape `$record->update($data)` du `process()` par défaut — vérifié dans `EditAction.php:66-107` ; l'injection se fait par le **nom** du paramètre `record`, donc elle est fiable.)
+
+**Étape 0 du chantier (10 min, avant d'écrire tout le formulaire)** : un test Livewire minimal (2 champs) qui enregistre puis relit `custom_properties` — c'est la preuve du comportement ci-dessus sur le modèle `Media`. Si la forme déshydratée s'avérait différente, c'est à cet endroit que je l'ajusterais, avant de construire les 18 champs.
+
+---
+
+## 7. Chaîne de bout en bout (ce que ça change côté public)
+
+```
+Admin : onglet « Métadonnées des photos » (modale)
+   ↓ enregistre
+media.custom_properties = { title_fr: "Puits de Karhale", cat: "eau", cat_label_fr: "Eau & assainissement", tags: [{fr:"puits",en:"well"}], … }
+   ↓
+AlbumMediaPresenter::toHash()  (repli projet/album si une clé manque)
+   ↓ hash $m
+_galerie_media.blade.php  → data-tf, data-cat, data-tags, data-w/data-h, data-ori, data-dl …
+   ↓
+oaat.js §23 : catalogue, facettes, tri, visionneuse, puces .vtg (correctif D9), téléchargement OAAT-xxxx.ext (D7)
+```
+
+C'est exactement la dette **D1** du mémoire (« les `data-*` n'ont aucune source d'écriture ») qui est soldée : après ce chantier, **chaque attribut du contrat DOM §3.1 devient saisissable**, plus seulement déduit.
+
+---
+
+## 8. Les décisions que je te laisse trancher (avec ma recommandation)
+
+| # | Question | Options | Ma reco |
+|---|---|---|---|
+| **D-cat** | `cat` / `th` : d'où viennent les libellés d'onglet ? | (a) `Select` restreint au domaine du projet + « general », **aucun libellé stocké** (le présentateur dérive, toujours frais) — (b) `Select` de **tous** les domaines + `cat_label_fr/en` en `Hidden` auto-remplis | **(b)** : garde la liberté de classement prévue au §3.3, tout en garantissant des onglets cohérents |
+| **D-req** | `title_fr` obligatoire ? | (a) `required()` — (b) facultatif + badge « À compléter » dans la liste | **(b)** : on ne bloque pas une correction rapide, et le repli « titre de l'album » évite tout trou côté public |
+| **D-tech** | `w`/`h`/`ori` | (a) auto au téléversement + lecture seule — (b) saisie manuelle | **(a)** (valeur réelle, zéro saisie) — c'est ce que décrit le §5 |
+| **D-lieu** | `lieu` : code libre ou liste ? | (a) `TextInput` libre (code court) — (b) `Select` alimenté par les lieux déjà utilisés | **(a)** pour démarrer (aucun référentiel n'existe aujourd'hui) ; (b) plus tard si les codes se multiplient |
+
+Et une question de périmètre : **faut-il aussi une ressource globale « Métadonnées des photos »** (liste de toutes les photos du site, filtrable sur « sans métadonnées ») en plus de l'onglet album ? Ma reco : **non dans un premier temps** (l'onglet album suffit et évite de dupliquer l'autorisation d'un modèle non applicatif) — je peux l'ajouter ensuite si le besoin transversal se confirme.
+
+---
+
+## 9. Ordre d'exécution et validation
+
+1. **Étape 0 — preuve technique** : `PhotosRelationManager` minimal (aperçu + titre) + `EditAction` avec 2 champs ; test Livewire : la modale écrit bien `custom_properties.title_fr` **sans** effacer `w/h/ori` (fusion active). → si OK, on continue.
+2. **`MediaMetadataForm`** complet (18 champs, 6 sections) selon le §3.
+3. **`PhotosRelationManager`** complet : colonnes, filtre, `emptyState`, suppression, `modifyQueryUsing('collection_name = photos')`.
+4. **`AlbumResource::getRelations()`** → l'onglet apparaît sur « Modifier un album ».
+5. **`AlbumForm`** : `->customProperties(...)` (dimensions) — §5.
+6. **Validation** : `vendor/bin/pint --test` (ou `php-cs-fixer` selon le projet) sur les fichiers touchés ; `php artisan view:cache` ; `php artisan about`/boot du panneau ; **test Feature** `AlbumMetadataTest` : `Livewire::test(PhotosRelationManager::class, ['ownerRecord' => $album, 'pageClass' => EditAlbum::class])` → `callTableAction(EditAction::class, $media, ['custom_properties' => [...]])` puis assertions sur `custom_properties` (écriture + préservation de `w/h/ori`), et **preuve de bout en bout** : le HTML de `/galerie` porte bien les `data-*` correspondants.
+7. **Mémoire** : `Implémentation_Album.md` §6.F (plan → réalisé), D2 soldée, décisions D-cat/D-req/D-tech/D-lieu consignées, `PATTERNS.md` si une convention nouvelle mérite d'y figurer (notation pointée JSON + `customProperties()` au téléversement).
+
+**Ce que je ne fais pas** dans ce chantier : aucune migration, aucun changement du présentateur ni du JS, aucun réordonnancement dans l'onglet, aucune ressource globale (sauf si tu la demandes), et pas de modification de la galerie publique (le lot B est terminé et validé : `view:cache` OK, `data-tg` = FR exact, filmstrip en `loading="lazy"`).
+
+---
+
+**Il me faut juste ton feu vert** (et tes arbitrages sur D-cat / D-req / D-tech / D-lieu, ou « tes recos » pour aller au plus vite) : dès que tu valides, j'exécute les étapes 0 → 7 dans cet ordre.

@@ -28,6 +28,7 @@ class GalerieController
                 $medias->push(AlbumMediaPresenter::toHash($media, $album, $locale));
             }
         }
+        dd($albums);
 
         $categories = $medias
             ->groupBy('cat')
@@ -64,7 +65,6 @@ class GalerieController
                 : date('Y'),
              'fr' => "Ann\xc3\xa9es d'activit\xc3\xa9", 'en' => 'Years of activity'],
         ];
-
         $tags = $medias
             ->pluck('tags')
             ->flatten(1)
@@ -164,4 +164,5 @@ class GalerieController
             'bars' => $bars,
         ];
     }
+
 }

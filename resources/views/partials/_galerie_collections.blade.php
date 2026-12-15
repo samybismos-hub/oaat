@@ -8,6 +8,7 @@
 --}}
 @php
     $collections = collect($collections ?? []);
+    
 @endphp
 <section id="collections" class="border-b border-line bg-mist py-10">
     <div class="mx-auto max-w-7xl px-5 lg:px-8">

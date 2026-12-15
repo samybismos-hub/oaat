@@ -61,14 +61,14 @@ class AlbumMediaPresenter
 
         // ── Libellés de catégorie (la vue les utilise via $t) ─────────────────
         $catLabel = (string) ($props['cat_label_fr']
-            ?? $project?->domain?->getTranslation('title', 'fr')
+            ?? $project?->domain?->getTranslation('name', 'fr')
             ?? '');
         if ($catLabel === '') {
             $catLabel = $cat === 'general' ? 'Général' : $cat;
         }
 
         $catLabelEn = (string) ($props['cat_label_en']
-            ?? $project?->domain?->getTranslation('title', 'en')
+            ?? $project?->domain?->getTranslation('name', 'en')
             ?? '');
         if ($catLabelEn === '') {
             $catLabelEn = $cat === 'general' ? 'General' : $catLabel;

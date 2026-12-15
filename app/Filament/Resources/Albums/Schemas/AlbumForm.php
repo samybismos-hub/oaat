@@ -10,6 +10,7 @@ use Filament\Schemas\Components\Section;
 use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Schema;
 use Illuminate\Support\Str;
+use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 
 class AlbumForm
 {
@@ -88,6 +89,23 @@ class AlbumForm
                         ->reorderable()
                         ->maxFiles(48)
                         ->maxSize(5120)
+                        // §3.3 — la visionneuse réserve la place de l'image
+                        // (data-w / data-h) avant même que le navigateur ne
+                        // l'ait chargée : on fige donc les dimensions d'origine
+                        // au moment du téléversement. Ces clés sont ensuite
+                        // relues (en lecture seule) par l'onglet « Métadonnées
+                        // des photos ».
+                        ->customProperties(function (TemporaryUploadedFile $file): array {
+                            $size = $file->dimensions();   // [largeur, hauteur, …] ou false
+
+                            if (! is_array($size) || ! isset($size[0], $size[1])) {
+                                return [];   // non mesurable : repli 800×600 du présentateur
+                            }
+
+                            [$w, $h] = [(int) $size[0], (int) $size[1]];
+
+                            return ['w' => $w, 'h' => $h, 'ori' => $w >= $h ? 'landscape' : 'portrait'];
+                        })
                         ->helperText('Glissez-déposez les vignettes pour choisir l\'ordre d\'affichage dans la galerie.'),
                 ]),
         ];

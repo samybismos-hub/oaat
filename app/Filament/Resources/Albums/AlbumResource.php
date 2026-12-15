@@ -5,6 +5,7 @@ namespace App\Filament\Resources\Albums;
 use App\Filament\Resources\Albums\Pages\CreateAlbum;
 use App\Filament\Resources\Albums\Pages\EditAlbum;
 use App\Filament\Resources\Albums\Pages\ListAlbums;
+use App\Filament\Resources\Albums\RelationManagers\PhotosRelationManager;
 use App\Filament\Resources\Albums\Schemas\AlbumForm;
 use App\Filament\Resources\Albums\Tables\AlbumsTable;
 use App\Models\Album;
@@ -73,6 +74,20 @@ class AlbumResource extends Resource
             'index' => ListAlbums::route('/'),
             'create' => CreateAlbum::route('/create'),
             'edit' => EditAlbum::route('/{record}/edit'),
+        ];
+    }
+
+    /**
+     * L'onglet « Métadonnées des photos » de la fiche album : la source
+     * d'écriture des clés lues par la galerie publique (colonne JSON
+     * `media.custom_properties`, contrat §3.3 de Implémentation_Album.md).
+     *
+     * @return array<class-string>
+     */
+    public static function getRelations(): array
+    {
+        return [
+            PhotosRelationManager::class,
         ];
     }
 }

@@ -203,8 +203,23 @@ public (cf. commentaire dans `Page.php`).
 
 `Album` expose la collection **`photos`** (disque `public`) avec deux
 conversions `nonQueued()` : `thumb` (200×150) et `card` (800×600). C'est le
-contrat d'image de la page galerie (à venir) — les vues n'utiliseront que ces
-deux conversions. Relation `belongsTo(Project)`.
+contrat d'image de la page galerie — les vues n'utilisent que ces deux
+conversions. Relation `belongsTo(Project)`.
+
+**Métadonnées par photo** : la colonne JSON `media.custom_properties` (contrat
+des clés : §3.3 de `Implémentation_Album.md`). Deux conventions :
+
+- **Écriture** : l'onglet « Métadonnées des photos » de la fiche album
+  (`PhotosRelationManager` + `MediaMetadataForm`). Les champs Filament portent
+  des chemins d'état préfixés `custom_properties.` (notation pointée) ; comme
+  Filament **remplace la colonne entière**, l'action « Modifier » **fusionne**
+  les clés existantes (`array_merge`) pour ne rien perdre.
+- **Téléversement** : `SpatieMediaLibraryFileUpload::customProperties()` accepte
+  une **Closure** évaluée **par fichier** — c'est là que `w`/`h`/`ori` sont figés
+  (`TemporaryUploadedFile::dimensions()`), puis affichés en lecture seule.
+
+> Piège : MySQL **réordonne les clés des objets JSON** → ne jamais comparer un
+> tableau de `tags` par ordre, toujours par clé.
 
 ---
 
