@@ -13,6 +13,7 @@
         [route('domaines.index', ['locale' => $locale]),     $t("Domaines d'intervention", 'Areas of intervention')],
         [route('projets.index', ['locale' => $locale]),      $t('Projets',        'Projects')],
         [route('actualites.index', ['locale' => $locale]),   $t('Actualités',     'News')],
+        [route('galerie.index', ['locale' => $locale]),      $t('Galerie',        'Gallery')],
         [route('contact', ['locale' => $locale]),      $t('Contact',        'Contact')],
     ];
 

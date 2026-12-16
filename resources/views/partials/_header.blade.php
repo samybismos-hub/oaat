@@ -35,6 +35,7 @@
             [route('projets.index', ['locale' => $locale]),        $t('Projets',                       'Projects')],
             [route('actualites.index', ['locale' => $locale]),     $t('Actualités',                    'News')],
             [route('partenaires', ['locale' => $locale]),          $t('Partenaires',                   'Partners')],
+            [route('galerie.index', ['locale' => $locale]),        $t('Galerie',                       'Gallery')],
             [route('contact', ['locale' => $locale]),              $t('Contact',                       'Contact')],
         ]; @endphp
 

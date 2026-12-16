@@ -378,6 +378,20 @@ class GalerieIndexTest extends TestCase
         // Collection saisie à la main (clé `col`) : conservée telle quelle.
         $this->assertStringContainsString('data-col="adductions"', $fr);
 
+        // Anti-régression (bug du 15/12/2026) : les trois enfants d'une carte .cc
+        // sont en position absolue — sans hauteur explicite le bouton s'effondre
+        // à 0 px et `overflow-hidden` le rend invisible alors que le HTML est bon.
+        preg_match_all('/<button type="button" data-col="[^"]*"[^>]*class="([^"]*)"/', $fr, $cartes);
+        $this->assertNotEmpty($cartes[1], 'Le bandeau doit contenir au moins une carte .cc.');
+
+        foreach ($cartes[1] as $classes) {
+            $this->assertMatchesRegularExpression(
+                '/\bh-\d+/',
+                $classes,
+                'Chaque carte .cc doit définir une hauteur (sinon elle est clippée à 0 px).',
+            );
+        }
+
         // Libellés pour la visionneuse (#vm6) : sans eux, §23.1 afficherait le slug.
         $this->assertStringContainsString('data-lfr="Chantier de Karhale"', $fr);
 

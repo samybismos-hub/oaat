@@ -8,7 +8,6 @@
 --}}
 @php
     $collections = collect($collections ?? []);
-    
 @endphp
 <section id="collections" class="border-b border-line bg-mist py-10">
     <div class="mx-auto max-w-7xl px-5 lg:px-8">
@@ -21,9 +20,12 @@
             <div id="cs" class="mt-5 flex snap-x gap-4 overflow-x-auto pb-3">
                 @foreach ($collections as $c)
                     @php $hue = (int) ($c['hue'] ?? 205); @endphp
+                    {{-- `h-44` est indispensable : les trois enfants sont en position
+                         absolue, donc sans hauteur explicite le bouton s'effondre à
+                         0 px et `overflow-hidden` découpe la carte (invisible). --}}
                     <button type="button" data-col="{{ $c['code'] }}"
                             data-lfr="{{ $c['fr'] ?? $c['code'] }}" data-len="{{ $c['en'] ?? ($c['fr'] ?? $c['code']) }}"
-                            class="cc group/c relative block w-64 shrink-0 snap-start overflow-hidden bg-ink text-left text-white sm:w-72">
+                            class="cc group/c relative block h-44 w-64 shrink-0 snap-start overflow-hidden bg-ink text-left text-white sm:w-72">
                         {{-- Illustration (dégradé) + zoom au survol --}}
                         <span class="absolute inset-x-0 top-0 h-44 transition duration-700 group-hover/c:scale-105"
                               style="background:linear-gradient(135deg, hsl({{ $hue }},45%,26%), hsl({{ $hue + 40 }},50%,44%))"
