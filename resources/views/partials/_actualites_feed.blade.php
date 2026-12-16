@@ -62,7 +62,7 @@
 
 
         <!-- Flux d'Articles par Année -->
-    <section class="mx-auto max-w-7xl px-5 pb-24 lg:px-8">
+    <section class="mx-auto max-w-7xl px-5 {{--pb-24--}} lg:px-8">
         @forelse ($groups as $year => $items)
             <div id="y{{ $year }}" class="yg group/y scroll-mt-40 grid gap-8 border-t border-line py-14 lg:grid-cols-12 lg:gap-12">
                 <div class="lg:col-span-3">
