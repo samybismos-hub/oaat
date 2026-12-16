@@ -11,6 +11,9 @@ return Application::configure(basePath: dirname(__DIR__))
         commands: __DIR__.'/../routes/console.php',
         health: '/up',
     )
+    // Les commandes de app/Console/Commands ne sont pas découvertes
+    // automatiquement sans cet appel (Laravel 11+).
+    ->withCommands()
     ->withMiddleware(function (Middleware $middleware): void {
         //
     })

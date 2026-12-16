@@ -388,8 +388,10 @@ Conventions posées par cette page (à réutiliser) :
 
 ## 11. Page CMS & SEO — `app/Models/Page.php`
 
-- `SYSTEM_SLUGS = ['accueil', 'organisation', 'domaines']` → suppression
-  interdite (`isSystem()` + écouteur `deleting` dans `booted()`).
+- `SYSTEM_SLUGS = ['accueil', 'organisation', 'domaines', 'partenaires',
+  'actualites', 'documents']` → suppression interdite (`isSystem()` +
+  écouteur `deleting` dans `booted()`). **Dette connue : `projets` manque dans
+  cette liste**, alors que le seeder et l'amorçage créent bien cette page.
 - `seoTitle(string $locale)`, `seoDescription(string $locale)` — replis sur
   `title` / extrait du `body` (HTML strippé, limité à 155).
 - Helpers par bloc éditorial (`timelineFor`, `recognitionsFor`, `zonesFor`,
@@ -408,6 +410,8 @@ return array_values(array_filter(is_array($values) ? $values : [],
   `timeline`, `recognitions`, `zones`, `competences` (Repeaters Filament).
 - Les contrôleurs récupèrent la page par slug :
   `Page::query()->where('slug', 'domaines')->first()`.
+- Ces pages sont amorcées par le provisioner (§20) : leur existence est un
+  invariant, `/organisation` peut donc légitimement appeler `firstOrFail()`.
 
 ---
 
@@ -437,9 +441,13 @@ page domaines = données de config, pas de base.**
 
 `database/seeders/DatabaseSeeder.php` exécute dans l'ordre des dépendances :
 settings → pages → membres → **partenaires → domaines → projets** (pivot
-`project_partner`) → actualités → documents → albums → admin. C'est un jeu de
-démo **remis en état à chaque `migrate:fresh --seed`** — jamais de donnée
-éditoriale « à la main » en base de production.
+`project_partner`) → actualités → documents → albums → admin.
+
+**Ces seeders sont des données de démonstration : développement et CI
+uniquement.** `PageSeeder` écrit en `updateOrCreate()` et `AdminUserSeeder`
+réinitialise le mot de passe : lancés sur une base de production, ils
+écraseraient le contenu éditorial et rouvriraient un accès connu. En
+déploiement, l'amorçage se fait par le provisioner idempotent (§20).
 
 `AlbumSeeder` est **idempotent** : il ne crée rien si un album existe déjà
 (slug unique `album-de-demonstration`).
@@ -537,3 +545,50 @@ Le nombre de pages et les boutons `.pn` sont calculés depuis le compteur total 
 
 ### §19.4 — Attributs `data-en` : ne pas en ajouter
 Les attributs `data-en` (traduction inline JavaScript) sont interdits sur le nouveau code (§17.2). Les `data-en` existants dans le HTML d'origine sont conservés pour la compatibilité JS, mais toute nouvelle traduction utilise `$t('fr', 'en')`.
+
+---
+
+## 20. Amorçage des pages système — structurel ≠ démonstration
+
+Quatre natures de données, quatre mécanismes à ne jamais confondre :
+
+- **Schéma** (colonnes de `pages`) → migrations. Jamais de contenu.
+- **Squelette obligatoire** (les lignes `pages` système) → provisioner
+  idempotent `firstOrCreate`. **Jamais d'écrasement.**
+- **Contenu éditorial** (`body` de Organisation, timeline, zones…) → la base,
+  via Filament. Le code ne le réécrit jamais.
+- **Démonstration** (albums, projets fictifs, admin de test) → seeders, en
+  développement et en CI uniquement (§13).
+
+**Invariant à préserver :** `php artisan migrate` seul doit produire un site
+dont toutes les routes adossées à une page répondent. `--seed` n'ajoute que de
+la démonstration ; il ne « répare » jamais le site.
+
+Fichiers :
+
+- `App\Support\Pages\SystemPages` — **source unique** du contenu de référence
+  des 7 pages (accueil, organisation, projets, domaines, partenaires,
+  actualites, documents). Ne jamais dupliquer ce contenu dans une migration ou
+  dans un seeder.
+- `App\Support\Pages\SystemPageProvisioner` — `provision()` (`firstOrCreate`,
+  rapport `created`/`kept`) et `missing()` (audit, aucune écriture).
+- `database/migrations/2026_12_16_000000_provision_system_pages.php` — `up()`
+  appelle le provisioner ; `down()` **ne fait rien volontairement** : un
+  rollback ne doit jamais supprimer une page ni son contenu.
+- `App\Console\Commands\ProvisionSystemPagesCommand` — `oaat:pages provision`
+  (idempotent, non destructif, donc sans confirmation) et `oaat:pages check`
+  (échoue si une page manque : contrôle avant mise en production).
+  Enregistrée via `->withCommands()` dans `bootstrap/app.php` — sans cet appel,
+  Laravel 11+ ne découvre pas `app/Console/Commands`.
+- `Database\Seeders\PageSeeder` — consomme la même source en `updateOrCreate()`
+  (dev/CI seulement).
+
+Déploiement : `php artisan migrate --force` puis `php artisan oaat:pages
+provision`. **Jamais `migrate --seed` ni `db:seed` en production.** Aucune
+nouvelle migration de contenu ne doit être créée pour une page : le provisioner
+couvre tous les cas, y compris les pages ajoutées plus tard.
+
+Couverture : `tests/Feature/SystemPageProvisionTest.php` — invariant 200 en FR
+et EN après migrations seules, contenu de référence complet, non-écrasement
+d'un contenu édité, idempotence de la commande, refus d'une action inconnue,
+rollback non destructif, source unique partagée avec le seeder.
