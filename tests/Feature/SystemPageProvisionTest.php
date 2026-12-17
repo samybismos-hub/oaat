@@ -75,23 +75,79 @@ class SystemPageProvisionTest extends TestCase
         }
     }
 
-    public function test_la_migration_amorce_le_contenu_de_reference_complet_et_pas_un_squelette_vide(): void
+    public function test_la_migration_n_amorce_aucun_fait_client(): void
     {
         $organisation = Page::where('slug', 'organisation')->firstOrFail();
 
+        // Squelette : identité et SEO présents dès la migration.
         $this->assertSame("L'Organisation", $organisation->getTranslation('title', 'fr'));
         $this->assertSame('The Organisation', $organisation->getTranslation('title', 'en'));
+        $this->assertNotSame('', $organisation->seoDescription('fr'));
 
-        // Les sections riches de la page Organisation doivent être présentes :
-        // sans elles, la page serait « techniquement » 200 mais visiblement cassée.
-        $this->assertCount(5, $organisation->timelineFor('fr'));
-        $this->assertCount(6, $organisation->recognitionsFor('fr'));
-        $this->assertCount(13, $organisation->zonesFor('fr'));
+        // Aucun fait client : ni présentation, ni vision/mission, ni historique,
+        // ni reconnaissance, ni zone. Ces données viennent de l'import.
+        $this->assertSame('', $organisation->bodyFor('fr'));
+        $this->assertSame('', $organisation->visionFor('fr'));
+        $this->assertSame('', $organisation->missionFor('fr'));
+        $this->assertSame([], $organisation->timelineFor('fr'));
+        $this->assertSame([], $organisation->recognitionsFor('fr'));
+        $this->assertSame([], $organisation->zonesFor('fr'));
 
         $domaines = Page::where('slug', 'domaines')->firstOrFail();
 
-        $this->assertCount(5, $domaines->competencesFor('fr'));
+        $this->assertSame([], $domaines->competencesFor('fr'));
         $this->assertNotSame('', $domaines->seoDescription('fr'));
+    }
+
+    public function test_le_squelette_ne_contient_que_des_cles_de_structure(): void
+    {
+        // Verrou anti-retour du blob : une page du squelette ne peut porter
+        // qu'une identité, un SEO et — au plus — une phrase de rôle. Tout fait
+        // client (histoire, zones, chiffres, compétences) est un contenu
+        // d'import, jamais du code (PATTERNS §20).
+        $allowed = ['slug', 'title', 'meta_title', 'meta_description', 'body'];
+
+        foreach (SystemPages::definitions() as $definition) {
+            $this->assertSame(
+                [],
+                array_diff(array_keys($definition), $allowed),
+                "Clés non structurelles dans la page {$definition['slug']}",
+            );
+        }
+    }
+
+    public function test_l_organisation_n_expose_aucun_jeu_de_donnees_editorial(): void
+    {
+        $organisation = collect(SystemPages::definitions())->firstWhere('slug', 'organisation');
+
+        $this->assertSame(
+            [],
+            array_intersect(
+                array_keys($organisation),
+                ['timeline', 'recognitions', 'zones', 'vision', 'mission', 'competences'],
+            ),
+        );
+
+        // Même contrat de création que les autres pages du squelette : un slug,
+        // un titre, un SEO — et pas de corps riche imposé.
+        $this->assertArrayNotHasKey('body', $organisation);
+    }
+
+    public function test_les_slugs_systeme_sont_ceux_du_squelette(): void
+    {
+        // Page::SYSTEM_SLUGS est une constante : on la verrouille ici contre
+        // toute divergence avec la source unique des définitions.
+        $this->assertSame(SystemPages::slugs(), Page::SYSTEM_SLUGS);
+    }
+
+    public function test_check_signale_le_contenu_non_importe_sans_echouer(): void
+    {
+        // La migration ne pose que le squelette : `check` doit le dire (indice
+        // d'un import non appliqué) sans échouer, le site restant valide.
+        $this->artisan('oaat:pages check')
+            ->expectsOutputToContain('Sections éditoriales vides : organisation')
+            ->expectsOutputToContain('oaat:import-client')
+            ->assertSuccessful();
     }
 
     public function test_provisionner_ne_reecrit_jamais_un_contenu_existant(): void
@@ -178,6 +234,10 @@ class SystemPageProvisionTest extends TestCase
                 $page->getTranslation('title', 'en'),
                 "Titre EN de la page {$slug}",
             );
+
+            if (! array_key_exists('body', $definitions[$slug])) {
+                continue; // organisation : son corps est un contenu d'import
+            }
 
             $this->assertSame(
                 $definitions[$slug]['body']['fr'],

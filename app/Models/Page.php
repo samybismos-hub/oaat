@@ -22,6 +22,11 @@ class Page extends Model implements HasMedia
      * du site public. On interdit donc leur suppression et la modification
      * de leur slug depuis l'administration.
      *
+     * Doit rester identique à App\Support\Pages\SystemPages::slugs() (source
+     * unique du squelette) ; un test verrouille l'égalité (une constante PHP
+     * ne peut pas appeler de méthode) :
+     * SystemPageProvisionTest::test_les_slugs_systeme_sont_ceux_du_squelette.
+     *
      * @var list<string>
      */
     public const SYSTEM_SLUGS = ['accueil', 'organisation', 'projets', 'domaines', 'partenaires', 'actualites', 'documents'];

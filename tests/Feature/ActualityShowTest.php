@@ -3,9 +3,9 @@
 namespace Tests\Feature;
 
 use App\Models\Actuality;
+use App\Models\Page;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
-use App\Models\Page;
 
 /**
  * Page publique « Fiche actualité » (ActualiteController@show) — pages.actualites-show.
@@ -144,8 +144,10 @@ class ActualityShowTest extends TestCase
 
     /**
      * La vue doit reprendre la structure de la maquette (images 16/9 et 4/3,
-     * fil d'Ariane, encadré « À propos », section lettre d'information) sans
-     * réécrire les attributs d'origine.
+     * fil d'Ariane, encadré « À propos ») sans réécrire les attributs
+     * d'origine. La section « lettre d'information » de la maquette était un
+     * bloc HTML commenté portant une adresse e-mail en dur : elle a été
+     * supprimée (PATTERNS §5), d'où l'assertion inverse ci-dessous.
      */
     public function test_la_vue_reprend_la_structure_de_la_maquette(): void
     {
@@ -159,10 +161,12 @@ class ActualityShowTest extends TestCase
 
         $this->assertStringContainsString('aspect-[16/9]', $html);       // image principale
         $this->assertStringContainsString('id="t-about"', $html);        // encadré « À propos »
-        $this->assertStringContainsString('aria-labelledby="t-nl"', $html);
+        $this->assertStringNotContainsString('aria-labelledby="t-nl"', $html);
+        $this->assertStringNotContainsString('mailto:', $html);
         $this->assertStringContainsString('data-en="All news"', $html);  // data-en conservés (PATTERNS §19.4)
         $this->assertStringContainsString('Fil d’Ariane', $html);
     }
+
     public function test_la_legende_et_le_credit_photo_proviennent_de_l_administration(): void
     {
         $this->makeActuality([
@@ -199,5 +203,4 @@ class ActualityShowTest extends TestCase
             ->assertSee('Texte institutionnel de la page Organisation.')
             ->assertDontSee('Mission'); // seul le premier paragraphe est repris
     }
-
 }

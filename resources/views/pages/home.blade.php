@@ -17,11 +17,11 @@
 
 {{-- ─── SEO : titre & description dynamiques ─────────────────── --}}
 @section('meta_title')
-    {{ $organisation?->seoTitle($locale) ?: "OAAT — Organisation Africaine pour l'Aménagement des Territoires" }}
+    {{ $organisation?->seoTitle($locale) }}
 @endsection
 
 @section('meta_description')
-    {{ $organisation?->seoDescription($locale) ?: "ONG interafricaine active à l'Est de la RD Congo depuis 1995 : santé, eau, éducation, sécurité alimentaire, infrastructures, protection et environnement." }}
+    {{ $organisation?->seoDescription($locale) }}
 @endsection
 
 @section('content')

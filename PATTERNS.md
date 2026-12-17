@@ -583,28 +583,53 @@ Les attributs `data-en` (traduction inline JavaScript) sont interdits sur le nou
 
 ---
 
-## 20. Amorçage des pages système — structurel ≠ démonstration
+## 20. Pages système — squelette structurel ≠ contenu client
 
-Quatre natures de données, quatre mécanismes à ne jamais confondre :
+Trois natures de données, trois mécanismes à ne jamais confondre :
 
 - **Schéma** (colonnes de `pages`) → migrations. Jamais de contenu.
-- **Squelette obligatoire** (les lignes `pages` système) → provisioner
-  idempotent `firstOrCreate`. **Jamais d'écrasement.**
-- **Contenu éditorial** (`body` de Organisation, timeline, zones…) → la base,
-  via Filament. Le code ne le réécrit jamais.
+- **Squelette** (identité d'une page : `slug`, `title`, `meta_title`,
+  `meta_description`, au plus une phrase de rôle) → provisioner idempotent
+  `firstOrCreate`. **Jamais d'écrasement.**
+- **Contenu client** (corps riche de Organisation, `vision`, `mission`,
+  `timeline`, `recognitions`, `zones`, `competences`) →
+  `database/data/client/pages.json`, appliqué par `oaat:import-client`
+  (remplissage seul-si-vide, §21).
 - **Démonstration** (albums, projets fictifs, admin de test) → seeders, en
   développement et en CI uniquement (§13).
 
-**Invariant à préserver :** `php artisan migrate` seul doit produire un site
-dont toutes les routes adossées à une page répondent. `--seed` n'ajoute que de
-la démonstration ; il ne « répare » jamais le site.
+Règle de tri, sans exception : une donnée qui répond à « qu'est-ce qui est vrai
+pour **ce client** ? » (numéro d'agrément, nom du fondateur, nombre de zones,
+phrase de vision) est un **contenu d'import**. Une donnée qui répond à
+« qu'est-ce qu'une page de ce site ? » (adresse, titre, rôle, SEO) est du
+**squelette**.
+
+| Clé | `SystemPages` (squelette) | `pages.json` (import) |
+|---|---|---|
+| `slug`, `title` | oui | **ignoré** (identité verrouillée) |
+| `meta_title`, `meta_description` | oui | **ignoré** |
+| `body` (une phrase de rôle) | oui pour les pages de liste | — |
+| `body` (présentation riche) | **non** — `organisation` : vide | oui |
+| `vision`, `mission` | **non** | oui |
+| `timeline`, `recognitions`, `zones` | **non** | oui |
+| `competences` | **non** | oui |
+
+**Pourquoi le squelette est-il write-once ?** `firstOrCreate` n'écrit qu'une
+fois : un fait client placé dans `SystemPages` n'aurait **aucun effet** sur une
+base déjà déployée — corriger le code ne corrigerait pas la donnée, et il
+faudrait passer par un seeder destructif. Un fait révisable doit donc vivre
+dans un canal révisable : le JSON d'import.
+
+Invariant conservé : `php artisan migrate` seul produit un site dont toutes les
+routes adossées à une page répondent ; les sections éditoriales vides ne sont
+simplement pas rendues. Le contenu complet s'obtient par `oaat:import-client`.
 
 Fichiers :
 
-- `App\Support\Pages\SystemPages` — **source unique** du contenu de référence
-  des 7 pages (accueil, organisation, projets, domaines, partenaires,
-  actualites, documents). Ne jamais dupliquer ce contenu dans une migration ou
-  dans un seeder.
+- `App\Support\Pages\SystemPages` — **source unique du squelette** des 7 pages
+  (accueil, organisation, projets, domaines, partenaires, actualites,
+  documents). Ne jamais y remettre de fait client : un test le refuse
+  (`test_le_squelette_ne_contient_que_des_cles_de_structure`).
 - `App\Support\Pages\SystemPageProvisioner` — `provision()` (`firstOrCreate`,
   rapport `created`/`kept`) et `missing()` (audit, aucune écriture).
 - `database/migrations/2026_12_16_000000_provision_system_pages.php` — `up()`
@@ -612,18 +637,56 @@ Fichiers :
   rollback ne doit jamais supprimer une page ni son contenu.
 - `App\Console\Commands\ProvisionSystemPagesCommand` — `oaat:pages provision`
   (idempotent, non destructif, donc sans confirmation) et `oaat:pages check`
-  (échoue si une page manque : contrôle avant mise en production).
-  Enregistrée via `->withCommands()` dans `bootstrap/app.php` — sans cet appel,
-  Laravel 11+ ne découvre pas `app/Console/Commands`.
-- `Database\Seeders\PageSeeder` — consomme la même source en `updateOrCreate()`
-  (dev/CI seulement).
+  (échoue si une page manque ; signale sans échouer les pages sans aucun
+  contenu éditorial, indice d'un import non appliqué).
+  Enregistrée via `->withCommands()` dans `bootstrap/app.php`.
+- `Database\Seeders\PageSeeder` — squelette en `updateOrCreate()` puis import
+  du contenu client (dev/CI seulement), pour que `migrate:fresh --seed` reste
+  complet.
 
-Déploiement : `php artisan migrate --force` puis `php artisan oaat:pages
-provision`. **Jamais `migrate --seed` ni `db:seed` en production.** Aucune
-nouvelle migration de contenu ne doit être créée pour une page : le provisioner
-couvre tous les cas, y compris les pages ajoutées plus tard.
+Déploiement : `php artisan migrate --force`, `oaat:pages provision`, puis
+`oaat:import-client` (§21). **Jamais `migrate --seed` ni `db:seed` en
+production.**
 
-Couverture : `tests/Feature/SystemPageProvisionTest.php` — invariant 200 en FR
-et EN après migrations seules, contenu de référence complet, non-écrasement
-d'un contenu édité, idempotence de la commande, refus d'une action inconnue,
-rollback non destructif, source unique partagée avec le seeder.
+Couverture : `tests/Feature/SystemPageProvisionTest.php` — 200 en FR et EN
+après migrations seules, **aucun fait client** dans le squelette, clés de
+structure uniquement, non-écrasement d'un contenu édité, idempotence de la
+commande, refus d'une action inconnue, rollback non destructif, source unique
+partagée avec le seeder.
+
+## 21. Import du contenu client — `oaat:import-client`
+
+- `database/data/client/pages.json` : **source de vérité versionnée** du
+  contenu éditorial (clés = slugs de pages ; clés `_*` = métadonnées ignorées).
+  Généré par `php artisan oaat:export-client` — jamais recopié à la main — et
+  relisible en revue (ni `id`, ni `*_at`).
+- `App\Support\Import\ClientContentImporter` : validation **complète** du
+  fichier avant la moindre écriture (slug inconnu, champ inconnu, langue
+  inconnue, type incorrect ⇒ `ClientContentException` nommant fichier, page et
+  champ), puis application dans une transaction.
+- Sémantique : **remplissage seul-si-vide, par champ et par langue**. Une
+  valeur saisie dans Filament n'est jamais écrasée ; `updated_at` n'est touché
+  que si une écriture a eu lieu ; `slug`, `title`, `meta_title`,
+  `meta_description` ne sont jamais importés.
+- `App\Support\Import\ImportManifest` : `storage/app/imports/client-content.json`
+  (ou `config('oaat.import_manifest')` en test). Empreinte SHA-256 des fichiers
+  livrés ; un import déjà appliqué est sauté (`--force` pour rejouer — rejouer
+  reste non destructif).
+- `oaat:import-client {--dry-run} {--force} {--path=}` : `--dry-run` exécute
+  puis annule la transaction, et affiche les compteurs par page.
+- `Database\Seeders\ImportClientSeeder` : même service, pour
+  `migrate:fresh --seed` en local. **Jamais branché sur `DatabaseSeeder`**,
+  jamais en production.
+
+Runbook de mise en production :
+`migrate --force` → `oaat:pages provision` → `oaat:import-client --dry-run`
+(relire les compteurs) → `oaat:import-client`. Jamais `--seed`.
+
+Interdits : élargir `ClientContentImporter::PAGE_FIELDS` sans test ; laisser
+l'import écrire une clé d'identité ; faire lire les tests depuis
+`database/data/client` (fixtures : `tests/Fixtures/client`).
+
+Couverture : `tests/Feature/PageContentImportTest.php` (remplissage,
+non-écrasement avec `updated_at` figé, langue manquante, idempotence, slug
+inconnu, simulation, page complète après migration + import) et
+`ClientContentRoundTripTest.php` (export versionnable, export réimporté).

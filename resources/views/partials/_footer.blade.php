@@ -101,26 +101,27 @@
             <b class="text-white">{{ $t('Coordonnées', 'Contact details') }}</b>
             <ul class="mt-4 space-y-4 leading-relaxed">
 
-                {{-- E-mail --}}
-                <li>
-                    <span class="block text-white">{{ $t('E-mail', 'Email') }}</span>
-                    <a class="transition hover:text-ochre"
-                       href="mailto:{{ $settings?->email ?? 'oaatrdc2000@gmail.com' }}">
-                        {{ $settings?->email ?? 'oaatrdc2000@gmail.com' }}
-                    </a>
-                </li>
+                {{-- E-mail (réglages du site uniquement : aucun repli en dur, §5) --}}
+                @if ($settings?->email)
+                    <li>
+                        <span class="block text-white">{{ $t('E-mail', 'Email') }}</span>
+                        <a class="transition hover:text-ochre" href="mailto:{{ $settings->email }}">{{ $settings->email }}</a>
+                    </li>
+                @endif
 
-                {{-- Téléphone --}}
-                <li>
-                    <span class="block text-white">{{ $t('Téléphone', 'Phone') }}</span>
-                    @php $phones = $settings?->phones ?? ['+243 993 537 325', '+243 896 127 195']; @endphp
-                    @foreach ($phones as $phone)
-                        <a class="transition hover:text-ochre"
-                           href="tel:{{ preg_replace('/[^0-9+]/', '', $phone) }}">
-                            {{ $phone }}
-                        </a>@if (!$loop->last) · @endif
-                    @endforeach
-                </li>
+                {{-- Téléphone (réglages du site uniquement) --}}
+                @php $phones = (array) ($settings?->phones ?? []); @endphp
+                @if ($phones !== [])
+                    <li>
+                        <span class="block text-white">{{ $t('Téléphone', 'Phone') }}</span>
+                        @foreach ($phones as $phone)
+                            <a class="transition hover:text-ochre"
+                               href="tel:{{ preg_replace('/[^0-9+]/', '', $phone) }}">
+                                {{ $phone }}
+                            </a>@if (!$loop->last) · @endif
+                        @endforeach
+                    </li>
+                @endif
 
                 {{-- Adresses (translatables) --}}
                 @php
@@ -140,18 +141,6 @@
                             {{ $value }}
                         </li>
                     @endforeach
-                @else
-                    {{-- Fallback si aucune adresse en base --}}
-                    <li>
-                        <span class="block text-white">{{ $t('Bureau de représentation', 'Representation office') }}</span>
-                        {{ $t("N° 007, Avenue Fizi II/Nyawera, Quartier Ndendere, Commune d'Ibanda, Bukavu, Sud-Kivu",
-                              "No. 007, Fizi II/Nyawera Avenue, Ndendere Quarter, Ibanda Commune, Bukavu, South Kivu") }}
-                    </li>
-                    <li>
-                        <span class="block text-white">{{ $t('Siège social', 'Head office') }}</span>
-                        {{ $t('Nyangezi, Groupement de Karhongo, Territoire de Walungu',
-                              'Nyangezi, Karhongo Grouping, Walungu Territory') }}
-                    </li>
                 @endif
 
             </ul>

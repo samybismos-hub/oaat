@@ -161,19 +161,6 @@
     </section>
     @endif
 
-    {{-- ---------------------------------------------------------------------- --}}
-    {{-- SECTION : LETTRE D'INFORMATION (Newsletter)                            --}}
-    {{-- ---------------------------------------------------------------------- --}}
-    <!--section aria-labelledby="t-nl" class="border-t border-line bg-mist py-12">
-      <div class="mx-auto max-w-7xl px-5 lg:px-8 flex flex-wrap items-center justify-between gap-x-8 gap-y-4">
-        <div>
-          <h2 id="t-nl" class="font-serif text-2xl font-semibold text-ink">{{ $t('Restez informés', 'Stay informed') }} </h2>
-          <p class="mt-1 text-ink/70">{{$t('Recevez par e-mail les actualités de l’OAAT.','Receive OAAT news by email.' )}} </p>
-        </div>
-        <a class="font-semibold text-lake bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_2px] bg-[position:0_100%] bg-no-repeat pb-0.5 transition-[background-size] duration-300 hover:bg-[length:100%_2px]" href="mailto:oaatrdc2000@gmail.com?subject=Abonnement%20%C3%A0%20la%20lettre%20d%E2%80%99information&amp;body=Bonjour%2C%0A%0AJe%20souhaite%20recevoir%20la%20lettre%20d%E2%80%99information%20de%20l%E2%80%99OAAT.%0A%0AMerci%2C" data-href-fr="mailto:oaatrdc2000@gmail.com?subject=Abonnement%20%C3%A0%20la%20lettre%20d%E2%80%99information&amp;body=Bonjour%2C%0A%0AJe%20souhaite%20recevoir%20la%20lettre%20d%E2%80%99information%20de%20l%E2%80%99OAAT.%0A%0AMerci%2C" data-href-en="mailto:oaatrdc2000@gmail.com?subject=Newsletter%20subscription&amp;body=Hello%2C%0A%0AI%20would%20like%20to%20receive%20the%20OAAT%20newsletter.%0A%0AThank%20you%2C"><span data-en="Subscribe to the newsletter">S’abonner à la lettre d’information</span> →</a>
-      </div>
-    </section-->
-
 @endsection
 
 {{-- oaat.js gère l'ensemble des interactions de la page (progression, langue…). --}}

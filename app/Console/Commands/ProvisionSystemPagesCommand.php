@@ -2,6 +2,8 @@
 
 namespace App\Console\Commands;
 
+use App\Models\Page;
+use App\Support\Import\ClientContentImporter;
 use App\Support\Pages\SystemPageProvisioner;
 use Illuminate\Console\Command;
 
@@ -58,6 +60,7 @@ class ProvisionSystemPagesCommand extends Command
 
         if ($missing === []) {
             $this->info('Toutes les pages système sont présentes.');
+            $this->reportEmptyEditorialContent();
 
             return self::SUCCESS;
         }
@@ -73,5 +76,35 @@ class ProvisionSystemPagesCommand extends Command
         $this->error("Action inconnue : « {$action} ». Utilisez « provision » ou « check ».");
 
         return self::FAILURE;
+    }
+
+    /**
+     * Audit non bloquant du contenu éditorial : une page sans aucun contenu
+     * (ni corps, ni vision, ni blocs) signale un import client non appliqué.
+     * Les sections vides ne sont pas rendues : le site reste valide, d'où un
+     * simple avertissement — `check` ne doit échouer que sur une page absente.
+     */
+    private function reportEmptyEditorialContent(): void
+    {
+        $empty = Page::whereIn('slug', Page::SYSTEM_SLUGS)
+            ->get()
+            ->filter(function (Page $page): bool {
+                foreach (ClientContentImporter::PAGE_FIELDS as $field) {
+                    if (! ClientContentImporter::isBlankValue($page->getTranslations($field)['fr'] ?? null)) {
+                        return false;
+                    }
+                }
+
+                return true;
+            })
+            ->pluck('slug')
+            ->all();
+
+        if ($empty === []) {
+            return;
+        }
+
+        $this->line('Sections éditoriales vides : '.implode(', ', $empty).'.');
+        $this->line('Si le contenu client n\'est pas encore importé : php artisan oaat:import-client');
     }
 }

@@ -40,13 +40,11 @@
 @extends('layouts.app')
 
 @section('meta_title')
-
-    {{ $page?->seoTitle($locale)  ?:  $t('Partenaires', 'Partners') }}
+    {{ $page?->seoTitle($locale) }}
 @endsection
 
 @section('meta_description')
-    {{ $page?->seoDescription($locale) ?: $t("Les partenaires de l'OAAT : agences des Nations Unies, bailleurs, ONG et institutions locales, projets menés ensemble depuis 1994, et façons de devenir partenaire.",
-          "OAAT's partners: United Nations agencies, funders, NGOs and local institutions, projects carried out together since 1994, and ways to become a partner.") }}
+    {{ $page?->seoDescription($locale) }}
 @endsection
 
 @section('content')

@@ -7,6 +7,7 @@ use App\Models\Domain;
 use App\Models\Page;
 use App\Models\Project;
 use App\Models\Setting;
+use App\Models\TeamMember;
 use Illuminate\Database\Eloquent\Builder;
 
 /**
@@ -38,7 +39,7 @@ class ProjetController
     /**
      * Liste les projets publiés, filtrés par statut / domaine / recherche.
      *
-     * @param  string  $locale   "fr" ou "en"
+     * @param  string  $locale  "fr" ou "en"
      */
     public function index(string $locale): mixed
     {
@@ -82,12 +83,12 @@ class ProjetController
         // SQLite : elle est portable sur les deux moteurs.
         $q = trim(request()->input('q', ''));
         if ($recherche !== '') {
-            $like = '%' . $recherche . '%';
+            $like = '%'.$recherche.'%';
 
             $projets->where(function (Builder $query) use ($like, $locale) {
                 $query
-                    ->where('title->' . $locale, 'like', $like)
-                    ->orWhere('objectives->' . $locale, 'like', $like)
+                    ->where('title->'.$locale, 'like', $like)
+                    ->orWhere('objectives->'.$locale, 'like', $like)
                     ->orWhere('city', 'like', $like)
                     ->orWhere('country', 'like', $like);
             });
@@ -99,7 +100,7 @@ class ProjetController
             $idx = (int) $periode;
             if (isset($tranches[$idx])) {
                 $projets->whereYear('start_date', '>=', $tranches[$idx]['debut'])
-                        ->whereYear('start_date', '<=', $tranches[$idx]['fin']);
+                    ->whereYear('start_date', '<=', $tranches[$idx]['fin']);
             }
         }
 
@@ -115,7 +116,7 @@ class ProjetController
         // par nom traduit dans la langue active.
         $domaines = Domain::query()
             ->withCount(['projects' => fn (Builder $query) => $query->published()])
-            //->whereHas('projects', fn (Builder $query) => $query->published())
+            // ->whereHas('projects', fn (Builder $query) => $query->published())
             ->get()
             ->sortBy([
                 ['position', 'asc'],
@@ -131,19 +132,19 @@ class ProjetController
 
         // ─── 4. Statuts pour la barre de filtres (compteurs réels) ────
         $compteurs = [
-            'total'      => Project::query()->published()->count(),
-            'realises'   => Project::query()->published()->where('status', ProjectStatus::Completed->value)->count(),
+            'total' => Project::query()->published()->count(),
+            'realises' => Project::query()->published()->where('status', ProjectStatus::Completed->value)->count(),
             'en_attente' => Project::query()->published()->where('status', ProjectStatus::AwaitingFunding->value)->count(),
-            'en_cours'   => Project::query()->published()->where('status', ProjectStatus::Ongoing->value)->count(),
-            'domaines'   => Domain::query()->count(),
+            'en_cours' => Project::query()->published()->where('status', ProjectStatus::Ongoing->value)->count(),
+            'domaines' => Domain::query()->count(),
 
             // « Zones » : nombre de villes distinctes des projets publiés
             // (reprise du chiffre clé de la maquette « zones en Sud et Nord-Kivu »).
-            'zones'      => Project::query()->published()
-                             ->whereNotNull('city')
-                             ->where('city', '!=', '')
-                             ->distinct()
-                             ->count('city'),
+            'zones' => Project::query()->published()
+                ->whereNotNull('city')
+                ->where('city', '!=', '')
+                ->distinct()
+                ->count('city'),
 
         ];
 
@@ -158,17 +159,17 @@ class ProjetController
 
         // ─── 5. Rendu de la vue ───────────────────────────────────────
         return view('pages.projets-index', [
-            'projets'    => $projets,
-            'domaines'   => $domaines,
-            'statuts'    => $statuts,
-            'periodes'   => $this->periodes(),
-            'compteurs'  => $compteurs,
-            'statut'     => $statut,
-            'domaine'    => $domaine,
-            'recherche'  => $recherche,
-            'periode'    => $periode,
+            'projets' => $projets,
+            'domaines' => $domaines,
+            'statuts' => $statuts,
+            'periodes' => $this->periodes(),
+            'compteurs' => $compteurs,
+            'statut' => $statut,
+            'domaine' => $domaine,
+            'recherche' => $recherche,
+            'periode' => $periode,
             'pageProjets' => $pageProjets,
-            'locale'     => $locale,
+            'locale' => $locale,
         ]);
     }
 
@@ -214,11 +215,12 @@ class ProjetController
         );
 
         return view('pages.projets-show', [
-            'projet'      => $projet,
+            'projet' => $projet,
             'experiences' => $experiences,
-            'connexes'    => $connexes,
-            'settings'    => Setting::current(),
-            'locale'      => $locale,
+            'connexes' => $connexes,
+            'settings' => Setting::current(),
+            'founder' => TeamMember::query()->where('is_founder', true)->first(),
+            'locale' => $locale,
         ]);
     }
 }

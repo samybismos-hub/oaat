@@ -44,14 +44,11 @@
 @extends('layouts.app')
 
 @section('meta_title')
-    {{ $page?->seoTitle($locale) ?: $t('Documents — OAAT', 'Documents — OAAT') }}
+    {{ $page?->seoTitle($locale) }}
 @endsection
 
 @section('meta_description')
-    {{ $page?->seoDescription($locale) ?: $t(
-        "Rapports, attestations, études et documents officiels de l'OAAT en RD Congo.",
-        'Reports, certificates, studies and official documents of OAAT in DR Congo.',
-    ) }}
+    {{ $page?->seoDescription($locale) }}
 @endsection
 
 @section('content')

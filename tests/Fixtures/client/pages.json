@@ -1,0 +1,67 @@
+{
+    "_readme": "Fixture de test : contenu volontairement distinct du contenu client réel. Ne jamais copier ici database/data/client/pages.json.",
+    "organisation": {
+        "body": {
+            "fr": "<h2>Histoire de test</h2><p>Présentation de test importée.</p>",
+            "en": "<h2>Test history</h2><p>Imported test presentation.</p>"
+        },
+        "vision": {
+            "fr": "<p>Vision de test importée.</p>",
+            "en": "<p>Imported test vision.</p>"
+        },
+        "mission": {
+            "fr": "<p>Mission de test importée.</p>",
+            "en": "<p>Imported test mission.</p>"
+        },
+        "timeline": {
+            "fr": [
+                {
+                    "year": "1995",
+                    "title": "Fondation de test",
+                    "description": "Événement de test importé."
+                }
+            ],
+            "en": [
+                {
+                    "year": "1995",
+                    "title": "Test founding",
+                    "description": "Imported test milestone."
+                }
+            ]
+        },
+        "recognitions": {
+            "fr": [
+                {
+                    "title": "Agrément de test",
+                    "authority": "Autorité de test",
+                    "description": "Reconnaissance de test importée."
+                }
+            ]
+        },
+        "zones": {
+            "fr": [
+                {
+                    "province": "Province de test",
+                    "name": "Zone de test",
+                    "description": "Zone de test importée."
+                }
+            ]
+        }
+    },
+    "domaines": {
+        "competences": {
+            "fr": [
+                {
+                    "titre": "Compétence de test",
+                    "texte": "Texte de test importé."
+                }
+            ],
+            "en": [
+                {
+                    "titre": "Test skill",
+                    "texte": "Imported test text."
+                }
+            ]
+        }
+    }
+}

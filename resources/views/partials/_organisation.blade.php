@@ -212,11 +212,16 @@
 @endif
 {{-- ZONES (colonne traduisible `zones`) --}}
 @if ($has['zones'])
+@php
+    // Sous-titre calculé : ni nombre ni province n'est figé dans la vue (§5).
+    $zoneCount = array_sum(array_map('count', $zones));
+    $provinceCount = count($zones);
+@endphp
 <section id="zones" class="scroll-mt-32 bg-deep py-24 text-white">
     <div class="mx-auto grid max-w-7xl gap-12 px-5 lg:grid-cols-5 lg:px-8">
         <div class="lg:col-span-2" data-r>
                 <h2 class="font-serif text-4xl font-semibold leading-tight">{{ $t("Là où nous intervenons","Where we work") }}</h2>
-                <p class="mt-4 text-white/70">{{ $t("Treize zones réparties entre le Sud-Kivu et le Nord-Kivu. Sélectionnez une province.","Thirteen areas spread across South Kivu and North Kivu. Select a province.") }}</p>
+                <p class="mt-4 text-white/70">{{ $zoneCount }} {{ $t("zones d'intervention", 'areas of intervention') }} · {{ $provinceCount }} {{ $t('provinces couvertes', 'provinces covered') }}</p>
             <div id="zt" class="mt-8 flex gap-2" role="tablist" aria-label="{{ $t('Provinces','Provinces') }}">
                 @foreach ($zones as $province => $entries)
                     <button type="button" data-zt="{{ $province }}" role="tab" aria-selected="{{ $loop->first ? 'true' : 'false' }}" class="rounded-full px-5 py-2.5 text-sm font-semibold transition {{ $loop->first ? 'bg-ochre text-deep' : 'border border-white/30 hover:bg-white/10' }}">{{ $provinceLabels[$province] ?? $province }}</button>

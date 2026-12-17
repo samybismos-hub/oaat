@@ -15,11 +15,11 @@
 
 {{-- ─── SEO : titre & description dynamiques ─────────────────── --}}
 @section('meta_title')
-    {{ $pageOrganisation?->seoTitle($locale) ?: "OAAT — Organisation Africaine pour l'Aménagement des Territoires" }}
+    {{ $pageOrganisation?->seoTitle($locale) }}
 @endsection
 
 @section('meta_description')
-    {{ $pageOrganisation?->seoDescription($locale) ?: "Présentation de l'OAAT : histoire, mission, vision, fondateur, reconnaissance officielle et zones d'intervention." }}
+    {{ $pageOrganisation?->seoDescription($locale) }}
 @endsection
 
 @section('content')

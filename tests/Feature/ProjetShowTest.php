@@ -4,9 +4,10 @@ namespace Tests\Feature;
 
 use App\Models\Domain;
 use App\Models\Project;
+use App\Models\TeamMember;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
-use Illuminate\Foundation\Testing\RefreshDatabase;
 
 /**
  * Page publique « Fiche projet » (ProjetController@show) — pages.projets-show.
@@ -65,6 +66,29 @@ class ProjetShowTest extends TestCase
         $response->assertSee('450 000 000 €');                 // budget (fiche)
         $response->assertSee('5 ans');                         // durée 2025→2029
         $response->assertSee('Objectif de démonstration.');    // aperçu
+    }
+
+    public function test_l_interlocuteur_vient_du_fondateur_en_base_et_jamais_du_code(): void
+    {
+        $domaine = $this->makeDomain();
+        $projet = $this->makeProject($domaine);
+
+        // Aucun membre fondateur en base : ni nom ni e-mail inventés.
+        $this->get("/fr/projets/{$projet->slug}")
+            ->assertOk()
+            ->assertDontSee('Roger Manema Cirhahingirwa')
+            ->assertDontSee('contact@oaat.cd');
+
+        TeamMember::create([
+            'name' => 'Membre Fondateur Test',
+            'role' => ['fr' => 'Représentant national', 'en' => 'National Representative'],
+            'is_founder' => true,
+        ]);
+
+        $this->get("/fr/projets/{$projet->slug}")
+            ->assertOk()
+            ->assertSee('Membre Fondateur Test')
+            ->assertSee('Interlocuteur');
     }
 
     public function test_la_fiche_projet_est_bilingue(): void
@@ -176,7 +200,7 @@ class ProjetShowTest extends TestCase
                 'slug' => "chantier-{$annee}",
                 'status' => 'ongoing',
                 'start_date' => "{$annee}-01-01",
-                'end_date' => "2029-12-31",
+                'end_date' => '2029-12-31',
             ]);
         }
 

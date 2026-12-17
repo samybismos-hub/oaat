@@ -14,6 +14,7 @@
                                            au statut de la fiche, sans doublon avec
                                            $experiences (exclusions cumulées)
         $settings    (Setting|null)
+        $founder     (TeamMember|null)   — membre marqué fondateur (bloc interlocuteur)
         $locale      (string)           — 'fr' | 'en'
 
     Sections de la page (ancres de la sous-navigation #sn) :
@@ -94,7 +95,9 @@
     // ─────────────────────────────────────────────────────────────────────
     //  3. E-mails automatiques (« Demander un document », « Soutenir »)
     // ─────────────────────────────────────────────────────────────────────
-    $email = $settings?->email ?? 'contact@oaat.cd';
+    // Aucun nom ni adresse figés dans la vue : l'interlocuteur est le membre
+    // marqué fondateur (TeamMember::is_founder), l'adresse vient des réglages.
+    $email = (string) ($settings?->email ?? '');
 
     // ─────────────────────────────────────────────────────────────────────
     //  4. Sélecteurs de sections (affichées seulement si un contenu existe)
@@ -596,11 +599,19 @@
             </a>
           </div>
         </div>
+        @php
+            $founderName = (string) ($founder?->name ?? '');
+            $founderRole = (string) ($founder?->getTranslation('role', $locale) ?? '');
+        @endphp
+        @if ($founderName !== '')
         <p data-r class="mt-10 border-t border-white/15 pt-6 text-sm text-white/70">
-          {{ $t('Interlocuteur : Ir Roger Manema Cirhahingirwa, Représentant national — ', 'Contact: Ir Roger Manema Cirhahingirwa, National Representative — ') }}
-          <a class="font-semibold text-ochre underline-offset-4 hover:underline"
-             href="{{ route('contact', ['locale' => $locale, 'objet' => 'i']) }}">{{ $email }}</a>
+          {{ $t('Interlocuteur', 'Contact') }} : {{ $founderName }}@if ($founderRole !== '')<span> — {{ $founderRole }}</span>@endif
+          @if ($email !== '')
+            — <a class="font-semibold text-ochre underline-offset-4 hover:underline"
+               href="{{ route('contact', ['locale' => $locale, 'objet' => 'i']) }}">{{ $email }}</a>
+          @endif
         </p>
+        @endif
       </div>
     </section>
 

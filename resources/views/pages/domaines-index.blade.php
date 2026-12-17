@@ -14,15 +14,11 @@
 
 {{-- ─── SEO : titre & description dynamiques ─────────────────── --}}
 @section('meta_title')
-    {{ $pageDomaines?->seoTitle($locale) ?: $t('Domaines d’intervention — OAAT', 'Areas of intervention — OAAT') }}
+    {{ $pageDomaines?->seoTitle($locale) }}
 @endsection
 
 @section('meta_description')
-    {{ $pageDomaines?->seoDescription($locale) ?: $t(
-    "Les neuf domaines d'intervention de l'OAAT : santé, sécurité alimentaire, logistique, éducation, eau et assainissement, genre, protection, environnement et formation aux métiers.",
-    'The nine areas of intervention of OAAT: health, food security, logistics, education, water and sanitation, gender, protection, environment and vocational training.',
-    )
-}}
+    {{ $pageDomaines?->seoDescription($locale) }}
 @endsection
 
 @push('head')

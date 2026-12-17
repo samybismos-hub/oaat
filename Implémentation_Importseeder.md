@@ -228,4 +228,35 @@ Pas de migration de données (consigne respectée : la garantie d'unicité vient
 
 ---
 
-**Deux points sur lesquels je veux votre accord explicite avant de coder** (les autres décisions D1–D8 sont prises et justifiées) : **D4** (inclure les actualités, exclure documents/albums) et **D5** (JSON commités dans Git). Dites-moi « OK » ou corrigez, puis **basculez en Act mode** : j'implémenterai dans l'ordre 1.1 → 1.4 (tests verts) → 1.5/1.6 → 2 → 3 → 4 → 5 → 6, avec un point de contrôle test après chaque palier.
+
+---
+
+## 8. État implémenté — lot « pages » (décision A)
+
+Livré et couvert par tests (le reste des entités — settings, team, partenaires,
+domaines, projets, actualités — reste à faire selon les §1-5 ci-dessus) :
+
+| Élément | État |
+|---|---|
+| `App\Support\Pages\SystemPages` allégé (265 → 169 lignes) : clés de structure seules, `organisation` sans `body` ni blocs éditoriaux | ✅ |
+| `database/data/client/pages.json` généré par `oaat:export-client` (contenu réel sorti du code) | ✅ |
+| `App\Support\Import\ClientContentImporter` : validation intégrale avant écriture, puis transaction ; remplissage seul-si-vide par champ et par langue | ✅ |
+| `ClientContentException` (fichier + page + champ + action à mener) | ✅ |
+| `ImportManifest` : `storage/app/imports/client-content.json`, empreinte SHA-256, `config('oaat.import_manifest')` en test | ✅ |
+| `oaat:import-client {--dry-run} {--force} {--path=}` | ✅ |
+| `oaat:export-client {--path=} {--pages}` (écriture atomique) | ✅ |
+| `ImportClientSeeder` (jamais branché sur `DatabaseSeeder`) ; `PageSeeder` = squelette puis import | ✅ |
+| Replis éditoriaux supprimés : organisation, hero, meta des 6 pages, sous-titre des zones calculé, interlocuteur de fiche projet, citation et nom du fondateur, e-mail en dur | ✅ |
+| `oaat:pages check` signale le contenu non importé **sans échouer** | ✅ |
+| Tests : `PageContentImportTest` (7), `ClientContentRoundTripTest` (2), `SystemPageProvisionTest` (13), `OrganisationPageTest` (11), `ProjetShowTest` (+1), `NoEditorialFallbackTest` (3) | ✅ |
+
+Lots suivants (mêmes principes, sections à ajouter dans
+`ClientContentImporter`) : settings, team, partners, domains, projects (+pivot),
+actualities. `documents` et `albums/photos` restent hors import (binaires).
+
+Dette documentée : les deux textes institutionnels de la section « Mission /
+Organisation » de l'accueil (`partials/_about.blade.php`, titre et paragraphe)
+vivent encore dans la vue. Ce ne sont pas des replis (ils s'affichent toujours),
+mais du contenu éditorial : à déplacer vers `pages.json` lors du lot « accueil ».
+
+**Prochains lots** : sections settings, team, partners, domains, projects (+pivot) et actualities du JSON d'import, puis arbitrage **D12** (liens de partage `mailto:` hérités de la maquette) et publication de `config/backup.php`. Chaque lot suit le même contrat : validation intégrale avant écriture, remplissage seul-si-vide, tests de non-écrasement et d'idempotence.

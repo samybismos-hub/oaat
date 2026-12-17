@@ -6,8 +6,8 @@
         pages Projets, Galerie et Actualités ;
       · « Un document est introuvable ? » (l.446-457) — appel à l'action #aide.
     Les chiffres de la carte Projets sont comptés en SQL par le contrôleur
-    (PATTERNS §2, §9) ; l'adresse de l'appel à l'action vient des réglages du
-    site (Setting::email), avec repli sur la maquette.
+    (PATTERNS §2, §9) ; l'appel à l'action pointe vers la page Contact : aucune
+    adresse e-mail n'est figée dans la vue (§5).
 
     Variables :
         $compteursProjets  array{total:int, realises:int, a_financer:int}
@@ -15,9 +15,6 @@
         $locale            (string)
         $t                 (helper)
 --}}
-@php
-    $mailto = $settings?->email ?: 'oaatrdc2000@gmail.com';
-@endphp
 
 {{-- ═══════ AUTRES RESSOURCES ═══════════════════════════════════════════════ --}}
 <section class="border-t border-line bg-mist py-16">

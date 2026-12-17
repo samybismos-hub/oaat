@@ -27,12 +27,11 @@
 @extends('layouts.app')
 
 @section('meta_title')
-    {{ $page?->seoTitle($locale) ?: $t('Actualités — OAAT', 'News — OAAT') }}
+    {{ $page?->seoTitle($locale) }}
 @endsection
 
 @section('meta_description')
-    {{ $page?->seoDescription($locale) ?: $t("Réalisations, partenariats et événements : l'action de l'OAAT à l'Est de la RD Congo, de 1995 à aujourd'hui.",
-          'Achievements, partnerships and events: OAAT\'s work in eastern DR Congo, from 1995 to today.') }}
+    {{ $page?->seoDescription($locale) }}
 @endsection
 
 @section('content')

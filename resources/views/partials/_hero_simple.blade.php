@@ -43,7 +43,7 @@
     <div class="relative z-10 mx-auto max-w-7xl px-5 py-16 lg:px-8 lg:py-24">
 
         <h1 class="mt-6 font-serif text-5xl font-semibold leading-tight md:text-6xl" data-r>
-            @if($heroTitle !== ''){{ $heroTitle }}@else{{ "Bienvenue à l'OAAT" }}@endif
+            @if($heroTitle !== ''){{ $heroTitle }}@endif
         </h1>
         @if($heroIntro !== '')
             <p class="mt-5 max-w-2xl text-lg text-white/75" data-r>{{ $heroIntro }}</p>
