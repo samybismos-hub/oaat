@@ -14,8 +14,10 @@
 @php
     $heroBg = (string) ($page?->getMedia('hero')->first()?->getUrl('banner') ?? '');
     $heroTitle = trim((string) ($page?->getTranslation('title', $locale) ?? ''));
-    $heroIntro = \Illuminate\Support\Str::limit(trim(strip_tags((string) ($page?->getTranslation('body', $locale) ?? ''))), 220);
-    //$heroIntro = trim(strip_tags((string) ($page?->getTranslation('body', $locale) ?? '')));
+    // Sous-titre du bandeau = premier paragraphe du contenu riche
+    // (Page::introText) : une page éditoriale commence désormais par un titre
+    // <h2>, qui n'a pas sa place dans le hero.
+    $heroIntro = $page ? \Illuminate\Support\Str::limit($page->introText($locale), 220) : '';
 
 @endphp
 <section id="top" class="relative overflow-hidden bg-gradient-to-br from-deep via-deep to-[#123d6e] text-white">

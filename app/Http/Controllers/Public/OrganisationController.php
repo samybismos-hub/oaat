@@ -7,6 +7,7 @@ use App\Models\Page;
 use App\Models\Project;
 use App\Models\Setting;
 use App\Models\TeamMember;
+use Illuminate\Support\Carbon;
 
 /**
  * OrganisationController — Page "Notre organisation".
@@ -43,7 +44,7 @@ class OrganisationController
         // ─── 6. Nombre de domaines d'intervention ────────────────
         $domainCount = Domain::query()->count();
 
-       // ─── 7. Timeline, reconnaissances et zones depuis les colonnes JSON ─
+        // ─── 7. Timeline, reconnaissances et zones depuis les colonnes JSON ─
         $timeline = [];
         foreach ((array) $pageOrganisation->timelineFor($locale) as $item) {
             $timeline[] = [$item['year'] ?? '', $item['title'] ?? '', $item['description'] ?? ''];
@@ -56,23 +57,45 @@ class OrganisationController
 
         $zones = [];
         foreach ((array) $pageOrganisation->zonesFor($locale) as $item) {
-            $province = $item['province'] ?? (string) $item['province'] ?? '';
+            $province = trim((string) ($item['province'] ?? ''));
+
+            // Une zone sans province ne peut pas être rattachée à un onglet :
+            // on l'ignore plutôt que de créer un groupe au libellé vide.
+            if ($province === '') {
+                continue;
+            }
+
             $zones[$province][] = [$item['name'] ?? '', $item['description'] ?? ''];
         }
 
+        // ─── 8. Textes éditoriaux de la page (colonnes CMS) ─────
+        // Aucun repli textuel dans la vue : si la colonne est vide, la section
+        // correspondante n'est pas rendue du tout.
+        $presentation = $pageOrganisation->bodyFor($locale);
+        $vision = $pageOrganisation->visionFor($locale);
+        $mission = $pageOrganisation->missionFor($locale);
 
-        // ─── 8. Rendu de la vue ─────────────────────────────────
+        // ─── 9. Date de création (source unique : config/oaat.php) ──
+        $foundedLabel = Carbon::parse(config('oaat.founded_at'))
+            ->locale($locale)
+            ->translatedFormat('j F Y');
+
+        // ─── 10. Rendu de la vue ────────────────────────────────
         return view('pages.organisation', [
             'pageOrganisation' => $pageOrganisation,
-            'settings'         => $settings,
-            'founder'          => $founder,
-            'yearsOfActivity'  => $yearsOfActivity,
-            'totalProjects'    => $totalProjects,
-            'domainCount'      => $domainCount,
-            'timeline'         => $timeline,
-            'recognitions'     => $recognitions,
-            'zones'            => $zones,
-            'locale'           => $locale,
+            'settings' => $settings,
+            'founder' => $founder,
+            'yearsOfActivity' => $yearsOfActivity,
+            'totalProjects' => $totalProjects,
+            'domainCount' => $domainCount,
+            'timeline' => $timeline,
+            'recognitions' => $recognitions,
+            'zones' => $zones,
+            'presentation' => $presentation,
+            'vision' => $vision,
+            'mission' => $mission,
+            'foundedLabel' => $foundedLabel,
+            'locale' => $locale,
         ]);
     }
 }

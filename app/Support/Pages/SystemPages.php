@@ -46,21 +46,25 @@ final class SystemPages
                     'fr' => "L'Organisation",
                     'en' => 'The Organisation',
                 ],
+                // La présentation de la page est un contenu riche : un titre,
+                // deux paragraphes et une liste, rendus dans la vue avec les
+                // variantes Tailwind [&>h2]:… [&>p]:… [&>ul]:… (aucun balisage
+                // dans le Blade). Le premier paragraphe sert aussi de sous-titre
+                // au hero (_hero_simple via Page::introText) et d'encadré
+                // « À propos » des fiches d'actualité.
                 'body' => [
-                    'fr' => '<p>L\'Organisation Africaine pour l\'Aménagement des Territoires (OAAT) est une organisation sans but lucratif qui intervient à l\'Est de la RD Congo depuis 1995. Elle œuvre pour la résilience des communautés, la stabilité socio-économique et culturelle ainsi que la paix durable dans la région des Grands Lacs.</p>
-            <h2>Mission</h2>
-            <p>Apporter notre savoir-faire aux personnes, ONG et entreprises de notre rayon d\'action pour promouvoir le développement socio-économique et technique.</p>
-            <h2>Objectif</h2>
-            <p>Renouer le lien entre le développement technologique et les besoins exprimés par les populations les plus défavorisées en RD Congo.</p>
-            <h2>Zones d\'intervention</h2>
-            <p>Treize zones réparties entre le Sud-Kivu et le Nord-Kivu.</p>',
-                    'en' => '<p>The African Organisation for Land Planning (OAAT) is a non-profit organisation working in eastern DR Congo since 1995. It works for community resilience, socio-economic and cultural stability, and lasting peace in the Great Lakes region.</p>
-            <h2>Mission</h2>
-            <p>Bring our know-how to people, NGOs and businesses in our area of action to promote socio-economic and technical development.</p>
-            <h2>Objective</h2>
-            <p>Reconnect technological development with the needs expressed by the most disadvantaged people in DR Congo.</p>
-            <h2>Areas of intervention</h2>
-            <p>Thirteen areas spread across South Kivu and North Kivu.</p>',
+                    'fr' => <<<'HTML'
+<h2>Une organisation née du besoin de reconstruire</h2>
+<p>L'OAAT est une organisation sans but lucratif qui intervient à l'Est de la RD Congo depuis 1995. Après une dizaine d'années de conflits armés, la région a sombré dans l'instabilité socio-économique et culturelle, avec de lourdes conséquences pour les communautés et leurs infrastructures.</p>
+<p>Un groupe d'acteurs soucieux de l'avenir de la région y mène des réflexions avec la société civile du Sud-Kivu et les membres des clusters. Leur question : quelle approche pour un processus de paix inclusif, qui améliore les infrastructures et facilite la mobilité des personnes et de leurs biens ?</p>
+<ul><li>Impulser la résilience dans les communautés bénéficiaires, pour qu'elles s'approprient les résultats et les capitalisent en développement durable.</li><li>Bâtir avec les communautés des stratégies de stabilité socio-économique et culturelle et de paix durable dans la région des Grands Lacs.</li></ul>
+HTML,
+                    'en' => <<<'HTML'
+<h2>An organisation born from the need to rebuild</h2>
+<p>OAAT is a non-profit organisation working in eastern DR Congo since 1995. After about ten years of armed conflict, the region sank into socio-economic and cultural instability, with severe consequences for communities and their infrastructure.</p>
+<p>A group of committed actors reflects with South Kivu civil society and cluster members. Their question: what approach can deliver an inclusive peace process that improves infrastructure and eases the movement of people and goods?</p>
+<ul><li>Foster resilience in beneficiary communities so they own the results and turn them into lasting development.</li><li>Build with communities strategies for socio-economic and cultural stability and lasting peace in the Great Lakes region.</li></ul>
+HTML,
                 ],
                 'timeline' => [
                     'fr' => [
@@ -127,6 +131,17 @@ final class SystemPages
                         ['province' => 'Nord-Kivu', 'name' => 'Walikale', 'description' => 'Walikale centre'],
                         ['province' => 'Nord-Kivu', 'name' => 'Lubero', 'description' => 'Beni and Butembo'],
                     ],
+                ],
+                // Cartes « Vision » et « Mission » : contenu riche, sans titre
+                // dans la valeur (les libellés des cartes restent des éléments
+                // d'interface dans la vue).
+                'vision' => [
+                    'fr' => '<p>Renouer le lien entre le développement technologique et les besoins exprimés par les populations les plus défavorisées de la RD Congo, par l\'aménagement des territoires urbains et ruraux et la réalisation de projets sociaux.</p>',
+                    'en' => '<p>Reconnect technological development with the needs expressed by the most disadvantaged people in DR Congo, through urban and rural land planning and social projects.</p>',
+                ],
+                'mission' => [
+                    'fr' => '<p>Apporter notre savoir-faire aux personnes, ONG et entreprises de notre rayon d\'action pour promouvoir le développement socio-économique et technique : agriculture, santé, éducation, eau, hygiène et assainissement, protection, genre, environnement et réinsertion des personnes vulnérables, déplacées, retournées ou handicapées.</p>',
+                    'en' => '<p>Bring our know-how to people, NGOs and businesses in our area of action to promote socio-economic and technical development: agriculture, health, education, water, sanitation and hygiene, protection, gender, environment and the reintegration of vulnerable, displaced, returning or disabled people.</p>',
                 ],
             ],
 

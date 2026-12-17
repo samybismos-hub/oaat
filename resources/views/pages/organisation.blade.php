@@ -5,7 +5,7 @@
     Variables disponibles (depuis OrganisationController) :
         $pageOrganisation, $settings, $founder, $yearsOfActivity,
         $totalProjects, $domainCount, $timeline, $recognitions,
-        $zones, $locale
+        $zones, $presentation, $vision, $mission, $foundedLabel, $locale
 --}}
 @php
     $locale ??= 'fr';
@@ -37,15 +37,15 @@
 
     {{-- ═══════ Organisation (partial complet 8 sections) ═══════ --}}
     @include('partials._organisation', [
-        'pageOrganisation' => $pageOrganisation,
         'settings'         => $settings,
         'founder'          => $founder,
-        'yearsOfActivity'  => $yearsOfActivity,
-        'totalProjects'    => $totalProjects,
-        'domainCount'      => $domainCount,
         'timeline'         => $timeline,
         'recognitions'     => $recognitions,
         'zones'            => $zones,
+        'presentation'     => $presentation,
+        'vision'           => $vision,
+        'mission'          => $mission,
+        'foundedLabel'     => $foundedLabel,
         'locale'           => $locale,
     ])
 

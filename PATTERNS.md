@@ -144,6 +144,24 @@ quand la clé de la langue est vide :
 $value = $model->getTranslation('name', $locale) ?: $model->getTranslation('name', 'fr') ?: '';
 ```
 
+### Aucun texte éditorial de repli dans les vues
+
+Une vue ne contient **jamais** le contenu éditorial de secours : si la donnée
+est absente, on n'affiche **rien** (chaîne vide, `@if (filled(...))`) ou la
+section disparaît avec son entrée de sous-navigation. Les seuls textes écrits
+dans un Blade sont les libellés d'interface (titres de section, « Lire la
+suite », etc.), passés par `$t()`.
+
+```blade
+@if ($has['mission'])          {{-- section ET lien de sous-nav, même condition --}}
+    …
+@endif
+```
+
+Ce qui est éditorial vit en base (Filament) ; ce qui est figé par le design vit
+dans `config/oaat.php` (§12). Les deux sont lus par le contrôleur, jamais
+recopiés dans la vue « au cas où ».
+
 ---
 
 ## 6. Modèles — conventions
@@ -393,7 +411,11 @@ Conventions posées par cette page (à réutiliser) :
   écouteur `deleting` dans `booted()`). **Dette connue : `projets` manque dans
   cette liste**, alors que le seeder et l'amorçage créent bien cette page.
 - `seoTitle(string $locale)`, `seoDescription(string $locale)` — replis sur
-  `title` / extrait du `body` (HTML strippé, limité à 155).
+  `title` / **premier paragraphe** du `body` (via `introText()`, 155 caractères).
+  Une page riche commence par un `<h2>` : partir du corps entier produirait une
+  description qui commence par un titre.
+- `introText(string $locale)` — premier `<p>` du `body`, sans balises. Sert de
+  sous-titre au hero (`_hero_simple`) et d'encadré « À propos » des actualités.
 - Helpers par bloc éditorial (`timelineFor`, `recognitionsFor`, `zonesFor`,
   `competencesFor`) : **repli FR** + retour d'un tableau typé :
 
@@ -406,8 +428,21 @@ return array_values(array_filter(is_array($values) ? $values : [],
     fn ($item) => is_array($item)));
 ```
 
+- Helpers de texte riche (`bodyFor`, `visionFor`, `missionFor`) : même repli FR
+  via `htmlFor()`, mais retour d'une **chaîne HTML** rendue avec `{!! !!}`.
 - Colonnes éditoriales : `title`, `body`, `meta_title`, `meta_description`,
-  `timeline`, `recognitions`, `zones`, `competences` (Repeaters Filament).
+  `timeline`, `recognitions`, `zones`, `vision`, `mission`, `competences`
+  (Repeaters / RichEditor Filament).
+- **Présentation d'une page riche** : le HTML du `body` est injecté dans un
+  conteneur qui porte les styles de la maquette en variantes Tailwind, sans
+  balisage dans le Blade (même technique que `pages/actualites-show.blade.php`) :
+
+```blade
+<div class="[&>h2]:font-serif [&>h2]:text-4xl [&>p]:mt-6 [&>p]:text-lg [&>ul]:mt-8">
+    {!! $presentation !!}
+</div>
+```
+
 - Les contrôleurs récupèrent la page par slug :
   `Page::query()->where('slug', 'domaines')->first()`.
 - Ces pages sont amorcées par le provisioner (§20) : leur existence est un

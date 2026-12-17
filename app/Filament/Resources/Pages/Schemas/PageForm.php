@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Pages\Schemas;
 
 use App\Models\Page;
+use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\RichEditor;
 use Filament\Forms\Components\SpatieMediaLibraryFileUpload;
 use Filament\Forms\Components\Textarea;
@@ -11,8 +12,6 @@ use Filament\Schemas\Components\Section;
 use Filament\Schemas\Components\Tabs;
 use Filament\Schemas\Components\Tabs\Tab;
 use Filament\Schemas\Schema;
-use Filament\Forms\Components\Repeater;
-
 
 class PageForm
 {
@@ -201,6 +200,31 @@ class PageForm
                                             ])
                                             ->defaultItems(0)
                                             ->addActionLabel('Add an area'),
+                                    ]),
+                            ])
+                            ->columnSpanFull(),
+
+                        // ─── Cartes Vision et Mission ───────────────────────────
+                        // Contenu riche : même éditeur que le corps de la page.
+                        // Un champ vide n'affiche pas la carte correspondante.
+                        Tabs::make('Vision et mission')
+                            ->tabs([
+                                Tab::make('Français')
+                                    ->icon('heroicon-m-language')
+                                    ->schema([
+                                        RichEditor::make('vision.fr')
+                                            ->label('Carte « Vision » (FR)'),
+                                        RichEditor::make('mission.fr')
+                                            ->label('Carte « Mission » (FR)'),
+                                    ]),
+
+                                Tab::make('English')
+                                    ->icon('heroicon-m-globe-alt')
+                                    ->schema([
+                                        RichEditor::make('vision.en')
+                                            ->label('Vision card (EN)'),
+                                        RichEditor::make('mission.en')
+                                            ->label('Mission card (EN)'),
                                     ]),
                             ])
                             ->columnSpanFull(),

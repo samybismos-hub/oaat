@@ -11,8 +11,8 @@ use Spatie\MediaLibrary\MediaCollections\Models\Media;
 use Spatie\Translatable\Attributes\Translatable;
 use Spatie\Translatable\HasTranslations;
 
-#[Fillable(['slug', 'title', 'body', 'meta_title', 'meta_description', 'timeline', 'recognitions', 'zones', 'competences'])]
-#[Translatable('title', 'body', 'meta_title', 'meta_description', 'timeline', 'recognitions', 'zones', 'competences')]
+#[Fillable(['slug', 'title', 'body', 'meta_title', 'meta_description', 'timeline', 'recognitions', 'zones', 'vision', 'mission', 'competences'])]
+#[Translatable('title', 'body', 'meta_title', 'meta_description', 'timeline', 'recognitions', 'zones', 'vision', 'mission', 'competences')]
 class Page extends Model implements HasMedia
 {
     use HasTranslations, InteractsWithMedia;
@@ -24,7 +24,7 @@ class Page extends Model implements HasMedia
      *
      * @var list<string>
      */
-    public const SYSTEM_SLUGS = ['accueil', 'organisation','projets', 'domaines', 'partenaires', 'actualites', 'documents'];
+    public const SYSTEM_SLUGS = ['accueil', 'organisation', 'projets', 'domaines', 'partenaires', 'actualites', 'documents'];
 
     public function getRouteKeyName(): string
     {
@@ -95,11 +95,11 @@ class Page extends Model implements HasMedia
             return $metaDescription;
         }
 
-        $body = $this->getTranslations('body')[$locale] ?? '';
-
-        return Str::limit(trim(strip_tags(is_string($body) ? $body : '')), 155);
+        // Le corps d'une page riche commence souvent par un titre (<h2>) : on
+        // part du premier paragraphe, comme introText(), pour une description
+        // lisible par les moteurs de recherche.
+        return Str::limit($this->introText($locale), 155);
     }
-
 
     /**
      * Texte d'introduction de la page : son premier paragraphe, sans balises.
@@ -121,15 +121,13 @@ class Page extends Model implements HasMedia
         return trim(html_entity_decode(strip_tags($body), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
     }
 
-
-
-
     public function timelineFor(string $locale): array
     {
         $values = $this->getTranslation('timeline', $locale) ?? [];
         if ($values === [] || ! is_array($values)) {
             $values = $this->getTranslation('timeline', 'fr') ?? [];
         }
+
         return is_array($values) ? $values : [];
     }
 
@@ -139,6 +137,7 @@ class Page extends Model implements HasMedia
         if ($values === [] || ! is_array($values)) {
             $values = $this->getTranslation('recognitions', 'fr') ?? [];
         }
+
         return is_array($values) ? $values : [];
     }
 
@@ -148,7 +147,49 @@ class Page extends Model implements HasMedia
         if ($values === [] || ! is_array($values)) {
             $values = $this->getTranslation('zones', 'fr') ?? [];
         }
+
         return is_array($values) ? $values : [];
+    }
+
+    /**
+     * Texte HTML traduit d'un champ éditorial de la page, avec repli sur le
+     * français (PATTERNS §5). Une valeur absente renvoie une chaîne vide :
+     * la vue n'affiche alors rien, jamais un texte codé en dur.
+     */
+    private function htmlFor(string $field, string $locale): string
+    {
+        $value = $this->getTranslation($field, $locale);
+
+        if (! is_string($value) || trim($value) === '') {
+            $value = $this->getTranslation($field, 'fr');
+        }
+
+        return is_string($value) ? $value : '';
+    }
+
+    /**
+     * Présentation de la page : contenu de la colonne `body`, édité avec
+     * l'éditeur riche (titres, paragraphes, listes).
+     */
+    public function bodyFor(string $locale): string
+    {
+        return $this->htmlFor('body', $locale);
+    }
+
+    /**
+     * Carte « Vision » de la page Organisation.
+     */
+    public function visionFor(string $locale): string
+    {
+        return $this->htmlFor('vision', $locale);
+    }
+
+    /**
+     * Carte « Mission » de la page Organisation.
+     */
+    public function missionFor(string $locale): string
+    {
+        return $this->htmlFor('mission', $locale);
     }
 
     /**
@@ -163,7 +204,7 @@ class Page extends Model implements HasMedia
         if ($values === [] || ! is_array($values)) {
             $values = $this->getTranslation('competences', 'fr') ?? [];
         }
+
         return array_values(array_filter(is_array($values) ? $values : [], fn ($item) => is_array($item)));
     }
-
 }
