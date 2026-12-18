@@ -1,0 +1,45 @@
+[
+    {
+        "_readme": "Fixture de test : contenu volontairement distinct du contenu client réel. Ne jamais copier ici database/data/client/domains.json."
+    },
+    {
+        "slug": "domaine-de-test",
+        "name": {
+            "fr": "Domaine de test",
+            "en": "Test domain"
+        },
+        "intro": {
+            "fr": "Accroche de test importée."
+        },
+        "objectives": {
+            "fr": "Objectif de test importé."
+        },
+        "activities": {
+            "fr": "Activité de test importée."
+        },
+        "interventions": {
+            "fr": [
+                "Intervention de test importée"
+            ],
+            "en": [
+                "Imported test intervention"
+            ]
+        },
+        "formations": {
+            "fr": [
+                "Formation de test importée"
+            ]
+        },
+        "body": {
+            "fr": "<p>Corps de domaine de test importé.</p>"
+        },
+        "meta_title": {
+            "fr": "Domaine de test — Domaines d’intervention"
+        },
+        "meta_description": {
+            "fr": "Description SEO de test importée."
+        },
+        "icon": "leaf",
+        "position": 1
+    }
+]

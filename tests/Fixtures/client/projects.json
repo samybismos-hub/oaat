@@ -1,0 +1,55 @@
+[
+    {
+        "_readme": "Fixture de test : contenu volontairement distinct du contenu client réel. Ne jamais copier ici database/data/client/projects.json."
+    },
+    {
+        "slug": "projet-de-test",
+        "domain": "domaine-de-test",
+        "status": "ongoing",
+        "title": {
+            "fr": "Projet de test importé",
+            "en": "Imported test project"
+        },
+        "country": "RD Congo",
+        "city": "Bukavu",
+        "start_date": "2024-01-01",
+        "end_date": "2024-12-31",
+        "objectives": {
+            "fr": "Objectif de test importé.",
+            "en": "Imported test objective."
+        },
+        "beneficiaries": {
+            "fr": "100 personnes de test"
+        },
+        "results": {
+            "fr": "Résultat de test importé."
+        },
+        "contexte": {
+            "fr": "Contexte de test importé."
+        },
+        "objectif_general": {
+            "fr": "Objectif général de test importé."
+        },
+        "composantes": [
+            {
+                "nom_fr": "Composante de test",
+                "nom_en": "Test component",
+                "prevoit_fr": "Ce que prévoit le test",
+                "resultat_fr": "Résultat attendu du test"
+            }
+        ],
+        "credit_photo": {
+            "fr": "Crédit photo de test"
+        },
+        "budget_amount": 1000,
+        "budget_currency": "USD",
+        "beneficiaries_count": 100,
+        "beneficiaries_unit": "personnes",
+        "is_featured": false,
+        "published_at": "2024-06-01 00:00:00",
+        "partners": {
+            "Partenaire de test": "implementer",
+            "Bailleur de test": null
+        }
+    }
+]

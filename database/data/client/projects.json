@@ -1,0 +1,1256 @@
+[
+    {
+        "_readme": "Contenu de référence à valider par le client. Import unique : ne remplit que les champs vides (jamais slug, title, meta_* des pages, jamais d'identifiant ni de clé étrangère)."
+    },
+    {
+        "slug": "ponts-kasandjala-i-et-ii",
+        "domain": "logistique",
+        "status": "completed",
+        "title": {
+            "en": "Construction of the KASANDJALA I and II bridges in Sebele",
+            "fr": "Construction des ponts KASANDJALA I et II à Sebele"
+        },
+        "country": "RD Congo",
+        "city": "Sebele, Fizi",
+        "start_date": "2007-01-01",
+        "end_date": "2007-05-01",
+        "objectives": {
+            "en": "Open up the area and facilitate the movement of people.",
+            "fr": "Désenclaver la zone et faciliter la circulation des populations."
+        },
+        "beneficiaries": {
+            "en": "15,800 people",
+            "fr": "15 800 personnes"
+        },
+        "results": {
+            "en": "Two bridges built and commissioned.",
+            "fr": "Deux ponts construits et mis en service."
+        },
+        "budget_amount": 104918,
+        "budget_currency": "USD",
+        "beneficiaries_count": 15800,
+        "beneficiaries_unit": "personnes",
+        "is_featured": true,
+        "published_at": "2007-05-01 00:00:00",
+        "partners": {
+            "PNUD": "funder"
+        }
+    },
+    {
+        "slug": "eau-potable-sebele-fizi",
+        "domain": "wash",
+        "status": "completed",
+        "title": {
+            "en": "Drinking water supply and hygiene promotion in Sebele (Fizi)",
+            "fr": "Approvisionnement en eau potable et promotion de l'hygiène à Sebele (Fizi)"
+        },
+        "country": "RD Congo",
+        "city": "Sebele, Fizi",
+        "start_date": "2008-01-01",
+        "end_date": "2008-11-01",
+        "objectives": {
+            "en": "Fight waterborne diseases and improve access to drinking water.",
+            "fr": "Lutter contre les maladies d'origine hydrique et améliorer l'accès à l'eau potable."
+        },
+        "beneficiaries": {
+            "en": "22,000 people",
+            "fr": "22 000 personnes"
+        },
+        "results": {
+            "en": "Water supply and hygiene promotion completed.",
+            "fr": "Approvisionnement en eau et promotion de l'hygiène réalisés."
+        },
+        "budget_amount": 124985,
+        "budget_currency": "USD",
+        "beneficiaries_count": 22000,
+        "beneficiaries_unit": "personnes",
+        "is_featured": false,
+        "published_at": "2008-11-01 00:00:00",
+        "partners": {
+            "Pooled Fund": "funder"
+        }
+    },
+    {
+        "slug": "forages-latrines-fizi",
+        "domain": "wash",
+        "status": "completed",
+        "title": {
+            "en": "Drilling of 8 wells and sanitation in Fizi",
+            "fr": "Forages de 8 puits et assainissement à Fizi"
+        },
+        "country": "RD Congo",
+        "city": "Fizi",
+        "start_date": "2009-01-01",
+        "end_date": "2009-07-01",
+        "objectives": {
+            "en": "Reduce waterborne diseases and fight cholera.",
+            "fr": "Réduire les maladies d'origine hydrique et lutter contre le choléra."
+        },
+        "beneficiaries": {
+            "en": "45,250 people",
+            "fr": "45 250 personnes"
+        },
+        "results": {
+            "en": "Eight wells drilled and sanitation works completed.",
+            "fr": "Huit puits forés et ouvrages d'assainissement réalisés."
+        },
+        "budget_amount": 110079,
+        "budget_currency": "USD",
+        "beneficiaries_count": 45250,
+        "beneficiaries_unit": "personnes",
+        "is_featured": false,
+        "published_at": "2009-07-01 00:00:00",
+        "partners": {
+            "PNUD": "funder"
+        }
+    },
+    {
+        "slug": "route-sebele-kazimia",
+        "domain": "logistique",
+        "status": "completed",
+        "title": {
+            "en": "Rehabilitation of the SEBELE – KAZIMIA road",
+            "fr": "Réhabilitation de la route SEBELE – KAZIMIA"
+        },
+        "country": "RD Congo",
+        "city": "Fizi",
+        "start_date": "2010-01-01",
+        "end_date": "2011-01-01",
+        "objectives": {
+            "en": "Reduce isolation and enable the repatriation of refugees from Tanzania.",
+            "fr": "Réduire le désenclavement et permettre le rapatriement des réfugiés de Tanzanie."
+        },
+        "beneficiaries": {
+            "en": "120 young people and 346 households",
+            "fr": "120 jeunes et 346 ménages"
+        },
+        "results": {
+            "en": "Road rehabilitated and usable by humanitarian NGOs.",
+            "fr": "Route réhabilitée et circulable par les ONG humanitaires."
+        },
+        "budget_amount": 180500,
+        "budget_currency": "USD",
+        "beneficiaries_count": 466,
+        "beneficiaries_unit": "bénéficiaires",
+        "is_featured": false,
+        "published_at": "2011-01-01 00:00:00",
+        "partners": {
+            "PNUD": "funder"
+        }
+    },
+    {
+        "slug": "latrines-familiales-sud-kivu",
+        "domain": "wash",
+        "status": "completed",
+        "title": {
+            "en": "Construction of 346 family latrines in South Kivu",
+            "fr": "Construction de 346 latrines familiales au Sud-Kivu"
+        },
+        "country": "RD Congo",
+        "city": "Sud-Kivu",
+        "start_date": "2013-01-01",
+        "end_date": "2013-07-01",
+        "objectives": {
+            "en": "Fight unsanitary conditions and waterborne diseases.",
+            "fr": "Lutter contre l'insalubrité et les maladies d'origine hydrique."
+        },
+        "beneficiaries": {
+            "en": "250 girls and boys",
+            "fr": "250 filles et garçons"
+        },
+        "results": {
+            "en": "346 family latrines built.",
+            "fr": "346 latrines familiales construites."
+        },
+        "budget_amount": 45550,
+        "budget_currency": "USD",
+        "beneficiaries_count": 250,
+        "beneficiaries_unit": "personnes",
+        "is_featured": false,
+        "published_at": "2013-07-01 00:00:00",
+        "partners": {
+            "BETING": "implementer"
+        }
+    },
+    {
+        "slug": "route-numbi-ziralo",
+        "domain": "logistique",
+        "status": "completed",
+        "title": {
+            "en": "Rehabilitation of the 38 km Numbi – Ziralo road (Kalehe)",
+            "fr": "Réhabilitation de la route de 38 km Numbi – Ziralo (Kalehe)"
+        },
+        "country": "RD Congo",
+        "city": "Kalehe",
+        "start_date": "2014-01-01",
+        "end_date": "2014-12-01",
+        "objectives": {
+            "en": "Facilitate humanitarian access to the Minova health zone.",
+            "fr": "Faciliter l'accès des humanitaires à la zone de santé de Minova."
+        },
+        "beneficiaries": {
+            "en": "850 pupils",
+            "fr": "850 élèves"
+        },
+        "results": {
+            "en": "38 km of road rehabilitated.",
+            "fr": "38 km de route réhabilités."
+        },
+        "budget_amount": 77850,
+        "budget_currency": "USD",
+        "beneficiaries_count": 850,
+        "beneficiaries_unit": "élèves",
+        "is_featured": false,
+        "published_at": "2014-12-01 00:00:00",
+        "partners": {
+            "BETING": "implementer"
+        }
+    },
+    {
+        "slug": "autonomisation-jeunes-goma",
+        "domain": "formation-professionnelle",
+        "status": "completed",
+        "title": {
+            "en": "Economic empowerment of young people in Goma",
+            "fr": "Autonomisation économique des jeunes à Goma"
+        },
+        "country": "RD Congo",
+        "city": "Goma",
+        "start_date": "2017-01-01",
+        "end_date": "2017-12-01",
+        "objectives": {
+            "en": "Train young people and support them towards self-employment.",
+            "fr": "Former les jeunes et les accompagner vers l'auto-emploi."
+        },
+        "beneficiaries": {
+            "en": "300 young people",
+            "fr": "300 jeunes"
+        },
+        "results": {
+            "en": "300 young people trained in entrepreneurship.",
+            "fr": "300 jeunes formés à l'entrepreneuriat."
+        },
+        "budget_amount": 48994,
+        "budget_currency": "USD",
+        "beneficiaries_count": 300,
+        "beneficiaries_unit": "jeunes",
+        "is_featured": false,
+        "published_at": "2017-12-01 00:00:00",
+        "partners": {
+            "UNICEF": "funder"
+        }
+    },
+    {
+        "slug": "pisciculture-tilapia-karhongo",
+        "domain": "securite-alimentaire",
+        "status": "completed",
+        "title": {
+            "en": "Tilapia fish production in fish ponds (Karhongo)",
+            "fr": "Production de poissons Tilapia en étangs piscicoles (Karhongo)"
+        },
+        "country": "RD Congo",
+        "city": "Karhongo, Walungu",
+        "start_date": "2023-01-01",
+        "end_date": "2023-12-01",
+        "objectives": {
+            "en": "Diversify income sources and improve household nutrition.",
+            "fr": "Diversifier les sources de revenus et améliorer l'alimentation des ménages."
+        },
+        "beneficiaries": {
+            "en": "560 fish sellers",
+            "fr": "560 vendeuses de poissons"
+        },
+        "results": {
+            "en": "Operational fish ponds and Tilapia production started.",
+            "fr": "Étangs piscicoles opérationnels et production de Tilapia lancée."
+        },
+        "budget_amount": 47983.1,
+        "budget_currency": "USD",
+        "beneficiaries_count": 560,
+        "beneficiaries_unit": "vendeuses de poissons",
+        "is_featured": true,
+        "published_at": "2023-12-01 00:00:00",
+        "partners": {
+            "FAO": "funder"
+        }
+    },
+    {
+        "slug": "ecole-karhale-kadutu",
+        "domain": "education",
+        "status": "ongoing",
+        "title": {
+            "en": "Construction of a primary and secondary school in Karhale (Kadutu)",
+            "fr": "Construction d'une école primaire et secondaire à Karhale (Kadutu)"
+        },
+        "country": "RD Congo",
+        "city": "Karhale, Kadutu",
+        "start_date": "2024-01-01",
+        "objectives": {
+            "en": "Provide an adequate school environment for children in Kadutu commune.",
+            "fr": "Offrir un cadre scolaire adéquat aux enfants de la commune de Kadutu."
+        },
+        "beneficiaries": {
+            "en": "2,500 pupils",
+            "fr": "2 500 élèves"
+        },
+        "results": {
+            "en": "Two-level school and community building under construction.",
+            "fr": "École à deux niveaux et bâtiment communautaire en cours de construction."
+        },
+        "budget_amount": 450000,
+        "budget_currency": "USD",
+        "beneficiaries_count": 2500,
+        "beneficiaries_unit": "élèves",
+        "is_featured": false,
+        "published_at": "2024-01-15 00:00:00",
+        "partners": {
+            "BETING": "funder"
+        }
+    },
+    {
+        "slug": "jeunes-filles-meres-sake",
+        "domain": "genre",
+        "status": "ongoing",
+        "title": {
+            "en": "Support and mentoring of young mothers in Sake (North Kivu)",
+            "fr": "Appui et encadrement des jeunes filles mères à Saké (Nord-Kivu)"
+        },
+        "country": "RD Congo",
+        "city": "Saké, Masisi",
+        "start_date": "2024-01-01",
+        "objectives": {
+            "en": "Support young mothers towards economic and social empowerment.",
+            "fr": "Accompagner les jeunes filles mères vers l'autonomisation économique et sociale."
+        },
+        "beneficiaries": {
+            "en": "200 girls",
+            "fr": "200 filles"
+        },
+        "results": {
+            "en": "Mentoring and support for young mothers in progress.",
+            "fr": "Encadrement et appui aux jeunes filles mères en cours."
+        },
+        "budget_amount": 80000,
+        "budget_currency": "USD",
+        "beneficiaries_count": 200,
+        "beneficiaries_unit": "filles",
+        "is_featured": false,
+        "published_at": "2024-01-20 00:00:00",
+        "partners": {
+            "BETING": "funder"
+        }
+    },
+    {
+        "slug": "amenagement-des-8-territoires",
+        "domain": "logistique",
+        "status": "awaiting_funding",
+        "title": {
+            "en": "Planning of eight territories",
+            "fr": "Aménagement des huit territoires"
+        },
+        "country": "RD Congo",
+        "city": "Sud-Kivu et Nord-Kivu",
+        "start_date": "2025-01-01",
+        "end_date": "2029-12-31",
+        "objectives": {
+            "en": "Relaunch of works: rehabilitation of agricultural access roads, construction of a hydro-electric and photovoltaic dam, micro hydro-electric power plants and vocational training centres in the eight territories.",
+            "fr": "Relance des travaux : réhabilitation des routes de desserte agricole, construction d'un barrage hydro-électrique et d'un barrage photovoltaïque, de micro-centrales hydro-électriques et de centres d'apprentissage de métiers dans les huit territoires."
+        },
+        "beneficiaries": {
+            "en": "6,349,200 inhabitants",
+            "fr": "6 349 200 habitants"
+        },
+        "results": {
+            "en": "Project awaiting funding.",
+            "fr": "Projet en attente de financement."
+        },
+        "contexte": {
+            "en": "After about ten years of armed conflict, the region sank into socio-economic and cultural instability, with severe consequences for communities and their infrastructure.\n\nThe question guiding OAAT's work is how to build an inclusive peace process that improves infrastructure and eases the movement of people and goods. This project answers it across eight territories, combining roads, renewable energy and vocational training.",
+            "fr": "Après une dizaine d'années de conflits armés, la région a sombré dans l'instabilité socio-économique et culturelle, avec de lourdes conséquences pour les communautés et leurs infrastructures.\n\nLa question qui guide l'action de l'OAAT est celle d'une approche pour un processus de paix inclusif, qui améliore les infrastructures et facilite la mobilité des personnes et de leurs biens. Ce projet y répond à l'échelle de huit territoires, en combinant routes, énergie renouvelable et formation aux métiers."
+        },
+        "objectif_general": {
+            "en": "General objective: ease the movement of people and goods and strengthen the resilience of communities in eight territories, through basic infrastructure, local renewable energy and trade-training centres.",
+            "fr": "Objectif général : faciliter la mobilité des personnes et de leurs biens et renforcer la résilience des communautés de huit territoires, par des infrastructures de base, une énergie renouvelable locale et des centres d’apprentissage de métiers."
+        },
+        "composantes": [
+            {
+                "nom_en": "Farm-access roads",
+                "nom_fr": "Routes de desserte agricole",
+                "prevoit_en": "Rehabilitation of farm-access roads in the eight territories.",
+                "prevoit_fr": "Réhabilitation des routes de desserte agricole dans les huit territoires.",
+                "resultat_en": "Easier movement of people and goods.",
+                "resultat_fr": "Des déplacements facilités pour les personnes et leurs biens."
+            },
+            {
+                "nom_en": "Hydroelectric dam and photovoltaic plant",
+                "nom_fr": "Barrage hydro-électrique et centrale photovoltaïque",
+                "prevoit_en": "Construction of a hydroelectric dam and a photovoltaic power plant.",
+                "prevoit_fr": "Construction d’un barrage hydro-électrique et d’une centrale photovoltaïque.",
+                "resultat_en": "Renewable energy generation serving the territories.",
+                "resultat_fr": "Une production d’énergie renouvelable au service des territoires."
+            },
+            {
+                "nom_en": "Micro hydropower plants",
+                "nom_fr": "Micro-centrales hydro-électriques",
+                "prevoit_en": "Construction of micro hydropower plants in the eight territories.",
+                "prevoit_fr": "Construction de micro-centrales hydro-électriques dans les huit territoires.",
+                "resultat_en": "Energy available close to communities.",
+                "resultat_fr": "Une énergie disponible au plus près des communautés."
+            },
+            {
+                "nom_en": "Trade-training centres",
+                "nom_fr": "Centres d’apprentissage de métiers",
+                "prevoit_en": "Construction of trade-training centres in the eight territories.",
+                "prevoit_fr": "Construction de centres d’apprentissage de métiers dans les huit territoires.",
+                "resultat_en": "Professional skills developed locally.",
+                "resultat_fr": "Des compétences professionnelles développées localement."
+            }
+        ],
+        "budget_amount": 450000000,
+        "budget_currency": "EUR",
+        "beneficiaries_count": 6349200,
+        "beneficiaries_unit": "habitants",
+        "is_featured": true,
+        "published_at": "2025-01-01 00:00:00",
+        "partners": {
+            "NAMA Facility": "funder",
+            "IPBS": "funder"
+        }
+    },
+    {
+        "slug": "cohabitation-femmes-burundaises",
+        "domain": "protection",
+        "status": "completed",
+        "title": {
+            "en": "Awareness raising with Burundian women for peaceful coexistence",
+            "fr": "Sensibilisation des femmes burundaises pour la cohabitation pacifique"
+        },
+        "country": "Burundi",
+        "city": "Bujumbura, Burundi",
+        "start_date": "1994-01-01",
+        "end_date": "1995-12-31",
+        "objectives": {
+            "en": "Raise awareness among Burundian women to foster coexistence between Tutsi and Hutu women.",
+            "fr": "Sensibiliser les femmes burundaises pour la cohabitation d'ensemble entre femmes tutsi et femmes hutu."
+        },
+        "beneficiaries": {
+            "en": "28,500 people",
+            "fr": "28 500 personnes"
+        },
+        "results": {
+            "en": "Awareness campaigns carried out in Burundi (USD 37,500 in 1994 and USD 55,000 in 1995).",
+            "fr": "Campagnes de sensibilisation menées au Burundi (37 500 $ en 1994 et 55 000 $ en 1995)."
+        },
+        "budget_amount": 92500,
+        "budget_currency": "USD",
+        "beneficiaries_count": 28500,
+        "beneficiaries_unit": "personnes",
+        "is_featured": false,
+        "published_at": "1995-12-31 00:00:00",
+        "partners": {
+            "PNUD": "funder",
+            "CECI": "funder"
+        }
+    },
+    {
+        "slug": "atelier-couture-buyezi",
+        "domain": "formation-professionnelle",
+        "status": "completed",
+        "title": {
+            "en": "Setting up a sewing workshop in Buyezi",
+            "fr": "Installation d'un atelier de couture à Buyezi"
+        },
+        "country": "Burundi",
+        "city": "Buyezi, Burundi",
+        "start_date": "1995-01-01",
+        "end_date": "1995-12-31",
+        "objectives": {
+            "en": "Train orphans and widows in sewing, in Buyezi and in the city.",
+            "fr": "Former les enfants orphelins et les veuves à la couture, à Buyezi et en ville."
+        },
+        "beneficiaries": {
+            "en": "3,500 people and 500 pupils",
+            "fr": "3 500 personnes et 500 élèves"
+        },
+        "results": {
+            "en": "Sewing workshop set up and training delivered (USD 175,850 and USD 27,000).",
+            "fr": "Atelier de couture installé et formations dispensées (175 850 $ et 27 000 $)."
+        },
+        "budget_amount": 202850,
+        "budget_currency": "USD",
+        "beneficiaries_count": 4000,
+        "beneficiaries_unit": "personnes",
+        "is_featured": false,
+        "published_at": "1995-12-31 00:00:00",
+        "partners": {
+            "AVEB": "implementer"
+        }
+    },
+    {
+        "slug": "ecole-orphelins-bujumbura",
+        "domain": "education",
+        "status": "completed",
+        "title": {
+            "en": "Construction of a primary school for orphans in Bujumbura",
+            "fr": "Construction d'une école primaire pour les enfants orphelins à Bujumbura"
+        },
+        "country": "Burundi",
+        "city": "Bujumbura, Burundi",
+        "start_date": "1996-01-01",
+        "end_date": "1997-12-31",
+        "objectives": {
+            "en": "Build a primary school to educate orphaned children.",
+            "fr": "Construire une école primaire pour la formation des enfants orphelins."
+        },
+        "beneficiaries": {
+            "en": "25,000 and 2,530 people",
+            "fr": "25 000 et 2 530 personnes"
+        },
+        "results": {
+            "en": "School built and operational (USD 35,000 in 1996 and USD 100,000 in 1997).",
+            "fr": "École construite et mise en service (35 000 $ en 1996 et 100 000 $ en 1997)."
+        },
+        "budget_amount": 135000,
+        "budget_currency": "USD",
+        "beneficiaries_count": 27530,
+        "beneficiaries_unit": "personnes",
+        "is_featured": false,
+        "published_at": "1997-12-31 00:00:00",
+        "partners": []
+    },
+    {
+        "slug": "assainissement-site-uvira",
+        "domain": "wash",
+        "status": "completed",
+        "title": {
+            "en": "Cleaning up the Uvira site through avenue maintenance",
+            "fr": "Assainissement du site d'Uvira par l'entretien des avenues"
+        },
+        "country": "RD Congo",
+        "city": "Uvira",
+        "start_date": "1998-01-01",
+        "end_date": "1998-12-31",
+        "objectives": {
+            "en": "Fight unsanitary conditions through avenue maintenance works.",
+            "fr": "Lutter contre l'insalubrité par des travaux d'entretien des avenues."
+        },
+        "beneficiaries": {
+            "en": "35,500 people",
+            "fr": "35 500 personnes"
+        },
+        "results": {
+            "en": "Cleaning and avenue maintenance works completed.",
+            "fr": "Travaux d'assainissement et d'entretien des avenues réalisés."
+        },
+        "budget_amount": 210000,
+        "budget_currency": "USD",
+        "beneficiaries_count": 35500,
+        "beneficiaries_unit": "personnes",
+        "is_featured": false,
+        "published_at": "1998-12-31 00:00:00",
+        "partners": []
+    },
+    {
+        "slug": "tuiles-briques-ruzizi",
+        "domain": "formation-professionnelle",
+        "status": "completed",
+        "title": {
+            "en": "Production of tiles, bricks and improved stoves in the Ruzizi plain",
+            "fr": "Fabrication de tuiles, briques et foyers améliorés dans la plaine de la Ruzizi"
+        },
+        "country": "RD Congo",
+        "city": "Plaine de la Ruzizi, Uvira",
+        "start_date": "1999-01-01",
+        "end_date": "1999-12-31",
+        "objectives": {
+            "en": "Produce tiles, bricks, improved stoves, tiles and pots for households.",
+            "fr": "Produire des tuiles, briques, foyers améliorés, carreaux et pots pour les ménages."
+        },
+        "beneficiaries": {
+            "en": "54,800 people",
+            "fr": "54 800 personnes"
+        },
+        "results": {
+            "en": "Artisanal production launched in the Ruzizi plain.",
+            "fr": "Production artisanale lancée dans la plaine de la Ruzizi."
+        },
+        "budget_currency": "USD",
+        "beneficiaries_count": 54800,
+        "beneficiaries_unit": "personnes",
+        "is_featured": false,
+        "published_at": "1999-12-31 00:00:00",
+        "partners": {
+            "PAM": "funder"
+        }
+    },
+    {
+        "slug": "route-kamanyola-uvira",
+        "domain": "logistique",
+        "status": "completed",
+        "title": {
+            "en": "Rehabilitation of the Kamanyola-Uvira road",
+            "fr": "Réhabilitation de la route Kamanyola-Uvira"
+        },
+        "country": "RD Congo",
+        "city": "Uvira",
+        "start_date": "2000-01-01",
+        "end_date": "2000-12-31",
+        "objectives": {
+            "en": "Rehabilitate the Kamanyola-Uvira road to facilitate the movement of people.",
+            "fr": "Réhabiliter la route Kamanyola-Uvira pour faciliter la mobilité des populations."
+        },
+        "beneficiaries": {
+            "en": "75,295 people",
+            "fr": "75 295 personnes"
+        },
+        "results": {
+            "en": "Road rehabilitated and access improved.",
+            "fr": "Route réhabilitée et desserte améliorée."
+        },
+        "budget_currency": "USD",
+        "beneficiaries_count": 75295,
+        "beneficiaries_unit": "personnes",
+        "is_featured": false,
+        "published_at": "2000-12-31 00:00:00",
+        "partners": []
+    },
+    {
+        "slug": "centres-sante-mazigiro-ibambiro",
+        "domain": "sante",
+        "status": "completed",
+        "title": {
+            "en": "Rehabilitation of the Mazigiro and Ibambiro health centres",
+            "fr": "Réhabilitation des centres de santé de Mazigiro et Ibambiro"
+        },
+        "country": "RD Congo",
+        "city": "Uvira",
+        "start_date": "2000-01-01",
+        "end_date": "2000-12-31",
+        "objectives": {
+            "en": "Rehabilitate the two health centres of Mazigiro and Ibambiro.",
+            "fr": "Réhabiliter les deux centres de santé de Mazigiro et Ibambiro."
+        },
+        "beneficiaries": {
+            "en": "12,500 people",
+            "fr": "12 500 personnes"
+        },
+        "results": {
+            "en": "Health centres rehabilitated and operational.",
+            "fr": "Centres de santé réhabilités et opérationnels."
+        },
+        "budget_currency": "USD",
+        "beneficiaries_count": 12500,
+        "beneficiaries_unit": "personnes",
+        "is_featured": false,
+        "published_at": "2000-12-31 00:00:00",
+        "partners": {
+            "PAM": "funder",
+            "USAID": "funder"
+        }
+    },
+    {
+        "slug": "centres-sante-walungu",
+        "domain": "sante",
+        "status": "completed",
+        "title": {
+            "en": "Construction and rehabilitation of health centres in Walungu",
+            "fr": "Construction et réhabilitation de centres de santé à Walungu"
+        },
+        "country": "RD Congo",
+        "city": "Walungu",
+        "start_date": "2005-01-01",
+        "end_date": "2006-12-31",
+        "objectives": {
+            "en": "Build two health centres, rehabilitate 17 more and build 12 public latrines and 4 shower blocks for maternal and child health protection.",
+            "fr": "Construire deux centres de santé, réhabiliter 17 autres et réaliser 12 latrines publiques et 4 blocs de douches pour la protection de la santé maternelle et infantile."
+        },
+        "beneficiaries": {
+            "en": "12,250 people",
+            "fr": "12 250 personnes"
+        },
+        "results": {
+            "en": "Health and hygiene facilities built and rehabilitated in Walungu.",
+            "fr": "Infrastructures sanitaires et d'hygiène construites et réhabilitées à Walungu."
+        },
+        "budget_currency": "USD",
+        "beneficiaries_count": 12250,
+        "beneficiaries_unit": "personnes",
+        "is_featured": false,
+        "published_at": "2006-12-31 00:00:00",
+        "partners": []
+    },
+    {
+        "slug": "escalier-bukavu",
+        "domain": "logistique",
+        "status": "completed",
+        "title": {
+            "en": "Construction of a 5,400-metre staircase in Bukavu",
+            "fr": "Construction d'un escalier de 5 400 mètres à Bukavu"
+        },
+        "country": "RD Congo",
+        "city": "Bukavu",
+        "start_date": "2006-01-01",
+        "end_date": "2006-12-31",
+        "objectives": {
+            "en": "Build a 5,400-metre staircase in Bukavu as part of sanitation and the strengthening of peaceful coexistence.",
+            "fr": "Construire un escalier de 5 400 mètres à Bukavu dans le cadre de l'assainissement et du renforcement de la cohabitation pacifique."
+        },
+        "beneficiaries": {
+            "en": "Bukavu community",
+            "fr": "Communauté de Bukavu"
+        },
+        "results": {
+            "en": "Staircase built (USD 24,500, USD 50,000 and USD 18,000).",
+            "fr": "Escalier construit (24 500 $, 50 000 $ et 18 000 $)."
+        },
+        "budget_amount": 92500,
+        "budget_currency": "USD",
+        "beneficiaries_unit": "personnes",
+        "is_featured": false,
+        "published_at": "2006-12-31 00:00:00",
+        "partners": {
+            "MONUC": "funder"
+        }
+    },
+    {
+        "slug": "petits-betails-lemera",
+        "domain": "securite-alimentaire",
+        "status": "completed",
+        "title": {
+            "en": "Distribution of small livestock to returning women in Lemera",
+            "fr": "Distribution de petits bétails aux femmes retournées de Lemera"
+        },
+        "country": "RD Congo",
+        "city": "Lemera, Sud-Kivu",
+        "start_date": "2006-01-01",
+        "end_date": "2006-12-31",
+        "objectives": {
+            "en": "Support women in post-conflict situations and contribute to their empowerment and to the fight against poverty in returning households.",
+            "fr": "Assurer la prise en charge des femmes en situation post-conflit et contribuer à leur autonomisation et à la lutte contre la pauvreté dans les ménages retournés."
+        },
+        "beneficiaries": {
+            "en": "Returning women from the middle plateau of Lemera",
+            "fr": "Femmes retournées du moyen plateau de Lemera"
+        },
+        "results": {
+            "en": "Small livestock distributed to returning women (USD 12,500 and USD 180,000).",
+            "fr": "Petits bétails distribués aux femmes retournées (12 500 $ et 180 000 $)."
+        },
+        "budget_amount": 192500,
+        "budget_currency": "USD",
+        "beneficiaries_unit": "personnes",
+        "is_featured": false,
+        "published_at": "2006-12-31 00:00:00",
+        "partners": {
+            "BDOM": "funder",
+            "Louvain Développement": "funder"
+        }
+    },
+    {
+        "slug": "maternite-kasenga",
+        "domain": "sante",
+        "status": "completed",
+        "title": {
+            "en": "Rehabilitation of the Kasenga maternity unit",
+            "fr": "Réhabilitation de la maternité de Kasenga"
+        },
+        "country": "RD Congo",
+        "city": "Kasenga",
+        "start_date": "2006-01-01",
+        "end_date": "2006-12-31",
+        "objectives": {
+            "en": "Rehabilitate the Kasenga maternity unit to support and empower women in the post-partum period.",
+            "fr": "Réhabiliter la maternité de Kasenga dans le cadre de l'autonomisation et de l'assistance des femmes en post-partum."
+        },
+        "beneficiaries": {
+            "en": "Post-partum women",
+            "fr": "Femmes en post-partum"
+        },
+        "results": {
+            "en": "Maternity unit rehabilitated.",
+            "fr": "Maternité réhabilitée."
+        },
+        "budget_currency": "USD",
+        "beneficiaries_unit": "personnes",
+        "is_featured": false,
+        "published_at": "2006-12-31 00:00:00",
+        "partners": []
+    },
+    {
+        "slug": "ecoles-fizi-50-classes",
+        "domain": "education",
+        "status": "completed",
+        "title": {
+            "en": "Rehabilitation of 50 classrooms in the schools of Fizi",
+            "fr": "Réhabilitation de 50 classes dans les écoles de Fizi"
+        },
+        "country": "RD Congo",
+        "city": "Fizi",
+        "start_date": "2006-01-01",
+        "end_date": "2006-12-31",
+        "objectives": {
+            "en": "Rehabilitate 50 classrooms in the schools of Fizi to support the \"all girls in school\" initiative.",
+            "fr": "Réhabiliter 50 classes dans les écoles de Fizi pour soutenir la scolarisation « toutes les filles à l'école »."
+        },
+        "beneficiaries": {
+            "en": "Pupils of the schools of Fizi",
+            "fr": "Élèves des écoles de Fizi"
+        },
+        "results": {
+            "en": "50 classrooms rehabilitated in the schools of Fizi.",
+            "fr": "50 classes réhabilitées dans les écoles de Fizi."
+        },
+        "budget_currency": "USD",
+        "beneficiaries_unit": "élèves",
+        "is_featured": false,
+        "published_at": "2006-12-31 00:00:00",
+        "partners": {
+            "HCR": "funder",
+            "SPES": "funder"
+        }
+    },
+    {
+        "slug": "ecoles-latrines-citernes-ruzizi",
+        "domain": "education",
+        "status": "completed",
+        "title": {
+            "en": "Construction of 4 schools, latrines and water tanks in the Ruzizi plain",
+            "fr": "Construction de 4 écoles, latrines et citernes dans la plaine de la Ruzizi"
+        },
+        "country": "RD Congo",
+        "city": "Plaine de la Ruzizi, Uvira",
+        "start_date": "2006-01-01",
+        "end_date": "2006-12-31",
+        "objectives": {
+            "en": "Build 4 schools, 18 public latrines with 6 doors and 19 one-cubic-metre water tanks to sanitise school premises and fight waterborne diseases.",
+            "fr": "Construire 4 écoles, 18 latrines publiques de 6 portes et 19 citernes de 1 m³ pour assainir les lieux scolaires et lutter contre les maladies d'origine hydrique."
+        },
+        "beneficiaries": {
+            "en": "Pupils of the Ruzizi plain",
+            "fr": "Élèves de la plaine de la Ruzizi"
+        },
+        "results": {
+            "en": "Schools, public latrines and water tanks built.",
+            "fr": "Écoles, latrines publiques et citernes construites."
+        },
+        "budget_currency": "USD",
+        "beneficiaries_unit": "élèves",
+        "is_featured": false,
+        "published_at": "2006-12-31 00:00:00",
+        "partners": {
+            "UNICEF": "funder",
+            "ECHO": "funder",
+            "AVSI": "funder"
+        }
+    },
+    {
+        "slug": "encadrement-jeunes-beni",
+        "domain": "protection",
+        "status": "completed",
+        "title": {
+            "en": "Support for mentoring displaced and returning youth in Beni",
+            "fr": "Appui à l'encadrement des jeunes déplacés et retournés à Beni"
+        },
+        "country": "RD Congo",
+        "city": "Beni, Nord-Kivu",
+        "start_date": "2010-01-01",
+        "end_date": "2013-12-31",
+        "objectives": {
+            "en": "Mentor displaced, returning and underprivileged youth in Beni (North Kivu) for their socio-economic reintegration.",
+            "fr": "Encadrer les jeunes déplacés, retournés et défavorisés de Beni (Nord-Kivu) pour leur réinsertion socio-économique."
+        },
+        "beneficiaries": {
+            "en": "21,590 people and 250 girls and boys",
+            "fr": "21 590 personnes et 250 filles et garçons"
+        },
+        "results": {
+            "en": "Displaced and returning youth mentored (USD 114,055 and USD 45,550).",
+            "fr": "Jeunes déplacés et retournés encadrés (114 055 $ et 45 550 $)."
+        },
+        "budget_amount": 159605,
+        "budget_currency": "USD",
+        "beneficiaries_count": 21840,
+        "beneficiaries_unit": "personnes",
+        "is_featured": false,
+        "published_at": "2013-12-31 00:00:00",
+        "partners": {
+            "BARAKA": "funder"
+        }
+    },
+    {
+        "slug": "rehabilitation-ep-bakhita",
+        "domain": "education",
+        "status": "completed",
+        "title": {
+            "en": "Rehabilitation of Bakhita primary school",
+            "fr": "Réhabilitation de l'école primaire Bakhita"
+        },
+        "country": "RD Congo",
+        "start_date": "2021-01-01",
+        "end_date": "2022-12-31",
+        "objectives": {
+            "en": "Rehabilitate 12 classrooms at Bakhita primary school, install 4-door latrines and raise awareness on hygiene and sanitation.",
+            "fr": "Réhabiliter 12 classes de l'EP Bakhita, installer des latrines de 4 portes et sensibiliser à l'hygiène et à l'assainissement."
+        },
+        "beneficiaries": {
+            "en": "2,200 pupils and 1,360 rice-farming households",
+            "fr": "2 200 élèves et 1 360 ménages riziculteurs"
+        },
+        "results": {
+            "en": "School rehabilitated and latrines installed.",
+            "fr": "École réhabilitée et latrines installées."
+        },
+        "budget_currency": "USD",
+        "beneficiaries_count": 2200,
+        "beneficiaries_unit": "élèves",
+        "is_featured": false,
+        "published_at": "2022-12-31 00:00:00",
+        "partners": {
+            "EDAP": "funder",
+            "PICAG": "funder"
+        }
+    },
+    {
+        "slug": "entreprenariat-jeunes-masisi",
+        "domain": "formation-professionnelle",
+        "status": "completed",
+        "title": {
+            "en": "Entrepreneurship training for youth in Masisi",
+            "fr": "Formation à l'entrepreneuriat des jeunes de Masisi"
+        },
+        "country": "RD Congo",
+        "city": "Masisi, Nord-Kivu",
+        "start_date": "2021-01-01",
+        "end_date": "2022-12-31",
+        "objectives": {
+            "en": "Train girls and boys in Masisi in entrepreneurship.",
+            "fr": "Former les jeunes filles et garçons de Masisi à l'entrepreneuriat."
+        },
+        "beneficiaries": {
+            "en": "Girls and boys of Masisi",
+            "fr": "Jeunes filles et garçons de Masisi"
+        },
+        "results": {
+            "en": "Entrepreneurship training delivered.",
+            "fr": "Formations à l'entrepreneuriat dispensées."
+        },
+        "budget_currency": "USD",
+        "beneficiaries_unit": "jeunes",
+        "is_featured": false,
+        "published_at": "2022-12-31 00:00:00",
+        "partners": []
+    },
+    {
+        "slug": "citernes-ep-camp-saio",
+        "domain": "wash",
+        "status": "completed",
+        "title": {
+            "en": "Installation of water tanks at Camp SAIO primary school",
+            "fr": "Installation de citernes à l'école primaire Camp SAIO"
+        },
+        "country": "RD Congo",
+        "start_date": "2022-01-01",
+        "end_date": "2022-12-31",
+        "objectives": {
+            "en": "Install water tanks at Camp SAIO school to fight cholera and waterborne diseases in schools and build the generator housing at the provincial youth division.",
+            "fr": "Installer des citernes à l'eau à l'EP Camp SAIO pour lutter contre le choléra et les maladies hydriques en milieu scolaire et construire la logette du groupe électrogène à la division provinciale de la jeunesse."
+        },
+        "beneficiaries": {
+            "en": "Pupils of Camp SAIO school",
+            "fr": "Élèves de l'école Camp SAIO"
+        },
+        "results": {
+            "en": "Water tanks installed and generator housing built.",
+            "fr": "Citernes installées et logette du groupe électrogène construite."
+        },
+        "budget_currency": "USD",
+        "beneficiaries_unit": "élèves",
+        "is_featured": false,
+        "published_at": "2022-12-31 00:00:00",
+        "partners": []
+    },
+    {
+        "slug": "formation-jeunes-nyiragongo",
+        "domain": "formation-professionnelle",
+        "status": "completed",
+        "title": {
+            "en": "Youth training to fight poverty in Nyiragongo",
+            "fr": "Formation des jeunes pour la lutte contre la pauvreté à Nyiragongo"
+        },
+        "country": "RD Congo",
+        "city": "Nyiragongo, Nord-Kivu",
+        "start_date": "2022-01-01",
+        "end_date": "2022-12-31",
+        "objectives": {
+            "en": "Train young people in Nyiragongo in the fight against poverty.",
+            "fr": "Former les jeunes de Nyiragongo pour la lutte contre la pauvreté."
+        },
+        "beneficiaries": {
+            "en": "Youth of Nyiragongo",
+            "fr": "Jeunes de Nyiragongo"
+        },
+        "results": {
+            "en": "Vocational training delivered.",
+            "fr": "Formations professionnelles dispensées."
+        },
+        "budget_currency": "USD",
+        "beneficiaries_unit": "jeunes",
+        "is_featured": false,
+        "published_at": "2022-12-31 00:00:00",
+        "partners": []
+    },
+    {
+        "slug": "construction-rehabilitation-ep-edap-isp",
+        "domain": "education",
+        "status": "completed",
+        "title": {
+            "en": "Construction and rehabilitation of the EDAP/ISP primary school",
+            "fr": "Construction et réhabilitation de l'EP EDAP/ISP"
+        },
+        "country": "RD Congo",
+        "start_date": "2022-01-01",
+        "end_date": "2022-12-31",
+        "objectives": {
+            "en": "Build and rehabilitate the EDAP/ISP primary school.",
+            "fr": "Construire et réhabiliter l'école primaire EDAP/ISP."
+        },
+        "beneficiaries": {
+            "en": "Pupils of EDAP/ISP primary school",
+            "fr": "Élèves de l'EP EDAP/ISP"
+        },
+        "results": {
+            "en": "School built and rehabilitated.",
+            "fr": "École construite et réhabilitée."
+        },
+        "budget_currency": "USD",
+        "beneficiaries_unit": "élèves",
+        "is_featured": false,
+        "published_at": "2022-12-31 00:00:00",
+        "partners": []
+    },
+    {
+        "slug": "entrepot-riz-nyamubanda",
+        "domain": "securite-alimentaire",
+        "status": "completed",
+        "title": {
+            "en": "Construction of a rice warehouse in Karhongo (Nyangezi)",
+            "fr": "Construction d'un entrepôt de riz à Karhongo (Nyangezi)"
+        },
+        "country": "RD Congo",
+        "city": "Karhongo, Walungu",
+        "start_date": "2022-01-01",
+        "end_date": "2022-12-31",
+        "objectives": {
+            "en": "Build a rice storage warehouse for the rice farmers of the Nyamubanda and Hogola marshes.",
+            "fr": "Construire un entrepôt de stockage du riz au profit des riziculteurs des marais Nyamubanda et Hogola."
+        },
+        "beneficiaries": {
+            "en": "Rice farmers of the Nyamubanda and Hogola marshes",
+            "fr": "Riziculteurs du marais Nyamubanda et Hogola"
+        },
+        "results": {
+            "en": "Storage warehouse built.",
+            "fr": "Entrepôt de stockage construit."
+        },
+        "budget_currency": "USD",
+        "beneficiaries_unit": "ménages",
+        "is_featured": false,
+        "published_at": "2022-12-31 00:00:00",
+        "partners": []
+    },
+    {
+        "slug": "sensibilisation-ebola-covid19",
+        "domain": "sante",
+        "status": "completed",
+        "title": {
+            "en": "Awareness raising on Ebola, COVID-19 and MPOX in schools",
+            "fr": "Sensibilisation contre Ebola, la COVID-19 et l'IPOX en milieux scolaires"
+        },
+        "country": "RD Congo",
+        "city": "Sud-Kivu",
+        "start_date": "2018-01-01",
+        "end_date": "2022-12-31",
+        "objectives": {
+            "en": "Raise awareness on prevention measures and communication on Ebola, COVID-19 and MPOX in schools in high-risk health zones of South Kivu province.",
+            "fr": "Sensibiliser sur les mesures de prévention et la communication sur la maladie à virus Ebola, la COVID-19 et l'IPOX en milieux scolaires dans les zones de santé à haut risque de la province du Sud-Kivu."
+        },
+        "beneficiaries": {
+            "en": "60 primary schools and 30 secondary schools",
+            "fr": "60 écoles primaires et 30 écoles secondaires"
+        },
+        "results": {
+            "en": "Awareness campaigns carried out in high-risk zones.",
+            "fr": "Campagnes de sensibilisation menées dans les zones à haut risque."
+        },
+        "budget_currency": "USD",
+        "beneficiaries_unit": "écoles",
+        "is_featured": false,
+        "published_at": "2022-12-31 00:00:00",
+        "partners": {
+            "UNICEF": "funder",
+            "EPSP": "funder"
+        }
+    },
+    {
+        "slug": "securite-alimentaire-riz-fizi",
+        "domain": "securite-alimentaire",
+        "status": "awaiting_funding",
+        "title": {
+            "en": "Rice production recovery in Fizi",
+            "fr": "Relance de la production de riz à Fizi"
+        },
+        "country": "RD Congo",
+        "city": "Fizi",
+        "start_date": "2025-01-01",
+        "end_date": "2025-12-31",
+        "objectives": {
+            "en": "Relaunching rice production in Fizi territory, in a consortium with the Atunga Fizi cooperative.",
+            "fr": "Relance de la production de riz dans le territoire de Fizi, en consortium avec la coopérative Atunga Fizi."
+        },
+        "beneficiaries": {
+            "en": "900 households",
+            "fr": "900 ménages"
+        },
+        "results": {
+            "en": "Project awaiting funding.",
+            "fr": "Projet en attente de financement."
+        },
+        "budget_amount": 257345,
+        "budget_currency": "USD",
+        "beneficiaries_count": 900,
+        "beneficiaries_unit": "ménages",
+        "is_featured": false,
+        "published_at": "2024-12-15 00:00:00",
+        "partners": {
+            "ATUNGA FIZI": "implementer"
+        }
+    },
+    {
+        "slug": "integration-genre-femmes-sud-kivu",
+        "domain": "genre",
+        "status": "awaiting_funding",
+        "title": {
+            "en": "Gender integration in South Kivu",
+            "fr": "Intégration du genre dans le Sud-Kivu"
+        },
+        "country": "RD Congo",
+        "city": "Sud-Kivu",
+        "start_date": "2025-01-01",
+        "end_date": "2027-12-31",
+        "objectives": {
+            "en": "Community development for women across South Kivu through income-generating activities.",
+            "fr": "Développement communautaire au profit des femmes sur l'ensemble du Sud-Kivu, par la création d'activités génératrices de revenus."
+        },
+        "beneficiaries": {
+            "en": "456,000 people",
+            "fr": "456 000 personnes"
+        },
+        "results": {
+            "en": "Project awaiting funding.",
+            "fr": "Projet en attente de financement."
+        },
+        "budget_amount": 2261475,
+        "budget_currency": "USD",
+        "beneficiaries_count": 456000,
+        "beneficiaries_unit": "personnes",
+        "is_featured": false,
+        "published_at": "2024-12-15 00:00:00",
+        "partners": []
+    },
+    {
+        "slug": "drainage-marais-nyamubanda",
+        "domain": "securite-alimentaire",
+        "status": "awaiting_funding",
+        "title": {
+            "en": "Nyamubanda marsh drainage, Walungu",
+            "fr": "Drainage du marais de Nyamubanda, Walungu"
+        },
+        "country": "RD Congo",
+        "city": "Karhongo, Walungu",
+        "start_date": "2025-01-01",
+        "end_date": "2025-06-30",
+        "objectives": {
+            "en": "Improving agricultural output through the complete drainage of the Nyamubanda marsh, in the Karhongo grouping (Nyangezi), Walungu territory.",
+            "fr": "Amélioration de la production agricole par le drainage complet du marais de Nyamubanda, dans le groupement de Karhongo (Nyangezi), territoire de Walungu."
+        },
+        "beneficiaries": {
+            "en": "3,000 households",
+            "fr": "3 000 ménages"
+        },
+        "results": {
+            "en": "Project awaiting funding.",
+            "fr": "Projet en attente de financement."
+        },
+        "budget_amount": 541591,
+        "budget_currency": "USD",
+        "beneficiaries_count": 3000,
+        "beneficiaries_unit": "ménages",
+        "is_featured": false,
+        "published_at": "2024-12-15 00:00:00",
+        "partners": []
+    },
+    {
+        "slug": "relance-production-agricole-fizi",
+        "domain": "securite-alimentaire",
+        "status": "awaiting_funding",
+        "title": {
+            "en": "Agricultural production recovery in Fizi",
+            "fr": "Relance de la production agricole à Fizi"
+        },
+        "country": "RD Congo",
+        "city": "Fizi",
+        "start_date": "2025-01-01",
+        "end_date": "2025-12-31",
+        "objectives": {
+            "en": "Relaunching agricultural production in Fizi for lasting food security.",
+            "fr": "Relance de la production agricole à Fizi pour une sécurité alimentaire durable."
+        },
+        "beneficiaries": {
+            "en": "6,000 households",
+            "fr": "6 000 ménages"
+        },
+        "results": {
+            "en": "Project awaiting funding.",
+            "fr": "Projet en attente de financement."
+        },
+        "budget_amount": 365240,
+        "budget_currency": "USD",
+        "beneficiaries_count": 6000,
+        "beneficiaries_unit": "ménages",
+        "is_featured": false,
+        "published_at": "2024-12-15 00:00:00",
+        "partners": []
+    },
+    {
+        "slug": "prevention-ebola-covid-mpox-ecoles",
+        "domain": "wash",
+        "status": "awaiting_funding",
+        "title": {
+            "en": "Ebola, COVID-19 and mpox prevention in schools",
+            "fr": "Prévention d'Ebola, COVID-19 et mpox en milieu scolaire"
+        },
+        "country": "RD Congo",
+        "city": "Sud-Kivu",
+        "start_date": "2025-01-01",
+        "end_date": "2025-12-31",
+        "objectives": {
+            "en": "Awareness and communication on preventing Ebola, COVID-19 and mpox in schools, in high-risk health zones of South Kivu.",
+            "fr": "Sensibilisation et communication sur la prévention d'Ebola, de la COVID-19 et du mpox en milieu scolaire, dans les zones de santé à haut risque du Sud-Kivu."
+        },
+        "beneficiaries": {
+            "en": "90 schools",
+            "fr": "90 écoles"
+        },
+        "results": {
+            "en": "Project awaiting funding.",
+            "fr": "Projet en attente de financement."
+        },
+        "budget_amount": 350000,
+        "budget_currency": "USD",
+        "beneficiaries_count": 90,
+        "beneficiaries_unit": "écoles",
+        "is_featured": false,
+        "published_at": "2025-01-01 00:00:00",
+        "partners": []
+    }
+]

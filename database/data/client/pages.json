@@ -1,5 +1,5 @@
 {
-    "_readme": "Contenu de référence à valider par le client. Import unique : ne remplit que les champs vides (jamais slug, title, meta_*).",
+    "_readme": "Contenu de référence à valider par le client. Import unique : ne remplit que les champs vides (jamais slug, title, meta_* des pages, jamais d'identifiant ni de clé étrangère).",
     "accueil": {
         "body": {
             "en": "<p>The African Organisation for Land Planning (OAAT) is a non-profit organisation working in eastern Democratic Republic of Congo since 1995.</p><p>It works for community resilience, socio-economic and cultural stability, and lasting peace in the Great Lakes region.</p>",

@@ -1,0 +1,28 @@
+[
+    {
+        "_readme": "Fixture de test : contenu volontairement distinct du contenu client réel. Ne jamais copier ici database/data/client/actualities.json."
+    },
+    {
+        "slug": "actualite-de-test",
+        "title": {
+            "fr": "Actualité de test importée",
+            "en": "Imported test news"
+        },
+        "summary": {
+            "fr": "Résumé de test importé.",
+            "en": "Imported test summary."
+        },
+        "body": {
+            "fr": "<p>Corps d’actualité de test importé.</p>"
+        },
+        "category": "projet",
+        "published_at": "2024-05-01 00:00:00",
+        "is_featured": true,
+        "photo_caption": {
+            "fr": "Légende de test importée."
+        },
+        "photo_credit": {
+            "fr": "OAAT test"
+        }
+    }
+]

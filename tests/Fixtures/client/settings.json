@@ -1,0 +1,21 @@
+{
+    "_readme": "Fixture de test : contenu volontairement distinct du contenu client réel. Ne jamais copier ici database/data/client/settings.json.",
+    "organisation_name": {
+        "fr": "Organisation de test",
+        "en": "Test organisation"
+    },
+    "email": "contact@test.example",
+    "phones": [
+        "+000 000 000"
+    ],
+    "addresses": {
+        "fr": [
+            "Adresse de test, RD Congo"
+        ],
+        "en": [
+            "Test address, DR Congo"
+        ]
+    },
+    "stat_projects": 2,
+    "stat_zones": 3
+}

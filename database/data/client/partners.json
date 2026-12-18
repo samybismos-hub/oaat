@@ -1,0 +1,205 @@
+[
+    {
+        "_readme": "Contenu de référence à valider par le client. Import unique : ne remplit que les champs vides (jamais slug, title, meta_* des pages, jamais d'identifiant ni de clé étrangère)."
+    },
+    {
+        "name": "ATUNGA FIZI",
+        "category": "org",
+        "description": {
+            "en": "Local partner organisation in Fizi territory. (to be confirmed)",
+            "fr": "Organisation locale partenaire dans le territoire de Fizi. (à préciser)"
+        }
+    },
+    {
+        "name": "AVEB",
+        "category": "org",
+        "description": {
+            "en": "Burundian partner association. (to be confirmed)",
+            "fr": "Association burundaise partenaire. (à préciser)"
+        }
+    },
+    {
+        "name": "AVSI",
+        "category": "org",
+        "description": {
+            "en": "International cooperation and development NGO.",
+            "fr": "ONG internationale de coopération et de développement."
+        }
+    },
+    {
+        "name": "BARAKA",
+        "category": "org",
+        "description": {
+            "en": "Partner organisation cited for youth mentoring. (to be confirmed)",
+            "fr": "Organisation partenaire citée pour l'encadrement des jeunes. (à préciser)"
+        }
+    },
+    {
+        "name": "BDOM",
+        "category": "org",
+        "description": {
+            "en": "Diocesan Office of Medical Works.",
+            "fr": "Bureau diocésain des œuvres médicales."
+        }
+    },
+    {
+        "name": "BETING",
+        "category": "org",
+        "description": {
+            "en": "Partner involved notably in education. (to be confirmed)",
+            "fr": "Partenaire intervenant notamment dans l'éducation. (à préciser)"
+        }
+    },
+    {
+        "name": "CECI",
+        "category": "org",
+        "description": {
+            "en": "Centre for International Studies and Cooperation (Canadian NGO).",
+            "fr": "Centre d'étude et de coopération internationale (ONG canadienne)."
+        }
+    },
+    {
+        "name": "COMRC",
+        "category": "org",
+        "description": {
+            "en": "UNDP programme in Uvira (administrative and financial management, reconstruction). (to be confirmed)",
+            "fr": "Programme du PNUD à Uvira (gestion administrative et financière, reconstruction). (à préciser)"
+        }
+    },
+    {
+        "name": "ECHO",
+        "category": "coop",
+        "description": {
+            "en": "European Union humanitarian aid.",
+            "fr": "Aide humanitaire de l'Union européenne."
+        }
+    },
+    {
+        "name": "EDAP",
+        "category": "org",
+        "description": {
+            "en": "Partner cited for school rehabilitation. (to be confirmed)",
+            "fr": "Partenaire cité pour la réhabilitation d'écoles. (à préciser)"
+        }
+    },
+    {
+        "name": "EPSP",
+        "category": "pub",
+        "description": {
+            "en": "Ministry of Primary, Secondary and Professional Education (EPSP).",
+            "fr": "Ministère de l'Enseignement Primaire, Secondaire et Professionnel (EPSP)."
+        }
+    },
+    {
+        "name": "FAO",
+        "category": "un",
+        "description": {
+            "en": "Food and Agriculture Organization of the United Nations.",
+            "fr": "Organisation des Nations Unies pour l'alimentation et l'agriculture."
+        }
+    },
+    {
+        "name": "HCR",
+        "category": "un",
+        "description": {
+            "en": "United Nations High Commissioner for Refugees.",
+            "fr": "Haut-Commissariat des Nations Unies pour les réfugiés."
+        }
+    },
+    {
+        "name": "IPBS",
+        "category": "fonds",
+        "description": {
+            "en": "Partner cited for climate financing. (to be confirmed)",
+            "fr": "Partenaire cité pour le financement climat. (à préciser)"
+        }
+    },
+    {
+        "name": "Louvain Développement",
+        "category": "org",
+        "description": {
+            "en": "Belgian development NGO.",
+            "fr": "ONG belge de développement."
+        }
+    },
+    {
+        "name": "MONUC",
+        "category": "un",
+        "description": {
+            "en": "United Nations Organization Mission in DR Congo (now MONUSCO).",
+            "fr": "Mission de l'Organisation des Nations Unies en RD Congo (désormais MONUSCO)."
+        }
+    },
+    {
+        "name": "NAMA Facility",
+        "category": "fonds",
+        "description": {
+            "en": "Funding facility for climate change mitigation actions. (to be confirmed)",
+            "fr": "Fonds de financement d'actions d'atténuation du changement climatique. (à préciser)"
+        }
+    },
+    {
+        "name": "PAM",
+        "category": "un",
+        "description": {
+            "en": "World Food Programme.",
+            "fr": "Programme alimentaire mondial."
+        }
+    },
+    {
+        "name": "PICAG",
+        "category": "org",
+        "description": {
+            "en": "Programme cited in support of rice farmers. (to be confirmed)",
+            "fr": "Programme cité en appui aux riziculteurs. (à préciser)"
+        }
+    },
+    {
+        "name": "PNUD",
+        "category": "un",
+        "description": {
+            "en": "United Nations Development Programme.",
+            "fr": "Programme des Nations Unies pour le Développement."
+        }
+    },
+    {
+        "name": "Pooled Fund",
+        "category": "fonds",
+        "description": {
+            "en": "Common humanitarian pooled fund. (to be confirmed)",
+            "fr": "Fonds commun humanitaire. (à préciser)"
+        }
+    },
+    {
+        "name": "SPES",
+        "category": "org",
+        "description": {
+            "en": "Partner cited for schooling. (to be confirmed)",
+            "fr": "Partenaire cité pour la scolarisation. (à préciser)"
+        }
+    },
+    {
+        "name": "Tearfund",
+        "category": "org",
+        "description": {
+            "en": "International development NGO.",
+            "fr": "ONG internationale de développement."
+        }
+    },
+    {
+        "name": "UNICEF",
+        "category": "un",
+        "description": {
+            "en": "United Nations Children's Fund.",
+            "fr": "Fonds des Nations Unies pour l'enfance."
+        }
+    },
+    {
+        "name": "USAID",
+        "category": "coop",
+        "description": {
+            "en": "United States Agency for International Development.",
+            "fr": "Agence des États-Unis pour le développement international."
+        }
+    }
+]

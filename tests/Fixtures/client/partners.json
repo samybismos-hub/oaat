@@ -1,0 +1,17 @@
+[
+    {
+        "_readme": "Fixture de test : contenu volontairement distinct du contenu client réel. Ne jamais copier ici database/data/client/partners.json."
+    },
+    {
+        "name": "Partenaire de test",
+        "category": "org",
+        "description": {
+            "fr": "Description de test importée.",
+            "en": "Imported test description."
+        }
+    },
+    {
+        "name": "Bailleur de test",
+        "category": "fonds"
+    }
+]

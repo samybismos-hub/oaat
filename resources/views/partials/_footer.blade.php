@@ -45,11 +45,11 @@
                 @endif
                 <span class="leading-tight">
                     <b class="block font-serif text-2xl">OAAT</b>
-                    <span class="block text-xs text-white/60">
-                        {{ $settings?->organisation_name
-                            ?? $t("Organisation Africaine pour l'Aménagement des Territoires",
-                                  'African Organisation for Land Planning') }}
-                    </span>
+                    {{-- Nom officiel : donnée client (settings.json), jamais
+                         recopié dans la vue. Absent = ligne simplement omise. --}}
+                    @if (filled($settings?->organisation_name))
+                        <span class="block text-xs text-white/60">{{ $settings->organisation_name }}</span>
+                    @endif
                 </span>
             </a>
 

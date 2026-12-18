@@ -1,0 +1,23 @@
+{
+    "_readme": "Contenu de référence à valider par le client. Import unique : ne remplit que les champs vides (jamais slug, title, meta_* des pages, jamais d'identifiant ni de clé étrangère).",
+    "organisation_name": {
+        "en": "African Organisation for Land Planning",
+        "fr": "Organisation Africaine pour l'Aménagement des Territoires"
+    },
+    "email": "oaatrdc2000@gmail.com",
+    "phones": [
+        "+243 993 537 325",
+        "+243 896 127 195"
+    ],
+    "addresses": {
+        "en": [
+            "Representation office: No. 007, Fizi II/Nyawera Avenue, Ndendere district, Ibanda commune, Bukavu, South Kivu, DR Congo",
+            "Head office: Nyangezi, Karhongo grouping, Walungu territory, South Kivu, DR Congo"
+        ],
+        "fr": [
+            "Bureau de représentation : N° 007, Avenue Fizi II/Nyawera, Quartier Ndendere, Commune d'Ibanda, Bukavu, Sud-Kivu, RD Congo",
+            "Siège social : Nyangezi, Groupement de Karhongo, Territoire de Walungu, Sud-Kivu, RD Congo"
+        ]
+    },
+    "stat_zones": 13
+}

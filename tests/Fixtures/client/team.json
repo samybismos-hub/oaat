@@ -1,0 +1,28 @@
+[
+    {
+        "_readme": "Fixture de test : contenu volontairement distinct du contenu client réel. Ne jamais copier ici database/data/client/team.json."
+    },
+    {
+        "name": "Membre de test",
+        "role": {
+            "fr": "Représentant de test",
+            "en": "Test representative"
+        },
+        "bio": {
+            "fr": "Biographie de test importée.",
+            "en": "Imported test biography."
+        },
+        "quote": {
+            "fr": "Citation de test importée."
+        },
+        "position": 1,
+        "is_founder": true
+    },
+    {
+        "name": "Membre secondaire de test",
+        "role": {
+            "fr": "Chargé de test"
+        },
+        "position": 2
+    }
+]

@@ -1,0 +1,22 @@
+[
+    {
+        "_readme": "Contenu de référence à valider par le client. Import unique : ne remplit que les champs vides (jamais slug, title, meta_* des pages, jamais d'identifiant ni de clé étrangère)."
+    },
+    {
+        "name": "Ir MANEMA CIRHAHINGIRWA Roger",
+        "role": {
+            "en": "National Representative",
+            "fr": "Représentant national"
+        },
+        "bio": {
+            "en": "An engineer, he founded the organisation on 10 May 1995 and represents it today as National Representative. He heads OAAT and is the point of contact for its partners.",
+            "fr": "Ingénieur, il fonde l'organisation le 10 mai 1995 et la représente aujourd'hui en qualité de Représentant national. Il est le responsable de l'OAAT et l'interlocuteur de ses partenaires."
+        },
+        "quote": {
+            "en": "It is not normal that there are always people asking and others giving.",
+            "fr": "Ce n'est pas normal qu'il y ait toujours des gens pour demander et d'autres pour donner."
+        },
+        "position": 1,
+        "is_founder": true
+    }
+]

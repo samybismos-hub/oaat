@@ -656,37 +656,73 @@ partagée avec le seeder.
 
 ## 21. Import du contenu client — `oaat:import-client`
 
-- `database/data/client/pages.json` : **source de vérité versionnée** du
-  contenu éditorial (clés = slugs de pages ; clés `_*` = métadonnées ignorées).
-  Généré par `php artisan oaat:export-client` — jamais recopié à la main — et
-  relisible en revue (ni `id`, ni `*_at`).
-- `App\Support\Import\ClientContentImporter` : validation **complète** du
-  fichier avant la moindre écriture (slug inconnu, champ inconnu, langue
-  inconnue, type incorrect ⇒ `ClientContentException` nommant fichier, page et
-  champ), puis application dans une transaction.
-- Sémantique : **remplissage seul-si-vide, par champ et par langue**. Une
-  valeur saisie dans Filament n'est jamais écrasée ; `updated_at` n'est touché
-  que si une écriture a eu lieu ; `slug`, `title`, `meta_title`,
-  `meta_description` ne sont jamais importés.
-- `App\Support\Import\ImportManifest` : `storage/app/imports/client-content.json`
-  (ou `config('oaat.import_manifest')` en test). Empreinte SHA-256 des fichiers
-  livrés ; un import déjà appliqué est sauté (`--force` pour rejouer — rejouer
-  reste non destructif).
-- `oaat:import-client {--dry-run} {--force} {--path=}` : `--dry-run` exécute
-  puis annule la transaction, et affiche les compteurs par page.
+**Périmètre** : `pages`, `settings`, `team`, `partners`, `domains`,
+`projects` (+ table pivot `project_partner`), `actualities`.
+Hors périmètre assumé : `documents` et `albums` — un JSON ne transporte pas un
+binaire, et ces entités n'existent pas sans fichier.
+
+### Contrat JSON (`database/data/client/*.json`)
+
+- Versionné, généré par `oaat:export-client`, **jamais recopié à la main**.
+- Fichier absent = section ignorée (un client peut ne livrer que `pages.json`).
+- `_readme` (clé ou premier enregistrement) : métadonnée ignorée.
+- Clé d'idempotence par enregistrement : `pages.slug`, `domains.slug`,
+  `projects.slug`, `actualities.slug`, `partners.name`, `team.name` ;
+  `settings` est un singleton (une seule ligne).
+- Traduction = `{ "fr": …, "en": … }`, **`fr` obligatoire** (repli du site),
+  locales vides retirées avant écriture. Listes traduites : `addresses`,
+  `interventions`, `formations`.
+- Interdits absolus : `id`, `domain_id`, `created_at`, `updated_at`.
+  `published_at` reste éditorial et autorisé.
+- `projects.domain` = **slug** du domaine ;
+  `projects.partners` = `{ "Nom du partenaire": "funder" | "implementer" | null }`.
+- Dates `YYYY-MM-DD` (`published_at` : `YYYY-MM-DD HH:MM:SS`).
+
+### Garanties de l'importeur
+
+- Deux phases : (A) lecture + validation **intégrale** sans écriture, puis
+  (B) une seule transaction (`--dry-run` la rejoue puis l'annule).
+- **Jamais `updateOrCreate`** : une ligne absente est créée ; une ligne
+  existante ne voit que ses **champs vides** remplis (par champ et par langue).
+  `updated_at` ne bouge que si une écriture a réellement eu lieu.
+- Un domaine ou un partenaire cité peut être livré par le **même lot** (écrit
+  avant les projets) ; s'il n'existe ni en base ni dans le JSON livré, l'import
+  lève **avant** toute écriture : aucun projet, aucun pivot n'est écrit.
+- Une ligne pivot existante n'est jamais modifiée : le rôle saisi par le client
+  reste ; un rôle `null` est accepté (colonne nullable).
+- Aucun média n'est écrit : les couvertures/photos restent à charger dans
+  l'admin.
+- Manifeste (`ImportManifest`) : empreinte SHA-256 des fichiers livrés ; skip
+  seulement si l'empreinte correspond **et** que le contenu est présent en base
+  (`missingTargets()` regarde les champs éditoriaux vides des pages et le
+  nombre de lignes métier, pas seulement l'existence des pages). `--force`
+  rejoue — rejouer reste non destructif.
+
+### Commandes
+
+- `oaat:import-client {--dry-run} {--force} {--path=}`
+- `oaat:export-client {--path=} {--pages} {--section=}` : sérialise les 7
+  sections, écriture atomique (`.tmp` + `rename`), ni `id`, ni `domain_id`,
+  ni `*_at` (sauf `published_at`).
 - `Database\Seeders\ImportClientSeeder` : même service, pour
   `migrate:fresh --seed` en local. **Jamais branché sur `DatabaseSeeder`**,
   jamais en production.
 
-Runbook de mise en production :
-`migrate --force` → `oaat:pages provision` → `oaat:import-client --dry-run`
-(relire les compteurs) → `oaat:import-client`. Jamais `--seed`.
+### Runbook de mise en production
 
-Interdits : élargir `ClientContentImporter::PAGE_FIELDS` sans test ; laisser
-l'import écrire une clé d'identité ; faire lire les tests depuis
+`composer install --no-dev` (Filament est en `require`) → `migrate --force` →
+`oaat:pages provision` → `oaat:admin` → `oaat:import-client --dry-run`
+(relire les compteurs) → `oaat:import-client` → `oaat:pages check`.
+Jamais `migrate --seed`, `db:seed`, `migrate:fresh`, `db:wipe`.
+
+Interdits : élargir un `*_FIELDS` sans test ; laisser l'import écrire une clé
+d'identité ou une clé étrangère ; faire lire les tests depuis
 `database/data/client` (fixtures : `tests/Fixtures/client`).
 
-Couverture : `tests/Feature/PageContentImportTest.php` (remplissage,
-non-écrasement avec `updated_at` figé, langue manquante, idempotence, slug
-inconnu, simulation, page complète après migration + import) et
-`ClientContentRoundTripTest.php` (export versionnable, export réimporté).
+Couverture : `PageContentImportTest` (pages : remplissage, non-écrasement avec
+`updated_at` figé, langue manquante, idempotence, slug inconnu, simulation,
+page complète après migration + import) ; `ImportClientContentTest` (les 6
+sections métier : création, traductions, non-écrasement, domaine/partenaire
+introuvable ⇒ zéro écriture, rôles pivot relus, `null`, simulation, manifeste,
+`--force`, clés interdites) ; `ClientContentRoundTripTest` (export → purge →
+import à l'identique, contrat JSON sans identifiant ni horodatage).

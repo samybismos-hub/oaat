@@ -28,6 +28,10 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->login()
+            // Sans messagerie configurée (`MAIL_MAILER=log` en local), le
+            // « mot de passe oublié » ne peut rien envoyer : la page de profil
+            // est le seul moyen pour le client de changer son mot de passe.
+            ->profile()
             ->colors([
                 'primary' => Color::Amber,
             ])

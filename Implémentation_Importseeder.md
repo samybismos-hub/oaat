@@ -231,32 +231,43 @@ Pas de migration de données (consigne respectée : la garantie d'unicité vient
 
 ---
 
-## 8. État implémenté — lot « pages » (décision A)
+## 8. État implémenté — plan exécuté (étapes 1 → 5)
 
-Livré et couvert par tests (le reste des entités — settings, team, partenaires,
-domaines, projets, actualités — reste à faire selon les §1-5 ci-dessus) :
+| Étape | Élément | État |
+|---|---|---|
+| 1.1 | `config/oaat.php` → `admin_role` | ✅ |
+| 1.2 | `User implements FilamentUser, HasRoles` + `canAccessPanel()` avec défaut, indépendant de l'environnement | ✅ |
+| 1.3 | `UserFactory::configure()` → `afterCreating` + `assignRole` | ✅ |
+| 1.4 | `AdminAccessTest` — 6 cas (invité, sans rôle, avec rôle, production, panel étranger, rôle indépendant de l'env) | ✅ |
+| 1.5 | `AdminUserSeeder` : garde prod, `firstOrCreate`, plus de mot de passe en clair | ✅ |
+| 1.6 | `oaat:admin {email?} {--name=} {--password=} {--reset-password}` | ✅ |
+| 2.1 | `DatabaseSeeder` refuse la production | ✅ |
+| 2.2 | `DatabaseSeederGuardTest` — 2 cas | ✅ |
+| 3 | `ClientContentImporter` : 7 sections (pages, settings, team, partners, domains, projects + pivot, actualities), validation intégrale avant écriture, remplissage seul-si-vide, aucune ligne pivot modifiée | ✅ |
+| 3.3 | `database/data/client/*.json` générés par l'exporteur (7 fichiers) | ✅ |
+| 3.4 | `tests/Fixtures/client/*.json` + `ImportClientContentTest` — 9 cas | ✅ |
+| 4.1 | `ImportClientSeeder` (manifeste basé sur le **contenu**) | ✅ |
+| 4.2 | `oaat:import-client {--dry-run} {--force} {--path=}` | ✅ |
+| 4.3 | `oaat:export-client {--path=} {--pages} {--section=}`, écriture atomique | ✅ |
+| 4.4 | `ClientContentRoundTripTest` — 4 cas (dont export → purge → import des 6 entités) | ✅ |
+| 5 | `filament/filament` en `require` (lock : 11 paquets prod, `packages-dev` vide), `->profile()`, `.env.production.example`, `PartnerSeeder.php.bak` supprimé, `PATTERNS §21` réécrit | ✅ |
 
-| Élément | État |
-|---|---|
-| `App\Support\Pages\SystemPages` allégé (265 → 169 lignes) : clés de structure seules, `organisation` sans `body` ni blocs éditoriaux | ✅ |
-| `database/data/client/pages.json` généré par `oaat:export-client` (contenu réel sorti du code) | ✅ |
-| `App\Support\Import\ClientContentImporter` : validation intégrale avant écriture, puis transaction ; remplissage seul-si-vide par champ et par langue | ✅ |
-| `ClientContentException` (fichier + page + champ + action à mener) | ✅ |
-| `ImportManifest` : `storage/app/imports/client-content.json`, empreinte SHA-256, `config('oaat.import_manifest')` en test | ✅ |
-| `oaat:import-client {--dry-run} {--force} {--path=}` | ✅ |
-| `oaat:export-client {--path=} {--pages}` (écriture atomique) | ✅ |
-| `ImportClientSeeder` (jamais branché sur `DatabaseSeeder`) ; `PageSeeder` = squelette puis import | ✅ |
-| Replis éditoriaux supprimés : organisation, hero, meta des 6 pages, sous-titre des zones calculé, interlocuteur de fiche projet, citation et nom du fondateur, e-mail en dur | ✅ |
-| `oaat:pages check` signale le contenu non importé **sans échouer** | ✅ |
-| Tests : `PageContentImportTest` (7), `ClientContentRoundTripTest` (2), `SystemPageProvisionTest` (13), `OrganisationPageTest` (11), `ProjetShowTest` (+1), `NoEditorialFallbackTest` (3) | ✅ |
+Référence de tests : **223 tests, 219 verts, 1 542 assertions** ; les 4 échecs
+sont les pré-existants (`DocumentResourceTest`, `DomaineShowTest`,
+`ProjetIndexTest`, `SettingResourceTest`).
 
-Lots suivants (mêmes principes, sections à ajouter dans
-`ClientContentImporter`) : settings, team, partners, domains, projects (+pivot),
-actualities. `documents` et `albums/photos` restent hors import (binaires).
+Replis éditoriaux supprimés : organisation, hero, meta des 6 pages, sous-titre
+des zones calculé, interlocuteur de fiche projet, citation et nom du fondateur,
+e-mail, téléphones et adresses du footer, bloc mort de `_partenaires_contact`,
+section newsletter morte de `actualites-show`, nom d'organisation du footer.
 
-Dette documentée : les deux textes institutionnels de la section « Mission /
-Organisation » de l'accueil (`partials/_about.blade.php`, titre et paragraphe)
-vivent encore dans la vue. Ce ne sont pas des replis (ils s'affichent toujours),
-mais du contenu éditorial : à déplacer vers `pages.json` lors du lot « accueil ».
+**Écarts assumés** (détaillés dans `AuditMisProd.md`) :
 
-**Prochains lots** : sections settings, team, partners, domains, projects (+pivot) et actualities du JSON d'import, puis arbitrage **D12** (liens de partage `mailto:` hérités de la maquette) et publication de `config/backup.php`. Chaque lot suit le même contrat : validation intégrale avant écriture, remplissage seul-si-vide, tests de non-écrasement et d'idempotence.
+- D8 non appliquée : `Implémentation_Importseeder.md` conservé ; `PATTERNS.md`
+  §21 est la source canonique.
+- `composer install --no-dev -o` non rejoué sur clone (Packagist en timeout
+  réseau lors de l'implémentation) ; manifeste et lock corrigés et vérifiés.
+- Dettes éditoriales : deux textes de `partials/_about.blade.php` et la phrase
+  de présentation du footer (à porter dans `pages.json`, lot « accueil »).
+- Hors périmètre maintenu : `documents`, `albums/photos` (binaires), D12
+  (`mailto:` de la maquette), `config/backup.php`.

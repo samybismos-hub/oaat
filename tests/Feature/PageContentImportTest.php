@@ -73,12 +73,18 @@ class PageContentImportTest extends TestCase
 
     public function test_l_import_ne_remplace_jamais_un_champ_deja_rempli(): void
     {
-        // `domaines` ne reçoit du JSON que `competences` : le `body` saisi par
-        // le client doit donc rester intact ET ne pas être réenregistré
-        // (aucun `updated_at` touché inutilement).
+        // `domaines` ne reçoit du JSON que `competences`. On simule un contenu
+        // déjà saisi dans Filament (corps ET compétences) : l'import ne doit
+        // alors plus rien écrire du tout, donc ne pas toucher `updated_at`.
         $page = $this->page('domaines');
         $page->setTranslation('body', 'fr', '<p>Texte validé par le client.</p>')->save();
         $page->setTranslation('body', 'en', '<p>Client-validated text.</p>')->save();
+        $page->setTranslation('competences', 'fr', [
+            ['titre' => 'Compétence validée par le client', 'texte' => 'Texte client.'],
+        ])->save();
+        $page->setTranslation('competences', 'en', [
+            ['titre' => 'Client-validated skill', 'texte' => 'Client text.'],
+        ])->save();
         $frozen = $page->fresh()->updated_at;
 
         $this->importer()->import($this->fixture());
@@ -88,6 +94,12 @@ class PageContentImportTest extends TestCase
         $this->assertSame('<p>Texte validé par le client.</p>', $page->getTranslations('body')['fr']);
         $this->assertSame('<p>Client-validated text.</p>', $page->getTranslations('body')['en']);
         $this->assertCount(1, $page->competencesFor('fr'));
+        $this->assertSame(
+            'Compétence validée par le client',
+            $page->competencesFor('fr')[0]['titre'],
+            'La compétence du client n\'est jamais remplacée par la fixture.',
+        );
+        $this->assertSame('Client-validated skill', $page->competencesFor('en')[0]['titre']);
         $this->assertSame(
             $frozen->toDateTimeString(),
             $page->updated_at->toDateTimeString(),
