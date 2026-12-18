@@ -4,6 +4,7 @@ namespace App\Filament\Resources\Partners\RelationManagers;
 
 use App\Enums\PartnerRole;
 use App\Models\Project;
+use App\Support\Search\JsonSearch;
 use Filament\Actions\AttachAction;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DetachAction;
@@ -39,7 +40,7 @@ class ProjectsRelationManager extends RelationManager
                 TextColumn::make('title_fr')
                     ->label('Projet (FR)')
                     ->state(fn (Project $record): string => $record->getTranslation('title', 'fr'))
-                    ->searchable(query: fn (Builder $query, string $search) => $query->where('title->fr', 'like', "%{$search}%"))
+                    ->searchable(query: fn (Builder $query, string $search) => JsonSearch::where($query, 'title', 'fr', $search))
                     ->sortable(query: fn (Builder $query, string $direction) => $query->orderBy('title->fr', $direction))
                     ->weight('bold')
                     ->limit(60),

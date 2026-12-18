@@ -19,56 +19,13 @@
     {{-- ─── Google Fonts : Public Sans + Source Serif 4 ─── --}}
     <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
 
-    {{-- ─── Tailwind CSS v4 (CDN) ─────────────────────────── --}}
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!--link rel="stylesheet" href="build/assets/app-Cd2UOiEs.css"-->
-
-    {{-- ─── Configuration Tailwind : couleurs, polices, animations ─── --}}
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        ink:  '#12263F',
-                        lake: '#17508F',
-                        deep: '#0B2545',
-                        ochre: '#E3A82B',
-                        ochreDark: '#7A5200',
-                        moss: '#2F7D52',
-                        mist: '#F2F5F9',
-                        line: '#D6DEE8',
-                    },
-                    fontFamily: {
-                        sans:  ['Public Sans', 'system-ui', 'sans-serif'],
-                        serif: ['Source Serif 4', 'Georgia', 'serif'],
-                    },
-                    keyframes: {
-                        marq: {
-                            from: { transform: 'translateX(0)' },
-                            to:   { transform: 'translateX(-50%)' },
-                        },
-                        marqr: {
-                            from: { transform: 'translateX(-50%)' },
-                            to:   { transform: 'translateX(0)' },
-                        },
-                        bar: {
-                            from: { width: '0%' },
-                            to:   { width: '100%' },
-                        },
-                        dash: {
-                            to: { strokeDashoffset: '0' },
-                        },
-                    },
-                    animation: {
-                        marq:  'marq 50s linear infinite',
-                        marqr: 'marqr 55s linear infinite',
-                        bar:   'bar 7s linear forwards',
-                        dash:  'dash 5s ease-out forwards',
-                    },
-                },
-            },
-        };
-    </script>
+    {{-- ─── Tailwind CSS v4 : build local (aucun CDN en production) ─────── --}}
+    {{-- Le CSS est produit par « npm run build » (Vite + @tailwindcss/vite). --}}
+    {{-- Le garde évite une exception Vite sur un poste où le build n'a pas  --}}
+    {{-- encore tourné ; la mise en production exige ce build (runbook).     --}}
+    @if (file_exists(public_path('build/manifest.json')))
+        @vite('resources/css/app.css')
+    @endif
 
     {{-- ─── Permet aux pages filles d'injecter du contenu dans <head> ─── --}}
     @stack('head')

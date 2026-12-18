@@ -58,7 +58,8 @@ class ImportManifest
 
     private function fingerprint(string $directory): ?string
     {
-        $files = glob(rtrim($directory, '/').'/*.json') ?: [];
+        $base = rtrim($directory, '/');
+        $files = glob($base.'/*.json') ?: [];
 
         if ($files === []) {
             return null;
@@ -66,10 +67,19 @@ class ImportManifest
 
         sort($files);
 
+        // Un binaire remplacé doit rejouer l'import même si les JSON n'ont pas
+        // bougé : le contenu de `documents/` entre donc dans l'empreinte.
+        $binaries = array_filter(glob($base.'/documents/*') ?: [], 'is_file');
+        sort($binaries);
+
         $hash = hash_init('sha256');
 
         foreach ($files as $file) {
             hash_update($hash, basename($file)."\0".(file_get_contents($file) ?: '')."\0");
+        }
+
+        foreach ($binaries as $file) {
+            hash_update($hash, 'documents/'.basename($file)."\0".filesize($file)."\0");
         }
 
         return hash_final($hash);

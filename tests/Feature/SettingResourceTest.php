@@ -171,11 +171,11 @@ class SettingResourceTest extends TestCase
         );
 
         // 5. Tableau JSON d'objets : la forme produite par les deux champs
-        //    « réseau » et « adresse » du Repeater.
-        $this->assertSame(
-            [['platform' => 'Facebook', 'url' => 'https://www.facebook.com/oaat']],
-            $setting->socials,
-        );
+        //    « réseau » et « adresse » du Repeater. Filament ne garantit pas
+        //    l'ordre des clés d'un objet : on compare clé par clé.
+        $this->assertCount(1, $setting->socials);
+        $this->assertSame('Facebook', $setting->socials[0]['platform']);
+        $this->assertSame('https://www.facebook.com/oaat', $setting->socials[0]['url']);
 
         // 6. Chiffres : les colonnes entières, y compris celles non modifiées.
         $this->assertSame(15, $setting->stat_projects);

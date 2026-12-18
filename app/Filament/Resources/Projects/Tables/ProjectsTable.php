@@ -5,6 +5,7 @@ namespace App\Filament\Resources\Projects\Tables;
 use App\Enums\ProjectStatus;
 use App\Models\Domain;
 use App\Models\Project;
+use App\Support\Search\JsonSearch;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
@@ -34,7 +35,7 @@ class ProjectsTable
                 TextColumn::make('title_fr')
                     ->label('Titre (FR)')
                     ->state(fn (Project $record): string => $record->getTranslation('title', 'fr'))
-                    ->searchable(query: fn (Builder $query, string $search) => $query->where('title->fr', 'like', "%{$search}%"))
+                    ->searchable(query: fn (Builder $query, string $search) => JsonSearch::where($query, 'title', 'fr', $search))
                     ->sortable(query: fn (Builder $query, string $direction) => $query->orderBy('title->fr', $direction))
                     ->weight('bold')
                     ->limit(70),

@@ -3,10 +3,13 @@
 namespace App\Support\Import;
 
 use App\Enums\ActualityCategory;
+use App\Enums\DocumentTheme;
+use App\Enums\DocumentType;
 use App\Enums\PartnerCategory;
 use App\Enums\PartnerRole;
 use App\Enums\ProjectStatus;
 use App\Models\Actuality;
+use App\Models\Document;
 use App\Models\Domain;
 use App\Models\Page;
 use App\Models\Partner;
@@ -16,6 +19,7 @@ use App\Models\TeamMember;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Str;
 use Throwable;
 
 /**
@@ -110,6 +114,33 @@ class ClientContentImporter
     ];
 
     /**
+     * Champs éditables d'un document téléchargeable. `file` est le nom du
+     * fichier livré dans le sous-répertoire `documents/` ; il est facultatif
+     * (un document sans fichier reste un brouillon de catalogue, comme les
+     * trois fiches du DocumentSeeder).
+     *
+     * @var list<string>
+     */
+    public const DOCUMENT_FIELDS = ['file', 'title', 'type', 'theme', 'published_at'];
+
+    /**
+     * Extensions acceptées : miroir des `acceptedFileTypes` de DocumentForm.
+     *
+     * @var list<string>
+     */
+    private const DOCUMENT_EXTENSIONS = ['pdf', 'doc', 'docx', 'xls', 'xlsx'];
+
+    /**
+     * Taille maximale d'un fichier livré (20 Mo, comme DocumentForm).
+     */
+    private const DOCUMENT_MAX_BYTES = 20480 * 1024;
+
+    /**
+     * Sous-répertoire du lot qui contient les fichiers binaires.
+     */
+    private const DOCUMENT_DIRECTORY = 'documents';
+
+    /**
      * Champs du singleton de paramètres institutionnels.
      *
      * @var list<string>
@@ -137,6 +168,7 @@ class ClientContentImporter
         'domains' => 'domains.json',
         'projects' => 'projects.json',
         'actualities' => 'actualities.json',
+        'documents' => 'documents.json',
     ];
 
     /**
@@ -153,6 +185,7 @@ class ClientContentImporter
         'domains' => self::DOMAIN_FIELDS,
         'projects' => self::PROJECT_FIELDS,
         'actualities' => self::ACTUALITY_FIELDS,
+        'documents' => self::DOCUMENT_FIELDS,
     ];
 
     /**
@@ -167,6 +200,7 @@ class ClientContentImporter
         'domains' => ['name', 'intro', 'objectives', 'activities', 'interventions', 'formations', 'body', 'meta_title', 'meta_description'],
         'projects' => ['title', 'objectives', 'beneficiaries', 'results', 'contexte', 'objectif_general', 'credit_photo'],
         'actualities' => ['title', 'summary', 'body', 'photo_caption', 'photo_credit'],
+        'documents' => ['title'],
     ];
 
     /**
@@ -211,7 +245,7 @@ class ClientContentImporter
         }
 
         // Phase B — écriture atomique, annulée en simulation.
-        return $this->transactional($dryRun, fn (): array => $this->apply($plan));
+        return $this->transactional($dryRun, fn (): array => $this->apply($plan, $dryRun));
     }
 
     /**
@@ -253,6 +287,20 @@ class ClientContentImporter
 
             if ($delivered > $model::query()->count()) {
                 $missing[] = $section;
+            }
+        }
+
+        $documents = $this->filePath($directory, self::FILES['documents']);
+
+        if (is_file($documents)) {
+            foreach ($this->records($this->readJson($documents), self::FILES['documents']) as $record) {
+                $title = is_array($record['title'] ?? null) ? ($record['title']['fr'] ?? null) : null;
+
+                if (is_string($title) && trim($title) !== '' && Document::where('title->fr', trim($title))->doesntExist()) {
+                    $missing[] = 'documents';
+
+                    break;
+                }
             }
         }
 
@@ -484,6 +532,7 @@ class ClientContentImporter
                 'domains' => $this->planDomains($path, $payload),
                 'projects' => $this->planProjects($path, $payload, $delivered['domains'], $delivered['partners']),
                 'actualities' => $this->planActualities($path, $payload),
+                'documents' => $this->planDocuments($path, $payload),
             };
         }
 
@@ -524,11 +573,11 @@ class ClientContentImporter
      * @param  array<string, mixed>  $plan
      * @return array<string, array{created:int, filled:int, skipped:int, records:array<string, array{filled:int, skipped:int}>}>
      */
-    private function apply(array $plan): array
+    private function apply(array $plan, bool $dryRun = false): array
     {
         $stats = [];
 
-        foreach (['pages', 'settings', 'team', 'partners', 'domains', 'projects', 'actualities'] as $section) {
+        foreach (['pages', 'settings', 'team', 'partners', 'domains', 'projects', 'actualities', 'documents'] as $section) {
             if (! array_key_exists($section, $plan)) {
                 continue;
             }
@@ -541,6 +590,7 @@ class ClientContentImporter
                 'domains' => $this->applyDomains($plan[$section]),
                 'projects' => $this->applyProjects($plan[$section]),
                 'actualities' => $this->applyActualities($plan[$section]),
+                'documents' => $this->applyDocuments($plan[$section], $dryRun),
             };
         }
 
@@ -1314,6 +1364,166 @@ class ClientContentImporter
     private function applyActualities(array $plan): array
     {
         return $this->applyList($plan, fn (array $attributes): Actuality => Actuality::create($attributes));
+    }
+
+    /**
+     * Planifie les documents téléchargeables (clé d'idempotence : le titre FR).
+     *
+     * Le binaire est validé ici — nom simple, extension, taille — avant toute
+     * écriture : un lot incohérent ne crée ni ligne ni média.
+     */
+    private function planDocuments(string $path, array $payload): array
+    {
+        $file = basename($path);
+        $directory = dirname($path).'/'.self::DOCUMENT_DIRECTORY;
+        $types = array_map(fn (DocumentType $type): string => $type->value, DocumentType::cases());
+        $themes = array_map(fn (DocumentTheme $theme): string => $theme->value, DocumentTheme::cases());
+        $plan = [];
+        $titles = [];
+
+        foreach ($this->records($payload, $file) as $record) {
+            $label = $this->recordLabel($record, 'file');
+
+            $validator = Validator::make($record, [
+                'file' => ['nullable', 'string', 'max:255'],
+                'title' => ['required', 'array'],
+                'type' => ['nullable', 'in:'.implode(',', $types)],
+                'theme' => ['nullable', 'in:'.implode(',', $themes)],
+                'published_at' => ['nullable', 'date'],
+            ]);
+
+            if ($validator->fails()) {
+                throw ClientContentException::forRecord($file, $label, (string) $validator->errors()->first());
+            }
+
+            $attributes = $this->attributes('documents', $file, $label, $record);
+
+            // `file` désigne un binaire : il n'est jamais écrit en colonne (il
+            // part dans la collection Spatie `file`), mais il est validé plus bas.
+            $attributes = array_diff_key($attributes, ['file' => true]);
+
+            $title = trim((string) ($attributes['title']['fr'] ?? ''));
+
+            if ($title === '') {
+                throw ClientContentException::forRecord($file, $label, 'title.fr obligatoire (l\'identité d\'un document est son titre français).');
+            }
+
+            if (in_array(Str::lower($title), $titles, true)) {
+                throw ClientContentException::forRecord($file, $label, "titre « {$title} » livré deux fois : il sert de clé d'idempotence.");
+            }
+
+            $titles[] = Str::lower($title);
+
+            $plan[] = [
+                'label' => $title,
+                'keys' => ['title' => $title],
+                'model' => Document::where('title->fr', $title)->first(),
+                'attributes' => $attributes,
+                'source' => $this->documentSource($file, $label, $record['file'] ?? null, $directory),
+            ];
+        }
+
+        return $plan;
+    }
+
+    /**
+     * Résout le fichier livré. `null` = document sans pièce jointe (brouillon
+     * de catalogue) ; sinon le chemin absolu est validé.
+     */
+    private function documentSource(string $file, string $label, mixed $name, string $directory): ?string
+    {
+        if (self::isBlankValue($name)) {
+            return null;
+        }
+
+        if (! is_string($name)) {
+            throw ClientContentException::forField($file, $label, 'file', 'nom de fichier attendu.');
+        }
+
+        $name = trim($name);
+
+        if ($name !== basename($name) || str_contains($name, '..')) {
+            throw ClientContentException::forField($file, $label, 'file', 'nom de fichier simple attendu (aucun chemin, aucun « .. »).');
+        }
+
+        $extension = strtolower(pathinfo($name, PATHINFO_EXTENSION));
+
+        if (! in_array($extension, self::DOCUMENT_EXTENSIONS, true)) {
+            throw ClientContentException::forField($file, $label, 'file', "extension « {$extension} » refusée — attendu : ".implode(', ', self::DOCUMENT_EXTENSIONS).'.');
+        }
+
+        $source = rtrim($directory, '/').'/'.$name;
+
+        if (! is_file($source)) {
+            throw ClientContentException::forField($file, $label, 'file', "fichier introuvable : {$source}.");
+        }
+
+        if (filesize($source) > self::DOCUMENT_MAX_BYTES) {
+            throw ClientContentException::forField($file, $label, 'file', 'fichier trop lourd (20 Mo maximum).');
+        }
+
+        return $source;
+    }
+
+    /**
+     * @return array{created:int, filled:int, skipped:int, records:array<string, array{filled:int, skipped:int}>}
+     */
+    private function applyDocuments(array $plan, bool $dryRun = false): array
+    {
+        $created = 0;
+        $filled = 0;
+        $skipped = 0;
+        $records = [];
+        $medias = [];
+
+        try {
+            foreach ($plan as $item) {
+                if ($item['model'] === null) {
+                    $model = Document::create($item['attributes']);
+                    $values = $this->countValues($model, $item['attributes']);
+                    $created++;
+                    $filled += $values;
+                    $records[$item['label']] = ['filled' => $values, 'skipped' => 0];
+                } else {
+                    $model = $item['model'];
+                    $result = $this->fill($model, $item['attributes'], array_keys($item['keys']));
+                    $filled += $result['filled'];
+                    $skipped += $result['skipped'];
+                    $records[$item['label']] = $result;
+                }
+
+                // Le fichier n'est attaché qu'une fois : une pièce jointe déjà
+                // téléversée dans Filament n'est jamais remplacée.
+                if ($item['source'] === null || $model->hasMedia('file')) {
+                    continue;
+                }
+
+                if ($dryRun) {
+                    $filled++;
+                    $records[$item['label']]['filled']++;
+
+                    continue;
+                }
+
+                $medias[] = $model->addMedia($item['source'])
+                    ->preservingOriginal()
+                    ->usingFileName(basename($item['source']))
+                    ->toMediaCollection('file');
+
+                $filled++;
+                $records[$item['label']]['filled']++;
+            }
+        } catch (Throwable $exception) {
+            // Les médias sont écrits hors transaction : une annulation en base
+            // laisserait leurs fichiers orphelins sur le disque.
+            foreach ($medias as $media) {
+                $media->delete();
+            }
+
+            throw $exception;
+        }
+
+        return ['created' => $created, 'filled' => $filled, 'skipped' => $skipped, 'records' => $records];
     }
 
     private function filePath(string $directory, string $file): string

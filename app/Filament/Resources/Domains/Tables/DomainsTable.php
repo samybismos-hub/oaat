@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Domains\Tables;
 
+use App\Support\Search\JsonSearch;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
@@ -30,13 +31,13 @@ class DomainsTable
                 TextColumn::make('name_fr')
                     ->label('Nom (FR)')
                     ->state(fn ($record) => $record->getTranslation('name', 'fr'))
-                    ->searchable(query: fn (Builder $query, string $search) => $query->where('name->fr', 'like', "%{$search}%"))
+                    ->searchable(query: fn (Builder $query, string $search) => JsonSearch::where($query, 'name', 'fr', $search))
                     ->sortable(query: fn (Builder $query, string $direction) => $query->orderBy('name->fr', $direction)),
 
                 TextColumn::make('name_en')
                     ->label('Nom (EN)')
                     ->state(fn ($record) => $record->getTranslation('name', 'en'))
-                    ->searchable(query: fn (Builder $query, string $search) => $query->where('name->en', 'like', "%{$search}%"))
+                    ->searchable(query: fn (Builder $query, string $search) => JsonSearch::where($query, 'name', 'en', $search))
                     ->color('gray'),
 
                 TextColumn::make('intro_fr')

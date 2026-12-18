@@ -1,0 +1,21 @@
+[
+  {
+    "_readme": "Fixture jetable : indépendante du contenu réel du client (voir tests/Fixtures/client)."
+  },
+  {
+    "file": "fiche-test.pdf",
+    "title": {
+      "fr": "Document de test",
+      "en": "Test document"
+    },
+    "type": "rapport",
+    "theme": "inst",
+    "published_at": "2026-12-01 00:00:00"
+  },
+  {
+    "title": {
+      "fr": "Document de test sans fichier"
+    },
+    "type": "autre"
+  }
+]

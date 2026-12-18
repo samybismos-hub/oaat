@@ -40,7 +40,7 @@ Spatie `hasRole(null)` finit dans `getStoredRole(null)` → erreur, donc **500 s
 | **D1** | Accès admin = **rôle Spatie `admin`** + `canAccessPanel()`, pas `return true` | Tables déjà migrées, 0 migration, permet un futur rôle « contributeur » sans refonte ; `return true` rend tout compte administrateur total (aucune policy dans `app/`) |
 | **D2** | `UserFactory::configure()` assigne le rôle | Évite d'éditer **9** fichiers de tests Filament qui font `actingAs(User::factory()->create())` |
 | **D3** | `DatabaseSeeder` **refuse** en production | Ferme définitivement `migrate --seed` / `db:seed` en prod |
-| **D4** | Périmètre JSON = **settings, domains, partners, team, projects, actualities** ; exclus : `documents`, `albums` | Un JSON ne transporte pas de binaire ; documents/albums sont indissociables d'un fichier. Les actualités, elles, ont une couverture **optionnelle** avec fallback visuel → importables (le brouillon les excluait à tort) |
+| **D4** *(amendée le 18/12)* | Périmètre JSON = **settings, domains, partners, team, projects, actualities, documents** ; exclu : `albums` | Un JSON seul ne transporte pas de binaire ; `documents` entre donc au périmètre **avec** son sous-répertoire `documents/` (binaires versionnés, attachés une seule fois). `albums` restent exclus : une galerie n'existe pas sans ses photos. Les actualités ont une couverture **optionnelle** avec fallback visuel → importables (le brouillon les excluait à tort) |
 | **D5** | JSON **versionnés dans Git** | Les 9 domaines / 25 partenaires / 38 projets sont déjà en dur dans les seeders : zéro exposition nouvelle ; et `composer setup` reste reproductible |
 | **D6** | Manifeste = **audit + garde-fou**, jamais bloquant à vide (cf. 0.2) | — |
 | **D7** | `->profile()` ajouté au panel | Sans reset par mail (`MAIL_MAILER=log`), c'est le seul moyen pour le client de changer son mot de passe |
@@ -224,7 +224,7 @@ Règles transverses : **jamais** d'`id`, de `*_at` (sauf `published_at`), de `do
 
 ## 7. Hors périmètre (assumé)
 
-Pas de migration de données (consigne respectée : la garantie d'unicité vient du manifeste + `firstOrCreate`). Pas de réécriture des seeders démo (neutralisés en prod, conservés pour dev/CI). Pas de policies/multi-rôles. Pas d'import des documents/albums (binaires). Pas de refonte de la messagerie de contact (aucun mail envoyé aujourd'hui — à décider séparément).
+Pas de migration de données (consigne respectée : la garantie d'unicité vient du manifeste + `firstOrCreate`). Pas de réécriture des seeders démo (neutralisés en prod, conservés pour dev/CI). Pas de policies/multi-rôles. Pas d'import des albums/photos (binaires) ; les `documents` sont importés avec leurs binaires (`database/data/client/documents/`). Pas de refonte de la messagerie de contact (aucun mail envoyé aujourd'hui — à décider séparément).
 
 ---
 
@@ -243,7 +243,8 @@ Pas de migration de données (consigne respectée : la garantie d'unicité vient
 | 1.6 | `oaat:admin {email?} {--name=} {--password=} {--reset-password}` | ✅ |
 | 2.1 | `DatabaseSeeder` refuse la production | ✅ |
 | 2.2 | `DatabaseSeederGuardTest` — 2 cas | ✅ |
-| 3 | `ClientContentImporter` : 7 sections (pages, settings, team, partners, domains, projects + pivot, actualities), validation intégrale avant écriture, remplissage seul-si-vide, aucune ligne pivot modifiée | ✅ |
+| 3 | `ClientContentImporter` : 7 sections métier (pages, settings, team, partners, domains, projects + pivot, actualities), validation intégrale avant écriture, remplissage seul-si-vide, aucune ligne pivot modifiée | ✅ |
+| 3.5 | 8e section `documents` : métadonnées + binaires de `documents/` (validation phase A, média attaché une seule fois, jamais remplacé, `--dry-run` sans écriture) + `ImportDocumentsTest` (9 cas) | ✅ |
 | 3.3 | `database/data/client/*.json` générés par l'exporteur (7 fichiers) | ✅ |
 | 3.4 | `tests/Fixtures/client/*.json` + `ImportClientContentTest` — 9 cas | ✅ |
 | 4.1 | `ImportClientSeeder` (manifeste basé sur le **contenu**) | ✅ |
@@ -252,9 +253,10 @@ Pas de migration de données (consigne respectée : la garantie d'unicité vient
 | 4.4 | `ClientContentRoundTripTest` — 4 cas (dont export → purge → import des 6 entités) | ✅ |
 | 5 | `filament/filament` en `require` (lock : 11 paquets prod, `packages-dev` vide), `->profile()`, `.env.production.example`, `PartnerSeeder.php.bak` supprimé, `PATTERNS §21` réécrit | ✅ |
 
-Référence de tests : **223 tests, 219 verts, 1 542 assertions** ; les 4 échecs
-sont les pré-existants (`DocumentResourceTest`, `DomaineShowTest`,
-`ProjetIndexTest`, `SettingResourceTest`).
+Référence de tests : **232 tests, 232 verts, 1 590 assertions**. Les 4 échecs
+pré-existants (`DocumentResourceTest`, `DomaineShowTest`, `ProjetIndexTest`,
+`SettingResourceTest`) ont été corrigés : collation binaire du `LIKE` sur JSON,
+repli FR du corps domaine, fragilité d'ordre de clés du test Setting.
 
 Replis éditoriaux supprimés : organisation, hero, meta des 6 pages, sous-titre
 des zones calculé, interlocuteur de fiche projet, citation et nom du fondateur,
@@ -269,5 +271,5 @@ section newsletter morte de `actualites-show`, nom d'organisation du footer.
   réseau lors de l'implémentation) ; manifeste et lock corrigés et vérifiés.
 - Dettes éditoriales : deux textes de `partials/_about.blade.php` et la phrase
   de présentation du footer (à porter dans `pages.json`, lot « accueil »).
-- Hors périmètre maintenu : `documents`, `albums/photos` (binaires), D12
+- Hors périmètre maintenu : `albums/photos` (binaires), D12
   (`mailto:` de la maquette), `config/backup.php`.

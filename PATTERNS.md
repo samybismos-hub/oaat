@@ -657,9 +657,10 @@ partagée avec le seeder.
 ## 21. Import du contenu client — `oaat:import-client`
 
 **Périmètre** : `pages`, `settings`, `team`, `partners`, `domains`,
-`projects` (+ table pivot `project_partner`), `actualities`.
-Hors périmètre assumé : `documents` et `albums` — un JSON ne transporte pas un
-binaire, et ces entités n'existent pas sans fichier.
+`projects` (+ table pivot `project_partner`), `actualities`, `documents`
+(métadonnées **et** binaires du sous-répertoire `documents/`).
+Hors périmètre assumé : `albums` — une galerie n'existe pas sans ses photos,
+et l'import ne fabrique pas de galerie depuis un JSON.
 
 ### Contrat JSON (`database/data/client/*.json`)
 
@@ -667,8 +668,8 @@ binaire, et ces entités n'existent pas sans fichier.
 - Fichier absent = section ignorée (un client peut ne livrer que `pages.json`).
 - `_readme` (clé ou premier enregistrement) : métadonnée ignorée.
 - Clé d'idempotence par enregistrement : `pages.slug`, `domains.slug`,
-  `projects.slug`, `actualities.slug`, `partners.name`, `team.name` ;
-  `settings` est un singleton (une seule ligne).
+  `projects.slug`, `actualities.slug`, `partners.name`, `team.name`,
+  `documents.title.fr` ; `settings` est un singleton (une seule ligne).
 - Traduction = `{ "fr": …, "en": … }`, **`fr` obligatoire** (repli du site),
   locales vides retirées avant écriture. Listes traduites : `addresses`,
   `interventions`, `formations`.
@@ -677,6 +678,11 @@ binaire, et ces entités n'existent pas sans fichier.
 - `projects.domain` = **slug** du domaine ;
   `projects.partners` = `{ "Nom du partenaire": "funder" | "implementer" | null }`.
 - Dates `YYYY-MM-DD` (`published_at` : `YYYY-MM-DD HH:MM:SS`).
+- `documents.file` = nom **simple** de fichier, relatif au sous-répertoire
+  `documents/` du lot (PDF, Word ou Excel, 20 Mo maximum : miroir des
+  `acceptedFileTypes` de `DocumentForm`). Il est **facultatif** : un document
+  sans fichier reste un brouillon de catalogue. `published_at` absent =
+  brouillon, invisible sur le site public.
 
 ### Garanties de l'importeur
 
@@ -690,27 +696,38 @@ binaire, et ces entités n'existent pas sans fichier.
   lève **avant** toute écriture : aucun projet, aucun pivot n'est écrit.
 - Une ligne pivot existante n'est jamais modifiée : le rôle saisi par le client
   reste ; un rôle `null` est accepté (colonne nullable).
-- Aucun média n'est écrit : les couvertures/photos restent à charger dans
-  l'admin.
-- Manifeste (`ImportManifest`) : empreinte SHA-256 des fichiers livrés ; skip
-  seulement si l'empreinte correspond **et** que le contenu est présent en base
-  (`missingTargets()` regarde les champs éditoriaux vides des pages et le
-  nombre de lignes métier, pas seulement l'existence des pages). `--force`
-  rejoue — rejouer reste non destructif.
+- Les binaires de `documents/` sont validés en phase A (nom simple, aucun
+  `..`, extension autorisée, taille, existence), puis attachés **une seule
+  fois** : à la création, ou si le document n'a pas encore de pièce jointe.
+  Une version téléversée dans Filament n'est **jamais** remplacée.
+- `--dry-run` n'écrit ni ligne ni fichier ; une erreur en phase B supprime les
+  médias créés depuis le début de l'exécution (aucun fichier orphelin).
+- Aucun autre média n'est écrit : les couvertures/photos restent à charger
+  dans l'admin.
+- Manifeste (`ImportManifest`) : empreinte SHA-256 des `*.json` **et des
+  binaires** de `documents/` (nom + taille : un PDF remplacé rejoue l'import) ;
+  skip seulement si l'empreinte correspond **et** que le contenu est présent en
+  base (`missingTargets()` regarde les champs éditoriaux vides des pages, le
+  nombre de lignes métier et les titres de documents livrés, pas seulement
+  l'existence des pages). `--force` rejoue — rejouer reste non destructif.
 
 ### Commandes
 
 - `oaat:import-client {--dry-run} {--force} {--path=}`
-- `oaat:export-client {--path=} {--pages} {--section=}` : sérialise les 7
-  sections, écriture atomique (`.tmp` + `rename`), ni `id`, ni `domain_id`,
-  ni `*_at` (sauf `published_at`).
+- `oaat:export-client {--path=} {--pages} {--section=} {--with-files}` :
+  sérialise les 8 sections, écriture atomique (`.tmp` + `rename`), ni `id`, ni
+  `domain_id`, ni `*_at` (sauf `published_at`). `--with-files` recopie les
+  binaires des documents dans `documents/` : le lot exporté est réimportable
+  tel quel.
 - `Database\Seeders\ImportClientSeeder` : même service, pour
   `migrate:fresh --seed` en local. **Jamais branché sur `DatabaseSeeder`**,
   jamais en production.
 
 ### Runbook de mise en production
 
-`composer install --no-dev` (Filament est en `require`) → `migrate --force` →
+`composer install --no-dev` (Filament est en `require` → publie aussi les
+assets Filament via `filament:upgrade`) → `npm ci && npm run build` (Tailwind
+local, **aucun CDN**) → `storage:link` → `migrate --force` →
 `oaat:pages provision` → `oaat:admin` → `oaat:import-client --dry-run`
 (relire les compteurs) → `oaat:import-client` → `oaat:pages check`.
 Jamais `migrate --seed`, `db:seed`, `migrate:fresh`, `db:wipe`.
@@ -724,5 +741,29 @@ Couverture : `PageContentImportTest` (pages : remplissage, non-écrasement avec
 page complète après migration + import) ; `ImportClientContentTest` (les 6
 sections métier : création, traductions, non-écrasement, domaine/partenaire
 introuvable ⇒ zéro écriture, rôles pivot relus, `null`, simulation, manifeste,
-`--force`, clés interdites) ; `ClientContentRoundTripTest` (export → purge →
-import à l'identique, contrat JSON sans identifiant ni horodatage).
+`--force`, clés interdites) ; `ImportDocumentsTest` (documents : création +
+média attaché, brouillon sans fichier, non-remplacement d'une pièce jointe
+validée, simulation sans ligne ni fichier, fichier absent / extension refusée /
+chemin relatif / titre dupliqué / `title.fr` manquant ⇒ zéro écriture, export
+`--with-files` → purge → import à l'identique) ; `ClientContentRoundTripTest`
+(export → purge → import à l'identique, contrat JSON sans identifiant ni
+horodatage).
+
+## 22. Recherche `LIKE` sur une colonne JSON — `App\Support\Search\JsonSearch`
+
+`where('title->fr', 'like', '%…%')` compile en `JSON_UNQUOTE(JSON_EXTRACT(…))`
+sur MySQL : cette expression porte la collation **`utf8mb4_bin`**, donc `LIKE`
+y est sensible à la casse et aux accents. Chercher « catalogue » ne trouvait
+pas « Catalogue des projets » (recherche publique `/projets` et 14 colonnes
+`searchable` de Filament).
+
+- Toute recherche sur une colonne JSON (`title`, `name`, `description`, `role`,
+  `objectives`…) passe par `JsonSearch::where($query, $column, $locale, $search)`
+  ou `JsonSearch::orWhere(...)`, qui force `utf8mb4_unicode_ci` sur MySQL et
+  `lower()` sur SQLite.
+- Les colonnes texte simples (`city`, `country`) gardent
+  `where('city', 'like', …)` / `->searchable()` : leur collation de colonne est
+  déjà insensible à la casse.
+- Ne jamais réintroduire `->searchable()` nu sur une colonne JSON, ni
+  `->where('col->fr', 'like', …)` dans un contrôleur : c'est précisément le
+  piège que ce helper neutralise.

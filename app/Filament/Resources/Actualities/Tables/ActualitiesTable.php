@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Actualities\Tables;
 
 use App\Models\Actuality;
+use App\Support\Search\JsonSearch;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
@@ -27,7 +28,7 @@ class ActualitiesTable
                 TextColumn::make('title_fr')
                     ->label('Titre (FR)')
                     ->state(fn (Actuality $record): string => $record->getTranslation('title', 'fr'))
-                    ->searchable(query: fn (Builder $query, string $search) => $query->where('title->fr', 'like', "%{$search}%"))
+                    ->searchable(query: fn (Builder $query, string $search) => JsonSearch::where($query, 'title', 'fr', $search))
                     ->sortable(query: fn (Builder $query, string $direction) => $query->orderBy('title->fr', $direction))
                     ->weight('bold')
                     ->limit(70),
@@ -35,7 +36,7 @@ class ActualitiesTable
                 TextColumn::make('title_en')
                     ->label('Title (EN)')
                     ->state(fn (Actuality $record): ?string => $record->getTranslation('title', 'en'))
-                    ->searchable(query: fn (Builder $query, string $search) => $query->where('title->en', 'like', "%{$search}%"))
+                    ->searchable(query: fn (Builder $query, string $search) => JsonSearch::where($query, 'title', 'en', $search))
                     ->color('gray')
                     ->limit(60)
                     ->toggleable(),

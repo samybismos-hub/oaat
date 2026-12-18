@@ -2,8 +2,49 @@
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
+@source '../views/**/*.blade.php';
 
+/*
+ * Palette, polices et animations du site OAAT — reprises telles quelles de la
+ * configuration Tailwind qui vivait dans `layouts/app.blade.php` (CDN).
+ * Toute nouvelle couleur doit être déclarée ici : le build ne connaît que ces
+ * jetons.
+ */
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-sans: 'Public Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-serif: 'Source Serif 4', Georgia, serif;
+
+    --color-ink: #12263f;
+    --color-lake: #17508f;
+    --color-deep: #0b2545;
+    --color-ochre: #e3a82b;
+    --color-ochre-dark: #7a5200;
+    --color-moss: #2f7d52;
+    --color-mist: #f2f5f9;
+    --color-line: #d6dee8;
+
+    --animate-marq: marq 50s linear infinite;
+    --animate-marqr: marqr 55s linear infinite;
+    --animate-bar: bar 7s linear forwards;
+    --animate-dash: dash 5s ease-out forwards;
+
+    @keyframes marq {
+        from { transform: translateX(0); }
+        to { transform: translateX(-50%); }
+    }
+
+    @keyframes marqr {
+        from { transform: translateX(-50%); }
+        to { transform: translateX(0); }
+    }
+
+    @keyframes bar {
+        from { width: 0%; }
+        to { width: 100%; }
+    }
+
+    @keyframes dash {
+        to { stroke-dashoffset: 0; }
+    }
 }
+

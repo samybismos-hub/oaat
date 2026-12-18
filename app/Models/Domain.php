@@ -40,7 +40,15 @@ class Domain extends Model
     /** Corps « Notre action » (HTML RichEditor), repli FR (§5), jamais null. */
     public function bodyHtml(string $locale = 'fr'): string
     {
-        return (string) ($this->getTranslation('body', $locale) ?: "");  //$this->getTranslation('body', 'fr'));
+        $body = $this->getTranslation('body', $locale);
+
+        // Repli français (PATTERNS §5) : un domaine saisi dans une seule langue
+        // doit conserver sa section « Notre action » sur les deux versions du site.
+        if (trim((string) $body) === '') {
+            $body = $this->getTranslation('body', 'fr');
+        }
+
+        return (string) ($body ?? '');
     }
 
     /**

@@ -4,6 +4,7 @@ namespace App\Filament\Resources\Projects\RelationManagers;
 
 use App\Filament\Resources\Albums\Schemas\AlbumForm;
 use App\Models\Album;
+use App\Support\Search\JsonSearch;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\CreateAction;
 use Filament\Actions\DeleteAction;
@@ -59,7 +60,7 @@ class AlbumsRelationManager extends RelationManager
                 TextColumn::make('title_fr')
                     ->label('Album')
                     ->state(fn (Album $record): string => $record->getTranslation('title', 'fr'))
-                    ->searchable(query: fn (Builder $query, string $search) => $query->where('title->fr', 'like', "%{$search}%"))
+                    ->searchable(query: fn (Builder $query, string $search) => JsonSearch::where($query, 'title', 'fr', $search))
                     ->weight('bold')
                     ->limit(60),
 

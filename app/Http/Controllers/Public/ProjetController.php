@@ -8,6 +8,7 @@ use App\Models\Page;
 use App\Models\Project;
 use App\Models\Setting;
 use App\Models\TeamMember;
+use App\Support\Search\JsonSearch;
 use Illuminate\Database\Eloquent\Builder;
 
 /**
@@ -78,19 +79,18 @@ class ProjetController
         }
 
         // 2c. Recherche plein texte dans les champs traduits + le lieu.
-        // La notation « title->fr » est compilée par le query builder en
-        // JSON_UNQUOTE(JSON_EXTRACT(...)) sur MySQL et json_extract(...) sur
-        // SQLite : elle est portable sur les deux moteurs.
+        // JsonSearch force la collation utf8mb4_unicode_ci sur MySQL : sans
+        // elle, `LIKE` sur JSON est sensible à la casse (« nyamubanda » ne
+        // trouvait pas « Nyamubanda »).
         $q = trim(request()->input('q', ''));
         if ($recherche !== '') {
-            $like = '%'.$recherche.'%';
+            $projets->where(function (Builder $query) use ($locale, $recherche) {
+                JsonSearch::where($query, 'title', $locale, $recherche);
+                JsonSearch::orWhere($query, 'objectives', $locale, $recherche);
 
-            $projets->where(function (Builder $query) use ($like, $locale) {
                 $query
-                    ->where('title->'.$locale, 'like', $like)
-                    ->orWhere('objectives->'.$locale, 'like', $like)
-                    ->orWhere('city', 'like', $like)
-                    ->orWhere('country', 'like', $like);
+                    ->orWhere('city', 'like', '%'.$recherche.'%')
+                    ->orWhere('country', 'like', '%'.$recherche.'%');
             });
         }
 

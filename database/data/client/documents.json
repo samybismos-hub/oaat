@@ -1,0 +1,147 @@
+[
+  {
+    "_readme": "Documents téléchargeables livrés par le client. `file` est un nom de fichier relatif au sous-répertoire documents/ de ce répertoire ; il est facultatif (un document sans `file` reste un brouillon de catalogue). `published_at` absent = brouillon invisible sur le site public."
+  },
+  {
+    "file": "charte-africaine-droits-hommes-et-peuples.pdf",
+    "title": {
+      "fr": "Charte africaine des droits de l’homme et des peuples",
+      "en": "African Charter on Human and Peoples’ Rights"
+    },
+    "type": "politique",
+    "theme": "droits",
+    "published_at": "2026-12-01 00:00:00"
+  },
+  {
+    "file": "protocole-droits-femmes-afrique.pdf",
+    "title": {
+      "fr": "Protocole à la Charte africaine relatif aux droits des femmes en Afrique",
+      "en": "Protocol to the African Charter on the Rights of Women in Africa"
+    },
+    "type": "politique",
+    "theme": "droits",
+    "published_at": "2026-12-01 00:00:00"
+  },
+  {
+    "file": "charte-africaine-droits-enfants.pdf",
+    "title": {
+      "fr": "Charte africaine des droits et du bien-être de l’enfant",
+      "en": "African Charter on the Rights and Welfare of the Child"
+    },
+    "type": "politique",
+    "theme": "droits",
+    "published_at": "2026-12-01 00:00:00"
+  },
+  {
+    "file": "autorisation-gouverneur-province.pdf",
+    "title": {
+      "fr": "Autorisation du Gouverneur de province",
+      "en": "Authorisation from the Provincial Governor"
+    },
+    "type": "attestation",
+    "theme": "conf",
+    "published_at": "2026-12-01 00:00:00"
+  },
+  {
+    "file": "certificat-depot.pdf",
+    "title": {
+      "fr": "Certificat de dépôt de l’organisation",
+      "en": "Organisation registration deposit certificate"
+    },
+    "type": "attestation",
+    "theme": "conf",
+    "published_at": "2026-12-01 00:00:00"
+  },
+  {
+    "file": "certificat-enregistrement-ministere-plan.pdf",
+    "title": {
+      "fr": "Certificat d’enregistrement au ministère du Plan",
+      "en": "Certificate of registration with the Ministry of Planning"
+    },
+    "type": "attestation",
+    "theme": "conf",
+    "published_at": "2026-12-01 00:00:00"
+  },
+  {
+    "file": "rccm.pdf",
+    "title": {
+      "fr": "Registre du commerce et du crédit mobilier (RCCM)",
+      "en": "Trade and movable credit register (RCCM)"
+    },
+    "type": "attestation",
+    "theme": "conf",
+    "published_at": "2026-12-01 00:00:00"
+  },
+  {
+    "file": "registre-commerce-credit-mobilier.pdf",
+    "title": {
+      "fr": "Extrait du registre de commerce et de crédit mobilier",
+      "en": "Extract from the trade and movable credit register"
+    },
+    "type": "attestation",
+    "theme": "conf"
+  },
+  {
+    "file": "certificat-affiliation-inss.pdf",
+    "title": {
+      "fr": "Certificat d’affiliation à l’INSS",
+      "en": "INSS affiliation certificate"
+    },
+    "type": "attestation",
+    "theme": "conf"
+  },
+  {
+    "file": "document-inpp.pdf",
+    "title": {
+      "fr": "Document INPP",
+      "en": "INPP document"
+    },
+    "type": "autre",
+    "theme": "conf"
+  },
+  {
+    "file": "identification-nationale.pdf",
+    "title": {
+      "fr": "Identification nationale de l’organisation",
+      "en": "National identification of the organisation"
+    },
+    "type": "autre",
+    "theme": "conf"
+  },
+  {
+    "file": "numero-impot-dgi.pdf",
+    "title": {
+      "fr": "Numéro d’impôt (DGI)",
+      "en": "Tax number (DGI)"
+    },
+    "type": "autre",
+    "theme": "conf"
+  },
+  {
+    "file": "rapport-audit.pdf",
+    "title": {
+      "fr": "Rapport d’audit financier",
+      "en": "Financial audit report"
+    },
+    "type": "rapport",
+    "theme": "conf"
+  },
+  {
+    "file": "document-juridique-divah.pdf",
+    "title": {
+      "fr": "Document juridique DIVAH",
+      "en": "DIVAH legal document"
+    },
+    "type": "autre",
+    "theme": "conf"
+  },
+  {
+    "file": "document-banque-compte-bancaire.pdf",
+    "title": {
+      "fr": "Document bancaire — compte de l’organisation",
+      "en": "Bank document — organisation account"
+    },
+    "type": "autre",
+    "theme": "conf"
+  }
+]

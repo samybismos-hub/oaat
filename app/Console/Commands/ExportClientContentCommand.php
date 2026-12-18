@@ -3,6 +3,7 @@
 namespace App\Console\Commands;
 
 use App\Models\Actuality;
+use App\Models\Document;
 use App\Models\Domain;
 use App\Models\Page;
 use App\Models\Partner;
@@ -23,19 +24,26 @@ use Illuminate\Support\Facades\File;
 class ExportClientContentCommand extends Command
 {
     /**
-     * Sections exportées. `documents` et `albums` restent hors périmètre : un
-     * JSON ne transporte pas les fichiers binaires dont ils dépendent.
+     * Sections exportées. Les `documents` partent en métadonnées ; leurs
+     * binaires ne suivent qu'avec `--with-files`. `albums` restent hors
+     * périmètre : une galerie n'existe pas sans ses photos.
      *
      * @var list<string>
      */
-    private const SECTIONS = ['pages', 'settings', 'team', 'partners', 'domains', 'projects', 'actualities'];
+    private const SECTIONS = ['pages', 'settings', 'team', 'partners', 'domains', 'projects', 'actualities', 'documents'];
+
+    /**
+     * Sous-répertoire des binaires exportés (même nom que côté import).
+     */
+    private const DOCUMENT_DIRECTORY = 'documents';
 
     private const README = 'Contenu de référence à valider par le client. Import unique : ne remplit que les champs vides (jamais slug, title, meta_* des pages, jamais d\'identifiant ni de clé étrangère).';
 
     protected $signature = 'oaat:export-client
                             {--path= : Répertoire de sortie (défaut : database/data/client)}
                             {--pages : Exporter uniquement la section des pages}
-                            {--section= : N\'exporter qu\'une section (liste séparée par des virgules)}';
+                            {--section= : N\'exporter qu\'une section (liste séparée par des virgules)}
+                            {--with-files : Copier les binaires des documents dans documents/}';
 
     protected $description = 'Exporte le contenu client de la base vers database/data/client (JSON versionné)';
 
@@ -56,6 +64,7 @@ class ExportClientContentCommand extends Command
                 'domains' => $this->domainsPayload(),
                 'projects' => $this->projectsPayload(),
                 'actualities' => $this->actualitiesPayload(),
+                'documents' => $this->documentsPayload($directory),
             };
 
             if ($payload === null) {
@@ -69,6 +78,11 @@ class ExportClientContentCommand extends Command
         }
 
         $this->info("Export terminé : {$exported} fichier(s) dans {$directory}.");
+
+        if ($this->option('with-files')) {
+            $copied = count(array_filter(glob($directory.'/'.self::DOCUMENT_DIRECTORY.'/*') ?: [], 'is_file'));
+            $this->info("{$copied} binaire(s) copié(s) dans {$directory}/" . self::DOCUMENT_DIRECTORY . '.');
+        }
 
         return self::SUCCESS;
     }
@@ -305,6 +319,58 @@ class ExportClientContentCommand extends Command
                 };
 
                 $this->exportValue($record, $actuality, $field, $value);
+            }
+
+            $payload[] = $record;
+        }
+
+        return $payload;
+    }
+
+    /**
+     * Métadonnées des documents. `file` reprend le nom du fichier stocké dans la
+     * collection Spatie `file` ; `--with-files` le copie dans le sous-répertoire
+     * `documents/` pour que le lot soit réimportable tel quel.
+     *
+     * @return ?list<array<string, mixed>>
+     */
+    private function documentsPayload(string $directory): ?array
+    {
+        $documents = Document::query()->orderBy('id')->get();
+
+        if ($documents->isEmpty()) {
+            return null;
+        }
+
+        $payload = [['_readme' => self::README.' `file` est relatif au sous-répertoire documents/ (utiliser --with-files).']];
+        $withFiles = (bool) $this->option('with-files');
+        $target = rtrim($directory, '/').'/'.self::DOCUMENT_DIRECTORY;
+
+        if ($withFiles) {
+            File::ensureDirectoryExists($target);
+        }
+
+        foreach ($documents as $document) {
+            $record = [];
+            $media = $document->getFirstMedia('file');
+
+            if ($media !== null) {
+                $record['file'] = $media->file_name;
+
+                if ($withFiles && is_file($media->getPath())) {
+                    copy($media->getPath(), $target.'/'.$media->file_name);
+                }
+            }
+
+            foreach (['title', 'type', 'theme', 'published_at'] as $field) {
+                $value = match ($field) {
+                    'type' => $document->type?->value ?? '',
+                    'theme' => $document->theme?->value ?? '',
+                    'published_at' => $document->published_at?->format('Y-m-d H:i:s') ?? '',
+                    default => null,
+                };
+
+                $this->exportValue($record, $document, $field, $value);
             }
 
             $payload[] = $record;

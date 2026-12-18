@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Pages\Tables;
 
 use App\Models\Page;
+use App\Support\Search\JsonSearch;
 use Filament\Actions\EditAction;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
@@ -20,13 +21,13 @@ class PagesTable
                 TextColumn::make('title_fr')
                     ->label('Titre (FR)')
                     ->state(fn ($record) => $record->getTranslation('title', 'fr'))
-                    ->searchable(query: fn (Builder $query, string $search) => $query->where('title->fr', 'like', "%{$search}%"))
+                    ->searchable(query: fn (Builder $query, string $search) => JsonSearch::where($query, 'title', 'fr', $search))
                     ->weight('bold'),
 
                 TextColumn::make('title_en')
                     ->label('Title (EN)')
                     ->state(fn ($record) => $record->getTranslation('title', 'en'))
-                    ->searchable(query: fn (Builder $query, string $search) => $query->where('title->en', 'like', "%{$search}%"))
+                    ->searchable(query: fn (Builder $query, string $search) => JsonSearch::where($query, 'title', 'en', $search))
                     ->color('gray'),
 
                 TextColumn::make('slug')

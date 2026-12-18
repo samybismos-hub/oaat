@@ -4,6 +4,7 @@ namespace App\Filament\Resources\Partners\Tables;
 
 use App\Enums\PartnerCategory;
 use App\Enums\PartnerRole;
+use App\Support\Search\JsonSearch;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
@@ -43,7 +44,7 @@ class PartnersTable
                 TextColumn::make('description_fr')
                     ->label('Présentation (FR)')
                     ->state(fn ($record): ?string => $record->getTranslation('description', 'fr'))
-                    ->searchable(query: fn (Builder $query, string $search) => $query->where('description->fr', 'like', "%{$search}%"))
+                    ->searchable(query: fn (Builder $query, string $search) => JsonSearch::where($query, 'description', 'fr', $search))
                     ->limit(70)
                     ->tooltip(fn ($record): ?string => $record->getTranslation('description', 'fr'))
                     ->toggleable(),

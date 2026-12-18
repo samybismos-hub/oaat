@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\Albums\Tables;
 
 use App\Models\Album;
+use App\Support\Search\JsonSearch;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
@@ -31,7 +32,7 @@ class AlbumsTable
                 TextColumn::make('title_fr')
                     ->label('Album (FR)')
                     ->state(fn (Album $record): string => $record->getTranslation('title', 'fr'))
-                    ->searchable(query: fn (Builder $query, string $search) => $query->where('title->fr', 'like', "%{$search}%"))
+                    ->searchable(query: fn (Builder $query, string $search) => JsonSearch::where($query, 'title', 'fr', $search))
                     ->sortable(query: fn (Builder $query, string $direction) => $query->orderBy('title->fr', $direction))
                     ->weight('bold')
                     ->limit(60),

@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\TeamMembers\Tables;
 
 use App\Models\TeamMember;
+use App\Support\Search\JsonSearch;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
@@ -38,7 +39,7 @@ class TeamMembersTable
                 TextColumn::make('role_fr')
                     ->label('Fonction (FR)')
                     ->state(fn (TeamMember $record): ?string => $record->getTranslation('role', 'fr'))
-                    ->searchable(query: fn (Builder $query, string $search) => $query->where('role->fr', 'like', "%{$search}%")),
+                    ->searchable(query: fn (Builder $query, string $search) => JsonSearch::where($query, 'role', 'fr', $search)),
 
                 TextColumn::make('role_en')
                     ->label('Position (EN)')
