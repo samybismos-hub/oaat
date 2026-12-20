@@ -28,18 +28,16 @@
         {{-- ═══ Diapositive 1 — CMS : title + extrait du body ══════ --}}
         <div class="absolute inset-0 opacity-100 z-10 transition-opacity duration-1000">
             @php $h0 = $heroUrl(0); @endphp
-            <img @if($h0) src="{{ $h0 }}" @else data-ph="Hero 1|195" @endif alt=""
+            <img @if($h0) src="{{ $h0 }}" @else data-ph="" @endif alt=""
                  class="absolute inset-0 h-full w-full scale-100 object-cover transition-transform duration-[8000ms] ease-out">
                   <div class="absolute inset-0 bg-gradient-to-r from-deep via-deep/75 to-deep/10"></div>
             <div class="relative mx-auto flex h-full max-w-7xl items-center px-5 lg:px-8">
                 <div class="t max-w-2xl pb-16">
                     <h2 class="font-serif text-4xl font-semibold leading-[1.1] md:text-6xl transition duration-1000 delay-300">
-                        @if($slide1Title !== ''){{ $slide1Title }}@else{{ $t("Aménager les territoires, bâtir des communautés résilientes",
-                              "Planning territories, building resilient communities") }}@endif
+                        @if($slide1Title !== ''){{ $slide1Title }}@else{{ "" }}@endif
                     </h2>
                     <p class="mt-5 max-w-xl text-lg text-white/80 transition duration-1000 delay-500">
-                        @if($slide1Intro !== ''){{ $slide1Intro }}@else{{ $t("ONG interafricaine active à l'Est de la RD Congo depuis 1995, aux côtés des populations les plus vulnérables.",
-                              "Pan-African NGO active in Eastern DRC since 1995, working alongside the most vulnerable populations.") }}@endif
+                        @if($slide1Intro !== ''){{ $slide1Intro }}@else{{ "" }}@endif
                     </p>
                     <div class="mt-8 flex flex-wrap gap-3 transition duration-1000 delay-700">
                         <a href="{{ route('organisation', ['locale' => $locale]) }}"

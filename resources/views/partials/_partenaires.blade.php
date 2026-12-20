@@ -36,7 +36,7 @@
 @endphp
 <section id="partenaires"
          class="scroll-mt-20 border-y border-line bg-white py-20">
-
+         
     <div class="mx-auto max-w-7xl px-5 lg:px-8" data-r>
         <h2 class="font-serif text-4xl font-semibold text-lake md:text-5xl">
             {{ $t('Ils nous font confiance', 'They trust us') }}

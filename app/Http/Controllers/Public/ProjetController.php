@@ -78,9 +78,7 @@ class ProjetController
             $projets->whereHas('domain', fn (Builder $query) => $query->where('slug', $domaine));
         }
 
-        // 2c. Recherche plein texte dans les champs traduits + le lieu.
-        // JsonSearch force la collation utf8mb4_unicode_ci sur MySQL : sans
-        // elle, `LIKE` sur JSON est sensible à la casse (« nyamubanda » ne
+        // 2c. Recherche plein texte dant sensible à la casse (« nyamubanda » ne
         // trouvait pas « Nyamubanda »).
         $q = trim(request()->input('q', ''));
         if ($recherche !== '') {

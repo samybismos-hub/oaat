@@ -42,6 +42,7 @@
     </div>
 
     {{-- 2 cartes à la une (côte-à-côte, largeur totale) --}}
+    
     <div id="pj" class="mt-10 grid gap-6 md:grid-cols-3">
         @forelse($projets ?? [] as $projet)
             @php
@@ -49,9 +50,9 @@
                 $hasCover = filled($cover);
                 $funder  = $projet->partners?->first()?->name;
             @endphp
-            <article data-r
-                     class="group overflow-hidden border border-t-4 border-line border-t-moss bg-white transition duration-300 hover:-translate-y-1 hover:shadow-2xl">
-                <div class="overflow-hidden">
+            <a data-r href="{{ route('projets.show', [$locale, $projet->slug]) }}" class="group flex flex-col border border-line bg-white transition duration-300 hover:border-lake hover:shadow-lg">
+                <div class="relative aspect-[16/10] overflow-hidden bg-deep">
+
                     @if ($hasCover)
                         <img src="{{ $cover }}" alt="{{ $projet->title }}"
                              class="h-64 w-full object-cover transition duration-700 group-hover:scale-105">
@@ -60,43 +61,19 @@
                              alt="{{ $projet->title }}"
                              class="h-64 w-full object-cover transition duration-700 group-hover:scale-105">
                     @endif
+
+                    @if ($projet->end_date)
+                        ss<span class="absolute left-4 top-4 bg-ochre px-2.5 py-1 text-xs font-bold text-deep">{{ $projet->end_date->format('Y') }}</span>
+                    @endif
+
                 </div>
-                <div class="p-6">
-                    <span class="inline-block bg-moss/10 px-3 py-1 text-xs font-semibold text-moss">
-                        {{ $statusLabel($projet->status?->value ?? '') }}
-                        @if ($projet->end_date)
-                            <i class="font-normal not-italic"> · {{ $projet->end_date->format('Y') }}</i>
-                        @endif
-                    </span>
-                    <h3 class="mt-4 font-serif text-lg font-semibold leading-snug text-lake">
-                        {{ $projet->title }}
-                    </h3>
-                    <dl class="mt-4 grid grid-cols-3 gap-2 border-t border-line pt-4 text-xs">
-                        @if ($funder)
-                            <div>
-                                <dt class="text-ink/60">{{ $t('Bailleur', 'Funder') }}</dt>
-                                <dd class="mt-1 font-semibold">{{ $funder }}</dd>
-                            </div>
-                        @endif
-                        <div>
-                            <dt class="text-ink/60">{{ $t('Bénéficiaires', 'Beneficiaries') }}</dt>
-                            <dd class="mt-1 font-semibold">{{ $projet->beneficiaries }}</dd>
-                        </div>
-                        <div>
-                            <dt class="text-ink/60">{{ $t('Budget', 'Budget') }}</dt>
-                            <dd class="mt-1 font-semibold">
-                                {{ number_format($projet->budget_amount, 0, ',', ' ') }}
-                                {{ $projet->budget_currency }}
-                            </dd>
-                        </div>
-                    </dl>
-                    <a href="{{ route('projets.show', [$locale, $projet->slug]) }}"
-                       class="mt-5 inline-flex gap-2 text-sm font-semibold text-lake">
-                        {{ $t('En savoir plus', 'Learn more') }}
-                        <span class="transition group-hover:translate-x-1">→</span>
-                    </a>
+                <div class="flex grow flex-col p-5">
+                    <p class="text-xs font-semibold uppercase tracking-wider text-lake"><span>{{ $projet->domain?->name }}</span></p>
+                    <h3 class="mt-2 line-clamp-3 font-serif text-lg font-semibold leading-snug text-ink transition group-hover:text-lake">{{ $projet->title ?? ""}}</h3>
+                    <p class="mt-2 grow text-sm text-ink/60">{{ $funder ?? "" }} . {{ number_format($projet->budget_amount, 0, ',', ' ') }} {{ $projet->budget_currency }}</p>
                 </div>
-            </article>
+            </a>
+
         @empty
             <p class="col-span-2 text-center text-sm text-ink/40 italic">
                 {{ $t('Aucun projet mis en avant pour le moment.', 'No featured projects yet.') }}

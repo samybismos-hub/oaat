@@ -27,7 +27,7 @@
             @php
                 $coverUrl = $actu->getFirstMediaUrl('cover', 'card');
                 $hasCover = filled($coverUrl);
-                $excerpt  = $actu->summary($locale);
+                //$excerpt  = $actu->summary($locale);
                 $date     = $actu->published_at
                     ? ucfirst($actu->published_at->isoFormat($locale === 'fr' ? 'D MMMM YYYY' : 'MMMM D, YYYY'))
                     : null;
@@ -64,11 +64,10 @@
                     <h3 class="mt-1 font-serif text-xl font-semibold leading-snug text-lake transition group-hover:text-ochre">
                         {{ $actu->title }}
                     </h3>
-
                     {{-- Résumé --}}
-                    <p class="mt-2 text-sm text-ink/65">
+                    <!--p class="mt-2 text-sm text-ink/65">
                         {{ $excerpt }}
-                    </p>
+                    </p-->
                 </a>
             </article>
         @empty

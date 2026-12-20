@@ -76,7 +76,7 @@
         'partenaires'       => $partenaires,
         'locale'            => $locale,
     ])
-
+    
 @stop
 
 {{-- ─── Scripts spécifiques ─────────────────────────────────────── --}}
